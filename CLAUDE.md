@@ -40,6 +40,32 @@ re-render. Keep the unused patterns unless asked to remove them.
   transition skips the page-load entrances, and moving within the site skips the
   margin-pattern fade; the classes for both are set in `_includes/theme-head.html`.
 
+## GeoCities skin
+
+A 1998 Furby fan homepage, all in `assets/theme/geocities/`. Everything
+`enter()` in `geocities.js` adds, `exit()` has to remove.
+
+The art is placeholder pixel art. To replace a piece, save over the same
+filename in `gifs/`. Heights are set in `geocities.css` and widths follow the
+art, so the sizes below are a guide (badges are the exception: fixed 88×31).
+
+| File | Native size | Shown at height | Where |
+|------|-------------|-----------------|-------|
+| `furby-dance.gif` | 32×40 | 80px | row of six under the banner |
+| `furby-flank.gif` | 32×40 | 1.6em | either side of the page title |
+| `furby-idle.gif` | 48×56 | 112px | bottom-right corner, blinking |
+| `furby-talk.gif` | 48×56 | 112px | corner Furby when clicked |
+| `under-construction.gif` | 40×32 | 64px | either side of the banner |
+| `email.gif` | 24×20 | 40px | guestbook link |
+| `badges/*.gif` | 88×31 | 31px | footer badge wall |
+
+- Each GIF has a `-still.png` for reduced motion. Remake it with the GIF:
+  `magick "name.gif[0]" name-still.png`
+- `cursor.png` (hotspot 0,0) and `cursor-link.png` (hotspot 9,1): 32×32 at most.
+- Music goes in `audio/furby_theme.mp3`, rendered from a MIDI. Until it is
+  there the player says "MIDI not found". Public-domain or self-written tunes only.
+- No frame should change colour faster than about every 0.34s.
+
 ## Placeholders
 
 `.placeholder` blocks mark text still to be written. They are meant to show on
