@@ -69,6 +69,7 @@ format:
     theme:
       - _theme/professional.scss
       - _theme/components.scss
+      - _theme/deco.scss
     highlight-style: gruvbox-dark
     toc: true
     include-in-header:

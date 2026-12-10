@@ -1,0 +1,258 @@
+/*-- scss:rules --*/
+
+// ==========================================================================
+// Art deco accents: margin lattice, dividers, navbar and footer trim, framed
+// portrait and image mounts. Professional skin only.
+//
+// Loads after components.scss and shares its $ds-unmounted.
+// As there, ornaments are masks or token-coloured gradients, never literal
+// colours. Delete this file from _quarto.yml to remove the lot.
+// ==========================================================================
+
+// Elongated diamond touching the middle of each tile edge, so tiles join into a
+// lattice, with a second diamond and a solid core inside
+$deco-lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='80'%3E%3Cg fill='none' stroke='black'%3E%3Cpath d='M24 0L48 40L24 80L0 40Z'/%3E%3Cpath d='M24 16L40 40L24 64L8 40Z'/%3E%3Cpath fill='black' d='M24 32L29 40L24 48L19 40Z'/%3E%3C/g%3E%3C/svg%3E");
+
+$deco-gem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg stroke='black'%3E%3Cpath fill='none' d='M8 .7L15.3 8L8 15.3L.7 8Z'/%3E%3Cpath d='M8 4.5L11.5 8L8 11.5L4.5 8Z'/%3E%3C/g%3E%3C/svg%3E");
+
+$deco-pip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z'/%3E%3C/svg%3E");
+
+// <hr>: fading line, nested diamond, fading line
+$deco-hr:
+  linear-gradient(to right, transparent, #000) left center / calc(50% - 14px) 1px no-repeat,
+  linear-gradient(to left, transparent, #000) right center / calc(50% - 14px) 1px no-repeat,
+  $deco-gem center / 16px 16px no-repeat;
+
+// An octagonal ring on a square box: corner cut $c, line width $t. $k is how
+// far the inner corners shift so the diagonals keep the same width
+// ($t * tan 22.5deg).
+@mixin deco-octagon-ring($c, $t, $k) {
+  clip-path: polygon(evenodd,
+    $c 0, calc(100% - #{$c}) 0, 100% $c, 100% calc(100% - #{$c}),
+    calc(100% - #{$c}) 100%, $c 100%, 0 calc(100% - #{$c}), 0 $c, $c 0,
+    calc(#{$c} + #{$k}) $t, calc(100% - #{$c} - #{$k}) $t,
+    calc(100% - #{$t}) calc(#{$c} + #{$k}),
+    calc(100% - #{$t}) calc(100% - #{$c} - #{$k}),
+    calc(100% - #{$c} - #{$k}) calc(100% - #{$t}),
+    calc(#{$c} + #{$k}) calc(100% - #{$t}),
+    $t calc(100% - #{$c} - #{$k}), $t calc(#{$c} + #{$k}),
+    calc(#{$c} + #{$k}) $t);
+}
+
+$deco-cut: 15%;
+
+html:not([data-theme="geocities"]) {
+  --ds-deco: var(--ds-gold);
+  // Opacity of the margin lattice
+  --ds-deco-strength: 0.2;
+  // Half-width of the centre column the lattice stays out of
+  --ds-deco-clear: 39rem;
+
+  // ------------------------------------------------------------------------
+  // Margin lattice: strongest at the window edges, gone before the content.
+  // Fixed behind the page, under the opaque navbar and footer.
+  // ------------------------------------------------------------------------
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--ds-deco);
+    opacity: var(--ds-deco-strength);
+    -webkit-mask-image:
+      linear-gradient(to right, #000, transparent calc(50% - var(--ds-deco-clear)),
+        transparent calc(50% + var(--ds-deco-clear)), #000),
+      $deco-lattice;
+    mask-image:
+      linear-gradient(to right, #000, transparent calc(50% - var(--ds-deco-clear)),
+        transparent calc(50% + var(--ds-deco-clear)), #000),
+      $deco-lattice;
+    -webkit-mask-size: 100% 100%, 48px 80px;
+    mask-size: 100% 100%, 48px 80px;
+    -webkit-mask-repeat: no-repeat, repeat;
+    mask-repeat: no-repeat, repeat;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  // No real margin to decorate
+  @media (max-width: 1399.98px), print {
+    body::before {
+      display: none;
+    }
+  }
+
+  // ------------------------------------------------------------------------
+  // Dividers
+  // ------------------------------------------------------------------------
+
+  // <hr>, and the rule Quarto draws above footnotes
+  hr,
+  #quarto-appendix.default::before {
+    height: 16px;
+    border: 0;
+    background: var(--ds-deco);
+    -webkit-mask: $deco-hr;
+    mask: $deco-hr;
+  }
+
+  hr {
+    margin: 2.25rem 0;
+  }
+
+  #quarto-appendix.default {
+    border-top: 0;
+
+    &::before {
+      content: "";
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  // Section headings: a diamond and a fading rule instead of the plain border.
+  // Showcase pages have their own heading styles.
+  body:not(.showcase) section.level2 > h2 {
+    border-bottom: 0;
+    padding-bottom: 0;
+
+    &::after {
+      content: "";
+      display: block;
+      height: 9px;
+      margin-top: 0.4rem;
+      background: var(--ds-deco);
+      $mask:
+        $deco-pip left center / 9px 9px no-repeat,
+        linear-gradient(to right, #000 30%, transparent) right center / calc(100% - 15px) 1px no-repeat;
+      -webkit-mask: $mask;
+      mask: $mask;
+    }
+  }
+
+  // ------------------------------------------------------------------------
+  // Navbar and footer trim
+  // ------------------------------------------------------------------------
+
+  #quarto-header .navbar {
+    border-bottom: 3px double var(--ds-rule);
+  }
+
+  // Wide windows only: narrower than this, the extra width wraps the links and
+  // truncates the site title
+  @media (min-width: 1400px) {
+    #quarto-header .navbar-title {
+      letter-spacing: 0.12em;
+    }
+
+    // Top-level text links only: dropdown items and icons stay as they are
+    #quarto-header .navbar-nav.me-auto .nav-link {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+  }
+
+  .showcase-footer {
+    position: relative;
+    border-top: 3px double var(--ds-rule);
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: -1.5px;
+      left: 50%;
+      height: 18px;
+      transform: translate(-50%, -50%);
+    }
+
+    // Breaks the rule either side of the diamond
+    &::before {
+      width: 3rem;
+      background: var(--ds-bg);
+    }
+
+    &::after {
+      width: 18px;
+      background: var(--ds-deco);
+      -webkit-mask: $deco-gem center / contain no-repeat;
+      mask: $deco-gem center / contain no-repeat;
+    }
+  }
+
+  // ------------------------------------------------------------------------
+  // Home portrait: an octagon with a double gold line
+  // ------------------------------------------------------------------------
+
+  // A grid, so the two rings can share the photo's cell
+  .quarto-about-trestles .about-entity {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    justify-items: center;
+
+    > .about-image {
+      grid-area: 1 / 1;
+      aspect-ratio: 1;
+      border-radius: 0 !important; // beats Bootstrap's .rounded
+      box-shadow: none;
+      clip-path: polygon(
+        $deco-cut 0, calc(100% - #{$deco-cut}) 0, 100% $deco-cut,
+        100% calc(100% - #{$deco-cut}), calc(100% - #{$deco-cut}) 100%,
+        $deco-cut 100%, 0 calc(100% - #{$deco-cut}), 0 $deco-cut);
+    }
+
+    &::before,
+    &::after {
+      content: "";
+      grid-area: 1 / 1;
+      align-self: start;
+      aspect-ratio: 1;
+      background: var(--ds-deco);
+      pointer-events: none;
+    }
+
+    // Matches the image's inline width: 60%
+    &::before {
+      z-index: 1; // it comes before the photo, so would otherwise sit under it
+      width: 60%;
+      @include deco-octagon-ring($deco-cut, 4px, 1.66px);
+    }
+
+    // The inner hairline, 8px inside the outer one
+    &::after {
+      width: calc(60% - 16px);
+      margin-top: 8px;
+      @include deco-octagon-ring($deco-cut, 1px, 0.41px);
+    }
+  }
+
+  // ------------------------------------------------------------------------
+  // Mount: corner brackets in the cream mat. Images and iframes can't take
+  // pseudo-elements, so they're drawn into the background behind a clear
+  // border.
+  // ------------------------------------------------------------------------
+
+  $bracket: linear-gradient(var(--ds-gold-deep) 0 0);
+
+  :where(main) iframe:not(#{$ds-unmounted}),
+  :where(main) .quarto-video:not(#{$ds-unmounted}),
+  :where(main) figure img:not(#{$ds-unmounted}),
+  :where(main) p > img:not(#{$ds-unmounted}),
+  :where(main) .quarto-figure img:not(#{$ds-unmounted}) {
+    border-color: transparent;
+    background:
+      $bracket left 2px top 2px / 20px 2px no-repeat border-box,
+      $bracket left 2px top 2px / 2px 20px no-repeat border-box,
+      $bracket right 2px top 2px / 20px 2px no-repeat border-box,
+      $bracket right 2px top 2px / 2px 20px no-repeat border-box,
+      $bracket left 2px bottom 2px / 20px 2px no-repeat border-box,
+      $bracket left 2px bottom 2px / 2px 20px no-repeat border-box,
+      $bracket right 2px bottom 2px / 20px 2px no-repeat border-box,
+      $bracket right 2px bottom 2px / 2px 20px no-repeat border-box,
+      var(--ds-mount);
+  }
+}
