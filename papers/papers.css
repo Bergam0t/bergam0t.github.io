@@ -1,0 +1,212 @@
+/* ==========================================================================
+   Papers: page-only styles
+   Shared components live in ../projects/showcase-common.css. Each paper
+   section sets --accent inline.
+   ========================================================================== */
+
+body.showcase {
+  --hero-1: #0e7490;
+  --hero-2: #4f46e5;
+  --hero-3: #d97706;
+  --hero-4: #e11d48;
+}
+
+/* --------------------------------------------------------------------------
+   Paper header: titles are long, so a text font rather than monospace
+   -------------------------------------------------------------------------- */
+
+.paper .ext-header {
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.paper .ext-heading {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+/* Buttons on their own row, so the title has the full width */
+.paper .ext-links {
+  flex-basis: 100%;
+}
+
+/* "Papers" is short: keep the intro underneath it, not alongside */
+.showcase-hero h1.hero-title {
+  display: table;
+}
+
+.paper .ext-heading h2 {
+  font-family: var(--bs-body-font-family);
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  line-height: 1.25;
+  text-wrap: balance;
+  margin-bottom: 0.6rem;
+}
+
+/* --------------------------------------------------------------------------
+   Authors
+   -------------------------------------------------------------------------- */
+
+.authors {
+  margin-bottom: 1.75rem;
+}
+
+.authors ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  list-style: none;
+  margin: 0 0 0.2rem;
+  padding: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.authors a {
+  color: #4e7d0e; /* ORCID green, darkened for contrast */
+  margin-left: 0.15rem;
+}
+
+.authors .affiliation {
+  color: var(--sc-muted);
+  font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   Abstract
+   -------------------------------------------------------------------------- */
+
+.abstract {
+  border-left: 4px solid var(--accent);
+  background: #f7f8fa;
+  border-radius: 0 12px 12px 0;
+  padding: 1rem 1.25rem;
+  line-height: 1.65;
+  font-size: 0.97rem;
+}
+
+.abstract p:last-child {
+  margin-bottom: 0;
+}
+
+.abstract-label {
+  font-family: var(--bs-font-monospace, monospace);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-right: 0.5rem;
+}
+
+.abstract-source {
+  font-size: 0.8rem;
+  color: var(--sc-muted);
+}
+
+/* The animation stays in view while the abstract scrolls past */
+@media (min-width: 992px) {
+  .paper .ext-demo {
+    position: sticky;
+    top: 90px;
+  }
+}
+
+.projector-screen.anim {
+  aspect-ratio: 5 / 3.4;
+}
+
+/* --------------------------------------------------------------------------
+   Figure slots, shown until the real figures are added
+   -------------------------------------------------------------------------- */
+
+.figure-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.figure-slots figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.figure-slots .slot {
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border: 2px dashed #d9dde5;
+  border-radius: 12px;
+  background: repeating-linear-gradient(-45deg, #fafbfc 0 14px, #f3f4f7 14px 28px);
+}
+
+.figure-slots .placeholder {
+  margin: 0;
+  text-align: center;
+  max-width: 100%;
+}
+
+.figure-slots code {
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.figure-slots figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--sc-muted);
+}
+
+/* --------------------------------------------------------------------------
+   BibTeX and related links
+   -------------------------------------------------------------------------- */
+
+.paper pre.bibtex code {
+  font-size: 0.78rem;
+}
+
+.related {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.related a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--sc-line);
+  border-top: 4px solid var(--accent);
+  border-radius: 12px;
+  color: var(--sc-ink);
+  text-decoration: none;
+}
+
+.related a:hover,
+.related a:focus-visible {
+  background: color-mix(in srgb, var(--accent) 6%, white);
+}
+
+.related-title {
+  font-weight: 700;
+}
+
+.related-title i {
+  color: var(--accent);
+  margin-right: 0.3rem;
+}
+
+.related-where {
+  font-size: 0.8rem;
+  color: var(--sc-muted);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 575.98px) {
+  .projector-screen.anim {
+    aspect-ratio: 4 / 3.6;
+  }
+}

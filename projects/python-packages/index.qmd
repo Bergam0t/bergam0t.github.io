@@ -72,6 +72,7 @@ filters:
 [{{< fa globe >}} Docs](https://hsma-tools.github.io/vidigi/){.btn-ext}
 [{{< fa brands python >}} PyPI](https://pypi.org/project/vidigi/){.btn-ext}
 [{{< fa file-lines >}} SW25 poster](../../talks/sw25_vidigi/sw25.qmd){.btn-ext}
+[{{< fa book-open >}} Paper](../../papers/index.qmd){.btn-ext}
 ::::
 :::::
 

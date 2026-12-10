@@ -1,0 +1,202 @@
+---
+title: "Papers"
+title-block-style: none
+page-layout: full
+toc: false
+code-overflow: wrap
+body-classes: showcase
+css:
+  - ../projects/showcase-common.css
+  - papers.css
+filters:
+  - value-box
+  - splide-carousel
+---
+
+<!--
+  Every block marked PLACEHOLDER is text still to be written.
+  `grep -n PLACEHOLDER papers/index.qmd` lists them all.
+  The abstract is quoted verbatim from the published paper; the reference and
+  BibTeX come from doi.org.
+
+  Adding a paper: copy the whole `.paper` section, bump the numeral (02, 03,
+  ...), give the heading a new id, and add a hero box linking to it.
+-->
+
+:::::: {.showcase-hero}
+[ORCID [0000-0002-9552-8988](https://orcid.org/0000-0002-9552-8988)]{.hero-kicker}
+
+# Papers {.hero-title .unnumbered .unlisted}
+
+::: {.placeholder}
+✍ PLACEHOLDER: intro. One or two sentences on what you write about.
+:::
+
+::::: {.value-box-row .hero-boxes columns="3" gap="1rem" min-column-width="14rem" width="auto" min-height="130px" padding="1.1rem" value-font-size="1.25rem"}
+::: {.value-box title="Journal of Simulation" value="2026" icon="bi-journal-text" icon-size="2.2em" color="#0e7490" href="#vidigi-paper"}
+:::
+
+::: {.value-box title="CC BY 4.0" value="Open access" icon="bi-unlock" icon-size="2.2em" color="#4f46e5" href="#vidigi-paper"}
+:::
+
+::: {.value-box title="Python library" value="vidigi" icon="bi-play-circle" icon-size="2.2em" color="#b45309" href="#vidigi-paper"}
+:::
+:::::
+::::::
+
+<!-- ---------------------------------------------------------------- 01 -->
+
+:::::: {.ext-section .paper style="--accent: #0e7490;"}
+::::: {.ext-header}
+[01]{.ext-num}
+
+:::: {.ext-heading}
+## Vidigi: a Python library for interactive-animated visualisations of discrete event simulation models {#vidigi-paper}
+
+[Journal of Simulation]{.chip} [2026]{.chip} [open access]{.chip} [CC BY 4.0]{.chip} [peer reviewed]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa book-open >}} Read the paper](https://doi.org/10.1080/17477778.2026.2663849){.btn-ext}
+[{{< fa file-pdf >}} PDF](https://www.tandfonline.com/doi/pdf/10.1080/17477778.2026.2663849){.btn-ext}
+[{{< fa brands github >}} GitHub](https://github.com/hsma-tools/vidigi){.btn-ext}
+[{{< fa globe >}} Docs](https://hsma-tools.github.io/vidigi/){.btn-ext}
+::::
+:::::
+
+```{=html}
+<div class="authors">
+  <ul>
+    <li>Sammi Rosser <a href="https://orcid.org/0000-0002-9552-8988" aria-label="ORCID record for Sammi Rosser"><i class="fa-brands fa-orcid" aria-hidden="true"></i></a></li>
+    <li>Daniel Chalk <a href="https://orcid.org/0000-0002-4165-4364" aria-label="ORCID record for Daniel Chalk"><i class="fa-brands fa-orcid" aria-hidden="true"></i></a></li>
+  </ul>
+  <div class="affiliation">University of Exeter · Funded by NIHR ARC South West</div>
+</div>
+```
+
+::::: {.ext-body}
+:::: {.ext-text}
+::: {.placeholder}
+✍ PLACEHOLDER: plain-language summary, or why you wrote the paper.
+:::
+
+::: {.abstract}
+[Abstract]{.abstract-label} [from the published paper]{.abstract-source}
+
+Animated visualisations of discrete event simulation (DES) models, which show entities flowing through a system and using resources, are valuable for both stakeholders and modellers. For stakeholders, who are often simulation novices, they enhance understanding and help to build trust in a model. For modellers, animations can support model verification and validation. While code-based free and open source (FOSS) modelling solutions are gaining traction, solutions for generating these animated visualisations are lacking, with users being tied to specific DES frameworks or required to generate a solution from scratch. Until now, this has meant commercial off-the-shelf (COTS) software, which has invested in animation capabilities, maintains a significant advantage. This paper introduces vidigi, a domain and framework-agnostic Python library that can generate these animations. Given simple event logs, vidigi undertakes all required data transformations to produce an animation in a format that can be embedded in interactive web interfaces, included in web-based reports, or distributed as a standalone file. By lowering the technical barrier to producing animations, vidigi addresses a crucial factor limiting the uptake of code-based FOSS modelling solutions. This helps to advance the adoption of transparent, reusable and reproducible open science techniques in the field of simulation modelling.
+:::
+::::
+
+:::: {.ext-demo}
+```{=html}
+<figure class="projector">
+  <div class="projector-bar"><span class="dot"></span>vidigi<code>animate_activity_log()</code></div>
+  <div class="projector-screen anim">
+    <iframe src="../projects/python-packages/assets/vidigi-ex1.html" title="A vidigi animation of a simple treatment centre model: patients arrive, wait, are treated in one of four cubicles, and leave" loading="lazy"></iframe>
+  </div>
+  <figcaption class="keys">
+    <span><i class="fa-solid fa-play" aria-hidden="true"></i>&nbsp; play, or drag the time slider</span>
+    <span style="margin-left:auto">vidigi example 1 · the library described in the paper</span>
+  </figcaption>
+</figure>
+```
+::::
+:::::
+
+[Figures]{.sub-heading}
+
+<!--
+  To show the real figures: add vidigi-fig-1.png to vidigi-fig-3.png to
+  papers/assets/, delete the figure-slots block, and uncomment the carousel.
+  Keep quotation marks out of the captions.
+-->
+
+```{=html}
+<div class="figure-slots">
+  <figure>
+    <div class="slot"><div class="placeholder">✍ PLACEHOLDER: Figure 1 from the paper<br><code>papers/assets/vidigi-fig-1.png</code></div></div>
+    <figcaption>Figure 1 · Rosser and Chalk (2026), Journal of Simulation · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+  </figure>
+  <figure>
+    <div class="slot"><div class="placeholder">✍ PLACEHOLDER: Figure 2 from the paper<br><code>papers/assets/vidigi-fig-2.png</code></div></div>
+    <figcaption>Figure 2 · Rosser and Chalk (2026), Journal of Simulation · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+  </figure>
+  <figure>
+    <div class="slot"><div class="placeholder">✍ PLACEHOLDER: Figure 3 from the paper<br><code>papers/assets/vidigi-fig-3.png</code></div></div>
+    <figcaption>Figure 3 · Rosser and Chalk (2026), Journal of Simulation · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+  </figure>
+</div>
+```
+
+<!--
+:::: {.carousel-stage}
+::: {.splide-carousel interval="6000" preview="false" toggle-text-color="#0e7490"}
+![Figure 1 · Rosser and Chalk (2026) · CC BY 4.0](assets/vidigi-fig-1.png){width="100%"}
+![Figure 2 · Rosser and Chalk (2026) · CC BY 4.0](assets/vidigi-fig-2.png){width="100%"}
+![Figure 3 · Rosser and Chalk (2026) · CC BY 4.0](assets/vidigi-fig-3.png){width="100%"}
+:::
+::::
+-->
+
+[Cite this paper]{.sub-heading}
+
+```{=html}
+<div class="credit">
+  <div class="credit-label">Reference</div>
+  <div class="credit-source">
+    Rosser S and Chalk D (2026).
+    <a href="https://doi.org/10.1080/17477778.2026.2663849">Vidigi: a Python library for interactive-animated visualisations of discrete event simulation models</a>.
+    Journal of Simulation, 1–22 ·
+    <a href="https://doi.org/10.1080/17477778.2026.2663849">10.1080/17477778.2026.2663849</a>
+  </div>
+  <div class="placeholder">✍ PLACEHOLDER: optional note on citing the software (Zenodo) versus the paper.</div>
+</div>
+```
+
+```{.bibtex filename="BibTeX"}
+@article{Rosser_2026,
+  title     = {Vidigi: a Python library for interactive-animated visualisations of discrete event simulation models},
+  author    = {Rosser, Sammi and Chalk, Daniel},
+  journal   = {Journal of Simulation},
+  publisher = {Informa UK Limited},
+  year      = {2026},
+  month     = May,
+  pages     = {1–22},
+  ISSN      = {1747-7786},
+  DOI       = {10.1080/17477778.2026.2663849},
+  url       = {http://dx.doi.org/10.1080/17477778.2026.2663849}
+}
+```
+
+[Related]{.sub-heading}
+
+```{=html}
+<div class="related">
+  <a href="../projects/python-packages/index.html#vidigi">
+    <span class="related-title"><i class="fa-brands fa-python" aria-hidden="true"></i> vidigi on this site</span>
+    <span class="related-where">Python Packages</span>
+  </a>
+  <a href="../talks/sw25_vidigi/sw25.html">
+    <span class="related-title"><i class="fa-solid fa-image" aria-hidden="true"></i> SW25 poster</span>
+    <span class="related-where">OR Society Simulation Workshop 2025</span>
+  </a>
+  <a href="https://doi.org/10.5281/zenodo.14635602">
+    <span class="related-title"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Software archive</span>
+    <span class="related-where">10.5281/zenodo.14635602 (Zenodo)</span>
+  </a>
+  <a href="https://hsma-tools.github.io/vidigi/">
+    <span class="related-title"><i class="fa-solid fa-book" aria-hidden="true"></i> vidigi docs</span>
+    <span class="related-where">hsma-tools.github.io/vidigi</span>
+  </a>
+</div>
+```
+::::::
+
+:::::: {.showcase-footer}
+:::: {.ext-links}
+[{{< fa brands orcid >}} ORCID](https://orcid.org/0000-0002-9552-8988){.btn-ext style="--accent: #5b6372;"}
+[{{< fa brands github >}} vidigi](https://github.com/hsma-tools/vidigi){.btn-ext style="--accent: #0e7490;"}
+::::
+
+[✍ PLACEHOLDER: optional sign-off.]{.placeholder}
+::::::

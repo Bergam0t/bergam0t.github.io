@@ -30,6 +30,8 @@ website:
           text: Claude Code Skills and Projects
         - href: projects/python-packages/index.qmd
           text: Python Packages
+      - href: papers/index.qmd
+        text: Papers
 
 format:
   html:
