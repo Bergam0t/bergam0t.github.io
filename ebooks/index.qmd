@@ -3,7 +3,7 @@ title: "eBooks"
 title-block-style: none
 page-layout: full
 toc: false
-body-classes: showcase
+body-classes: showcase prose-headings
 css:
   - ../projects/showcase-common.css
   - ebooks.css
@@ -16,7 +16,7 @@ css:
 -->
 
 :::::: {.showcase-hero .deco-panel}
-[Free HSMA eBooks]{.hero-kicker}
+[Free HSMA eBooks]{.hero-kicker .is-text}
 
 # eBooks {.hero-title .unnumbered .unlisted}
 

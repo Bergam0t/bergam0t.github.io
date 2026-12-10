@@ -1,0 +1,14 @@
+```{=html}
+<ul class="talk-list list">
+<% for (const item of items) { %>
+  <li <%= metadataAttrs(item) %>>
+    <a class="talk-card" href="<%- item.path %>">
+      <span class="talk-kicker"><%= item.kicker %></span>
+      <% if (item.image) { %><img src="<%- item.image %>" alt="" loading="lazy"><% } %>
+      <span class="talk-title listing-title"><%= item.title %></span>
+      <span class="talk-date listing-date"><%= item.when || item.date %></span>
+    </a>
+  </li>
+<% } %>
+</ul>
+```

@@ -3,7 +3,7 @@ title: "Web Design"
 title-block-style: none
 page-layout: full
 toc: false
-body-classes: showcase
+body-classes: showcase prose-headings
 css:
   - ../showcase-common.css
   - web-design.css

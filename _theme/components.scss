@@ -27,9 +27,20 @@ h1, h2, h3, h4, h5, h6,
   letter-spacing: 0.01em;
 }
 
-h2, .h2 {
-  border-bottom-color: var(--ds-rule);
+// Sizes come from the scale. h4 and below are spaced-capital labels, so they
+// don't compete with the gold headings above them.
+h1, .h1 { font-size: var(--ds-step-4); }
+h2, .h2 { font-size: var(--ds-step-3); border-bottom-color: var(--ds-rule); }
+h3, .h3 { font-size: var(--ds-step-2); }
+h4, .h4,
+h5, .h5,
+h6, .h6 {
+  font-size: var(--ds-step--1);
+  text-transform: uppercase;
+  letter-spacing: var(--ds-label-tracking);
 }
+h4, .h4 { font-size: var(--ds-step-0); color: var(--ds-text); }
+h5, .h5, h6, .h6 { color: var(--ds-text-muted); }
 
 .subtitle,
 .quarto-title-meta-heading,
@@ -49,6 +60,42 @@ figcaption,
 :focus-visible {
   outline: 2px solid var(--ds-focus);
   outline-offset: 2px;
+}
+
+// The site is dark: native scrollbars and form controls should be too
+:root {
+  color-scheme: dark;
+  accent-color: var(--ds-gold);
+  caret-color: var(--ds-gold);
+  scrollbar-color: color-mix(in srgb, var(--ds-gold) 40%, var(--ds-chrome)) var(--ds-chrome);
+}
+
+// Anchored headings clear the fixed navbar
+html {
+  scroll-padding-top: 5rem;
+}
+
+h1, h2, h3, h4, .title, .deco-lede, figcaption, .credit-source {
+  text-wrap: balance;
+}
+
+:where(main) :where(p, li, dd, blockquote, .abstract) {
+  text-wrap: pretty;
+}
+
+:where(main) strong {
+  color: var(--ds-text-emphasis);
+}
+
+.deco-panel strong,
+.value-box strong {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.value-box:hover {
+    transform: none;
+  }
 }
 
 // Links in content: underlined, gold. :where() keeps specificity at a bare
@@ -74,10 +121,22 @@ hr {
 
 blockquote,
 .blockquote {
-  border-left: 3px solid var(--ds-gold);
+  position: relative;
+  border-left: 0;
   color: var(--ds-text);
-  font-style: italic;
-  padding-left: 1rem;
+  font-size: var(--ds-step-1);
+  padding: 0.25rem 0 0.25rem 2.75rem;
+
+  &::before {
+    content: "\201C";
+    position: absolute;
+    left: 0;
+    top: -0.25rem;
+    font-family: var(--ds-font-display);
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--ds-gold);
+  }
 }
 
 // --------------------------------------------------------------------------
@@ -173,7 +232,7 @@ h1, h2, h3, h4, h5, h6,
   padding: 0 0.5rem;
   margin-left: 0.25rem;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-sm);
   background: transparent;
   color: var(--ds-text-muted);
   font-size: 0.95rem;
@@ -229,7 +288,7 @@ code {
 
 :not(pre) > code {
   background-color: var(--ds-surface-2);
-  border-radius: 4px;
+  border-radius: var(--ds-radius-sm);
   padding: 0.1em 0.35em;
 }
 
@@ -294,31 +353,8 @@ pre.sourceCode {
 // --------------------------------------------------------------------------
 // Deco panel: the standout box used by the home page intro and every showcase
 // page header. Gold fill, ink (--ds-on-accent) type and ornament, square
-// edges. ::before draws the double frame and stepped corners, ::after the
-// sunburst. Ornaments are masks, so their colour still comes from a token.
+// edges. The frame, corners and sunburst are drawn in deco.scss.
 // --------------------------------------------------------------------------
-
-// A stepped corner bracket, drawn top-left and mirrored by $matrix
-@function deco-corner($matrix) {
-  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg transform='matrix(#{$matrix})' fill='none' stroke='black'%3E%3Cpath stroke-width='2' d='M1 44V15H8V8H15V1H44'/%3E%3Cpath d='M6 44V20H13V13H20V6H44'/%3E%3Cpath fill='black' stroke='none' d='M5 1L9 5L5 9L1 5Z'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-$deco-line: linear-gradient(#000 0 0);
-
-// Outer line, inner line 4px in, then the four corners
-$deco-frame:
-  $deco-line left top / 100% 1px no-repeat,
-  $deco-line left bottom / 100% 1px no-repeat,
-  $deco-line left top / 1px 100% no-repeat,
-  $deco-line right top / 1px 100% no-repeat,
-  $deco-line left 4px top 4px / calc(100% - 8px) 1px no-repeat,
-  $deco-line left 4px bottom 4px / calc(100% - 8px) 1px no-repeat,
-  $deco-line left 4px top 4px / 1px calc(100% - 8px) no-repeat,
-  $deco-line right 4px top 4px / 1px calc(100% - 8px) no-repeat,
-  deco-corner("1 0 0 1 0 0") left 9px top 9px / 44px 44px no-repeat,
-  deco-corner("-1 0 0 1 44 0") right 9px top 9px / 44px 44px no-repeat,
-  deco-corner("1 0 0 -1 0 44") left 9px bottom 9px / 44px 44px no-repeat,
-  deco-corner("-1 0 0 -1 44 44") right 9px bottom 9px / 44px 44px no-repeat;
 
 .deco-panel {
   position: relative;
@@ -330,40 +366,12 @@ $deco-frame:
   background: linear-gradient(160deg,
     color-mix(in srgb, var(--ds-gold) 78%, white),
     var(--ds-gold) 55%);
-  box-shadow:
-    0 0 0 1px var(--ds-gold),
-    0 0 0 6px var(--ds-bg),
-    0 0 0 7px var(--ds-rule),
-    var(--ds-shadow);
+  box-shadow: var(--ds-shadow);
 
   // Showcase page tokens, re-pointed at ink
   --sc-ink: var(--ds-on-accent);
   --sc-muted: var(--ds-on-accent);
   --sc-line: var(--ds-on-accent);
-}
-
-.deco-panel::before,
-.deco-panel::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-}
-
-.deco-panel::before {
-  inset: 8px;
-  background: var(--ds-on-accent);
-  -webkit-mask: $deco-frame;
-  mask: $deco-frame;
-}
-
-// Sunburst falling from the top centre
-.deco-panel::after {
-  inset: 13px;
-  background: repeating-conic-gradient(from 90deg at 50% 0,
-    var(--ds-on-accent) 0 3deg, transparent 3deg 11.25deg);
-  -webkit-mask: radial-gradient(ellipse 26rem 14rem at 50% 0, #000 15%, transparent 100%);
-  mask: radial-gradient(ellipse 26rem 14rem at 50% 0, #000 15%, transparent 100%);
-  opacity: 0.09;
 }
 
 // Content sits above both ornaments
@@ -387,31 +395,13 @@ $deco-frame:
   text-shadow: none;
 }
 
-// Divider under the title: line, diamond, line
-$deco-divider:
-  $deco-line left center / calc(50% - 10px) 1px no-repeat,
-  $deco-line right center / calc(50% - 10px) 1px no-repeat,
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z'/%3E%3C/svg%3E") center / 9px 9px no-repeat;
-
-.deco-panel :is(h1.hero-title, .deco-lede)::after {
-  content: "";
-  display: block;
-  width: 11rem;
-  max-width: 100%;
-  height: 9px;
-  margin-top: 0.6rem;
-  background: var(--ds-on-accent);
-  -webkit-mask: $deco-divider;
-  mask: $deco-divider;
-}
-
-.deco-panel a:not(.value-box) {
+.deco-panel a:not(.value-box):not(.btn-ext) {
   color: inherit;
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
 }
 
-.deco-panel a:not(.value-box):hover {
+.deco-panel a:not(.value-box):not(.btn-ext):hover {
   color: inherit;
   text-decoration-color: currentColor;
 }
@@ -419,11 +409,6 @@ $deco-divider:
 // The site's pale gold focus ring would vanish on gold
 .deco-panel :focus-visible {
   outline-color: var(--ds-on-accent);
-}
-
-.deco-panel li::marker {
-  content: "◆  ";
-  font-size: 0.7em;
 }
 
 .deco-panel code {
@@ -438,89 +423,6 @@ $deco-divider:
 
 .deco-panel .value-box {
   border-radius: 0;
-}
-
-// Value-boxes in a panel: jewel tiles inlaid in the gold. An ink outline sets
-// them into the panel, and a champagne hairline frame with stepped corners
-// echoes its border.
-
-// A stepped corner cut, drawn top-left and mirrored by $matrix
-@function deco-notch($matrix) {
-  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath transform='matrix(#{$matrix})' fill='none' stroke='black' d='M.5 16V8.5H4.5V4.5H8.5V.5H16'/%3E%3C/svg%3E");
-}
-
-$deco-tile-frame:
-  $deco-line left 16px top / calc(100% - 32px) 1px no-repeat,
-  $deco-line left 16px bottom / calc(100% - 32px) 1px no-repeat,
-  $deco-line left top 16px / 1px calc(100% - 32px) no-repeat,
-  $deco-line right top 16px / 1px calc(100% - 32px) no-repeat,
-  deco-notch("1 0 0 1 0 0") left top / 16px 16px no-repeat,
-  deco-notch("-1 0 0 1 16 0") right top / 16px 16px no-repeat,
-  deco-notch("1 0 0 -1 0 16") left bottom / 16px 16px no-repeat,
-  deco-notch("-1 0 0 -1 16 16") right bottom / 16px 16px no-repeat;
-
-.deco-panel .value-box {
-  --deco-champagne: color-mix(in srgb, var(--ds-gold) 45%, white);
-  --vb-icon-color: var(--deco-champagne);
-  position: relative;
-  box-shadow:
-    0 0 0 1px var(--ds-on-accent),
-    0 12px 22px -14px rgba(0, 0, 0, 0.75);
-}
-
-.deco-panel a.value-box:hover {
-  box-shadow:
-    0 0 0 1px var(--ds-on-accent),
-    0 16px 26px -14px rgba(0, 0, 0, 0.8);
-}
-
-.deco-panel .value-box::before {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  pointer-events: none;
-  background: color-mix(in srgb, var(--deco-champagne) 75%, transparent);
-  -webkit-mask: $deco-tile-frame;
-  mask: $deco-tile-frame;
-}
-
-// Label: spaced capitals with a short rule after
-.deco-panel .value-box .title {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-family: var(--ds-font-ui);
-  font-size: 0.74rem;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--deco-champagne);
-  opacity: 1;
-}
-
-.deco-panel .value-box .title::after {
-  content: "";
-  flex: 0 0 1.75rem;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.7;
-}
-
-.deco-panel .value-box .value {
-  font-family: var(--ds-font-display);
-  font-weight: 400;
-  font-synthesis-weight: none;
-  letter-spacing: 0.03em;
-}
-
-.deco-panel .value-box .chip {
-  font-size: 0.64rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  border-radius: 0;
-  background: transparent;
-  color: var(--deco-champagne);
-  border-color: color-mix(in srgb, var(--deco-champagne) 60%, transparent);
 }
 
 @media (max-width: 575.98px) {
@@ -542,10 +444,6 @@ $deco-tile-frame:
 .quarto-about-trestles .about-entity .about-link:hover {
   color: var(--ds-gold);
   border-color: var(--ds-gold);
-}
-
-.quarto-about-trestles .about-image {
-  box-shadow: 0 0 0 1px var(--ds-gold), 0 0 0 6px var(--ds-bg), 0 0 0 7px var(--ds-rule);
 }
 
 // Room for the panel's 7px outer ring
@@ -586,7 +484,7 @@ $ds-unmounted: ".no-mount, .no-mount *, .quarto-video *, .about-image, .value-bo
   max-width: 100%;
   background-color: var(--ds-mount);
   border: 8px solid var(--ds-mount);
-  border-radius: 3px;
+  border-radius: var(--ds-radius-sm);
   outline: 1px solid var(--ds-rule);
   outline-offset: 4px;
   box-shadow: var(--ds-shadow);

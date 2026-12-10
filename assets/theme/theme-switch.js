@@ -23,11 +23,11 @@
 
   var BUTTON = {
     professional: {
-      icon: "fa-solid fa-floppy-disk",
+      icon: '<path d="M2 1h9.5L15 4.500V15H1V2a1 1 0 0 1 1-1Zm2 1v4h7V2H4Zm4.500 .5v3h1.500v-3H8.500ZM3.500 9v5h9V9h-9Z"/>',
       label: "View the 1997 edition"
     },
     geocities: {
-      icon: "fa-solid fa-briefcase",
+      icon: '<path d="M5 2h6v2h4v10H1V4h4V2Zm1.500 1.500V4h3v-.5h-3Z"/>',
       label: "Back to professional"
     }
   };
@@ -124,7 +124,7 @@
     button.setAttribute("aria-pressed", theme === "geocities" ? "true" : "false");
     button.setAttribute("aria-label", spec.label);
     button.title = spec.label;
-    button.querySelector("i").className = spec.icon;
+    button.querySelector("svg").innerHTML = spec.icon;
     button.querySelector(".ds-theme-toggle-label").textContent = spec.label;
   }
 
@@ -133,7 +133,8 @@
     button.type = "button";
     button.className = "ds-theme-toggle";
     button.innerHTML =
-      '<i aria-hidden="true"></i><span class="ds-theme-toggle-label"></span>';
+      '<svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" fill-rule="evenodd" aria-hidden="true"></svg>' +
+      '<span class="ds-theme-toggle-label"></span>';
     button.addEventListener("click", function () {
       if (busy) return;
       busy = true;

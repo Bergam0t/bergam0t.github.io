@@ -1,0 +1,199 @@
+/*-- scss:rules --*/
+
+// ==========================================================================
+// Motion: page-load polish, scroll reveals, hover states and page
+// transitions. Professional skin only, and everything that moves sits inside
+// prefers-reduced-motion: no-preference.
+//
+// Loads after deco.scss and uses its masks ($deco-divider, $deco-tile-frame).
+// Movement uses `translate`/`scale`, never `transform`, so an entrance can't
+// override a component's own hover transform. Nothing is hidden by CSS alone:
+// scroll reveals only affect elements that assets/theme/motion.js has tagged.
+// ==========================================================================
+
+:root {
+  --ds-dur-1: 140ms;
+  --ds-dur-2: 260ms;
+  --ds-dur-3: 620ms;
+  --ds-ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ds-ease-deco: cubic-bezier(0.65, 0, 0.35, 1); // for lines being drawn
+  --ds-rise: 14px;
+  --ds-stagger: 70ms;
+}
+
+@keyframes ds-rise {
+  from { opacity: 0; translate: 0 var(--ds-rise); }
+}
+
+@keyframes ds-fade {
+  from { opacity: 0; }
+}
+
+@keyframes ds-draw {
+  from { scale: 0 1; }
+}
+
+// Both layers rest off the panel; the first sweeps across once
+@keyframes ds-sheen {
+  from { background-position: 100% 0, 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  // Cross-page fade, with the header held still and the hero morphing.
+  // geocities.css switches this off again.
+  @view-transition {
+    navigation: auto;
+  }
+
+  html:not([data-theme="geocities"]) {
+    // ----------------------------------------------------------------------
+    // Page load
+    // ----------------------------------------------------------------------
+    body::before {
+      animation: ds-fade 3s ease-in-out both; // the margin pattern lights up
+    }
+
+    .deco-panel {
+      // The sheen only ever lightens, so the ink keeps its contrast
+      background:
+        linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.3) 50%, transparent 58%)
+          0 0 / 250% 100% no-repeat,
+        linear-gradient(160deg, color-mix(in srgb, var(--ds-gold) 78%, white), var(--ds-gold) 55%);
+      animation:
+        ds-rise var(--ds-dur-3) var(--ds-ease-out) both,
+        ds-sheen 1.6s 450ms var(--ds-ease-deco) both;
+      view-transition-name: ds-hero; // one panel per page
+    }
+
+    .deco-panel :is(h1.hero-title, .deco-lede)::after {
+      transform-origin: left;
+      animation: ds-draw 700ms 250ms var(--ds-ease-deco) both;
+    }
+
+    .deco-panel .value-box {
+      animation: ds-rise 520ms calc(300ms + var(--ds-i, 0) * var(--ds-stagger)) var(--ds-ease-out) both;
+    }
+
+    @for $i from 2 through 6 {
+      .deco-panel .value-box:nth-child(#{$i}) {
+        --ds-i: #{$i - 1};
+      }
+    }
+
+    #quarto-header {
+      view-transition-name: ds-header;
+    }
+
+    // ----------------------------------------------------------------------
+    // Scroll reveals (classes added and removed by motion.js)
+    // ----------------------------------------------------------------------
+    .ds-reveal {
+      opacity: 0;
+      translate: 0 var(--ds-rise);
+    }
+
+    .ds-reveal.is-in {
+      opacity: 1;
+      translate: none;
+      transition:
+        opacity var(--ds-dur-3) var(--ds-ease-out) calc(var(--ds-i, 0) * var(--ds-stagger)),
+        translate var(--ds-dur-3) var(--ds-ease-out) calc(var(--ds-i, 0) * var(--ds-stagger));
+    }
+
+    // ----------------------------------------------------------------------
+    // Hover and focus: only what you can click moves
+    // ----------------------------------------------------------------------
+    :where(main, .nav-footer) a {
+      transition:
+        color var(--ds-dur-1),
+        text-decoration-color var(--ds-dur-1),
+        text-underline-offset var(--ds-dur-1) var(--ds-ease-out);
+    }
+
+    :where(main, .nav-footer) a:hover {
+      text-underline-offset: 0.1em;
+    }
+
+    // Navbar: the line-diamond-line divider draws out from the centre.
+    // ::before, because Bootstrap's dropdown caret is ::after.
+    @media (min-width: 992px) {
+      #quarto-header .navbar-nav.me-auto .nav-link {
+        position: relative;
+
+        &::before {
+          content: "";
+          position: absolute;
+          inset: auto 0.4rem -0.3rem;
+          height: 9px;
+          background: var(--ds-gold);
+          -webkit-mask: $deco-divider;
+          mask: $deco-divider;
+          scale: 0 1;
+          transition: scale var(--ds-dur-2) var(--ds-ease-deco);
+        }
+
+        &:is(:hover, :focus-visible, .active)::before {
+          scale: 1 1;
+        }
+      }
+    }
+
+    // Clickable cards: a small lift, and the stepped-corner frame fades in
+    :is(.related a, .sessions a, .talk-card, .home-featured > *, a.book-cover) {
+      position: relative;
+      transition:
+        translate var(--ds-dur-2) var(--ds-ease-out),
+        box-shadow var(--ds-dur-2),
+        border-color var(--ds-dur-2),
+        background-color var(--ds-dur-2);
+
+      &:hover {
+        translate: 0 -3px;
+        box-shadow: var(--ds-shadow);
+      }
+    }
+
+    :is(.related a, .sessions a, .talk-card, .home-featured > *) {
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        z-index: 1;
+        pointer-events: none;
+        background: var(--accent, var(--ds-gold));
+        opacity: 0;
+        -webkit-mask: $deco-tile-frame;
+        mask: $deco-tile-frame;
+        transition: opacity var(--ds-dur-2);
+      }
+
+      &:is(:hover, :focus-visible, :focus-within)::after {
+        opacity: 0.6;
+      }
+    }
+
+    a.value-box {
+      transition: transform var(--ds-dur-2) var(--ds-ease-out), box-shadow var(--ds-dur-2);
+    }
+
+    .btn-ext:active {
+      translate: 0 1px;
+    }
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 280ms;
+    animation-timing-function: var(--ds-ease-out);
+  }
+}
+
+@media print {
+  html .ds-reveal {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}

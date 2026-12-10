@@ -1,0 +1,29 @@
+---
+title: "Talks and Posters"
+title-block-style: none
+page-layout: full
+toc: false
+body-classes: showcase prose-headings
+css:
+  - ../projects/showcase-common.css
+  - talks.css
+  - listing.css
+listing:
+  id: talks
+  template: talks.ejs
+  contents:
+    - "*/*.qmd"
+  sort: "date desc"
+  date-format: "D MMMM YYYY"
+  categories: false
+  sort-ui: false
+  filter-ui: false
+  page-size: 50
+---
+
+:::::: {.showcase-hero .deco-panel}
+# Talks and Posters {.hero-title .unnumbered .unlisted}
+::::::
+
+::: {#talks}
+:::

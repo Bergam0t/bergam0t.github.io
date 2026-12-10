@@ -1,40 +1,53 @@
 ---
-format:
-    html:
-        toc: false
-        page-layout: full
+title: "NHS R 2023 Conference (Online): Extending PowerBI’s Visualisation Capabilities – R and Plotly to the rescue!"
+date: 2023-10-11
+date-format: "D MMMM YYYY"
+kicker: "RPySOC 2023 · Plenary talk"
+title-block-style: none
+page-layout: full
+toc: false
+body-classes: showcase prose-headings talk
+css:
+  - ../../projects/showcase-common.css
+  - ../talks.css
 ---
 
-# NHS R 2023 Conference (Online): Extending PowerBI’s Visualisation Capabilities – R and Plotly to the rescue!
+:::::: {.showcase-hero .deco-panel}
+[RPySOC 2023 · Plenary talk]{.hero-kicker .is-text}
 
-#### Wednesday 11th October 2023
+# NHS R 2023 Conference (Online): Extending PowerBI’s Visualisation Capabilities – R and Plotly to the rescue! {.hero-title .unnumbered .unlisted}
 
-{{< video https://youtu.be/3uSbLT7ISPc?si=VqB3co_cTTWXgniX&t=2063 >}}
+::: {.talk-meta}
+[11 October 2023]{.chip} [Online]{.chip}
+:::
+::::::
 
-##### SPC Visual
+{{< video https://youtu.be/3uSbLT7ISPc?si=VqB3co_cTTWXgniX&t=2063 title="Recording of the talk" >}}
+
+## SPC Visual
 
 This custom R-powered PowerBI visual, based off the NHSRplotthedots package, allows SPC charts to be created within PowerBI that automatically adhere to the making data count guidance.
 
-![](assets/2025-11-24-10-01-16.png)
+![](assets/2025-11-24-10-01-16.png){fig-alt="Four statistical process control charts in a Power BI report, with points highlighted where performance has changed" loading="lazy"}
 
 Extensive customisation is available through built-in menus. Multiple output types are possible, including faceted graphs, metric cards, and several summary tables.
 
 **Repository**: <https://github.com/Bergam0t/nhs_ptd_power_bi>
 
-##### Health and Social Care Service Use Timelines (Theographs/Pearn Charts) for overlapping data
+## Health and Social Care Service Use Timelines (Theographs/Pearn Charts) for overlapping data
 
 This custom R-powered PowerBI visual takes a simple, routinely collected dataset of patient history and displays it in a clear format.
 
 Long-term referrals as well as individual interactions with services can be shown, with customisable tooltips, allowing clinicians to get an overview of a patient's history in a quick glance and spot repeated patterns of service interaction. Designed initially for use in mental health services, where clients can have more than a decade of data, thousands of contacts, and systems which display these details as rows of text rather than in a way that allows easy interpretation.
 
-![](assets/2025-11-24-10-02-46.png)
+![](assets/2025-11-24-10-02-46.png){fig-alt="Timeline of one client's service use, with a row per service showing referrals and contacts, and a tooltip for a crisis line call" loading="lazy"}
 
 **Repository**: <https://github.com/Bergam0t/community_service_timelines>
 
-##### Health and Social Care Service Use Timelines (Theographs/Pearn Charts) for non-overlapping data
+## Health and Social Care Service Use Timelines (Theographs/Pearn Charts) for non-overlapping data
 
 A second visual is designed specifically for non-overlapping data, such as ward stays.
 
-![](assets/2025-11-24-10-03-49.png)
+![](assets/2025-11-24-10-03-49.png){fig-alt="Timeline of one client's ward stays, drawn as labelled bars showing the ward name and number of days" loading="lazy"}
 
 **Repository**: <https://github.com/Bergam0t/inpatient_timelines>

@@ -4,7 +4,7 @@ title-block-style: none
 page-layout: full
 toc: false
 code-overflow: wrap
-body-classes: showcase
+body-classes: showcase prose-headings
 css:
   - ../projects/showcase-common.css
   - papers.css
@@ -23,7 +23,7 @@ filters:
 -->
 
 :::::: {.showcase-hero .deco-panel}
-[ORCID [0000-0002-9552-8988](https://orcid.org/0000-0002-9552-8988)]{.hero-kicker}
+[ORCID [0000-0002-9552-8988](https://orcid.org/0000-0002-9552-8988)]{.hero-kicker .is-text}
 
 # Papers {.hero-title .unnumbered .unlisted}
 

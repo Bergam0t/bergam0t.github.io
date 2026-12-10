@@ -19,3 +19,30 @@ re-render. Keep the unused patterns unless asked to remove them.
 - `--ds-deco-strength` sets how strong the pattern is, `--ds-deco-clear` how far
   it stays from the content. The pattern is hidden below 1400px wide.
 - The GeoCities skin is deliberately left without any of the deco accents.
+  Ornaments therefore go in `_theme/deco.scss` (scoped away from GeoCities),
+  not in `_theme/components.scss`.
+
+## Motion
+
+`_theme/motion.scss` holds page-load, hover and page-transition effects;
+`assets/theme/motion.js` does the scroll reveals.
+
+- Anything that moves sits inside `prefers-reduced-motion: no-preference` and
+  excludes GeoCities.
+- Content is never hidden by CSS alone: only elements the script has tagged,
+  and only ones that start below the fold. New components to reveal go in its
+  `SELECTOR` list.
+- Move things with `translate`/`scale`, not `transform`, so entrances don't
+  override hover effects.
+
+## Placeholders
+
+Unwritten `.placeholder` blocks (and boxes that only hold one) are hidden on the
+rendered site by `_theme/placeholders.html`. To see them:
+`quarto preview --profile draft`.
+
+## Talks
+
+Each talk page needs `date` and `kicker` in its front matter; `talks/index.qmd`
+lists them automatically (`when` overrides the displayed date). The home page's
+"Latest talk" card is written by hand in `index.qmd`.

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path fill="#13281F" stroke="#D9B45A" stroke-width="3" d="M17 2H47L62 17V47L47 62H17L2 47V17Z"/>
+  <path fill="none" stroke="#D9B45A" stroke-width="1" d="M19 7H45L57 19V45L45 57H19L7 45V19Z"/>
+  <text x="32" y="42" fill="#E2C46E" font-family="Georgia, 'Times New Roman', serif" font-size="27" text-anchor="middle">SR</text>
+</svg>

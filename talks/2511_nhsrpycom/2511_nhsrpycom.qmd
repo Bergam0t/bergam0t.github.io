@@ -1,36 +1,67 @@
 ---
-title: NHSRPySOC 2025 - NHS-R/NHS.pycom Open Source Conference - Keynote
-format:
-    html:
-        toc: true
-        toc-depth: 3
-        toc-fold: 3
-        page-layout: full
+title: "NHSRPySOC 2025 - NHS-R/NHS.pycom Open Source Conference - Keynote"
+date: 2025-11-14
+date-format: "D MMMM YYYY"
+kicker: "RPySOC 2025 · Keynote"
+title-block-style: none
+page-layout: full
+toc: true
+toc-depth: 3
+toc-expand: 1
+body-classes: showcase prose-headings talk
+css:
+  - ../../projects/showcase-common.css
+  - ../talks.css
 ---
 
-#### Friday 14th November 2025 {.unlisted}
+:::::: {.showcase-hero .deco-panel}
+[RPySOC 2025 · Keynote]{.hero-kicker .is-text}
+
+# NHSRPySOC 2025 - NHS-R/NHS.pycom Open Source Conference - Keynote {.hero-title .unnumbered .unlisted}
+
+::: {.talk-meta}
+[14 November 2025]{.chip} [Keynote]{.chip}
+:::
+
+::: {.ext-links}
+[{{< fa play >}} Recording](#recording){.btn-ext}
+[{{< fa up-right-from-square >}} Open slides](https://sammirosser.com/RPySOC-2025-keynote/#/title-slide){.btn-ext}
+[{{< fa brands github >}} Slide code](https://github.com/Bergam0t/RPySOC-2025-keynote){.btn-ext}
+:::
+::::::
 
 ## Recording
 
-{{< video https://youtu.be/JU0DG0hB1bQ?si=5JBDJiSFCc-KKb02 >}}
+{{< video https://youtu.be/JU0DG0hB1bQ?si=5JBDJiSFCc-KKb02 title="Recording of the keynote" >}}
 
 ## Slides
 
-<iframe width="900" height="700" src="https://sammirosser.com/RPySOC-2025-keynote/#/title-slide" title="NHS RPYSOC Conference 2025 Presentation"></iframe>
-
-Click [here](https://sammirosser.com/RPySOC-2025-keynote/#/title-slide) to open the slides in a new window.
-
-Click [here](https://github.com/Bergam0t/RPySOC-2025-keynote) to open the code for the slides.
+```{=html}
+<figure class="projector" style="--accent: var(--ds-verdigris);">
+  <div class="projector-bar"><span class="dot"></span>Slides</div>
+  <div class="projector-screen">
+    <iframe src="https://sammirosser.com/RPySOC-2025-keynote/#/title-slide" title="NHS RPYSOC Conference 2025 presentation" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+  </div>
+</figure>
+```
 
 ## The Healthcare Services Analytics & Decision Science Atlas
 
 ### Access the Atlas
 
-<iframe width="900" height="700" src="https://atlas.hsma.co.uk/packages_projects_tools/packages_projects_tools" title="HSMA Atlas"></iframe>
+```{=html}
+<figure class="projector" style="--accent: var(--ds-heather);">
+  <div class="projector-bar"><span class="dot"></span>atlas.hsma.co.uk</div>
+  <div class="projector-screen tall">
+    <iframe src="https://atlas.hsma.co.uk/" title="HSMA Atlas" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+  </div>
+</figure>
+```
 
-Click [here (https://atlas.hsma.co.uk/)](https://atlas.hsma.co.uk/) to open the atlas in a new window.
-
-Click [here (https://github.com/hsma-programme/decision_intelligence_atlas)](https://github.com/hsma-programme/decision_intelligence_atlas) to open the code for the atlas.
+::: {.ext-links}
+[{{< fa globe >}} Open the atlas](https://atlas.hsma.co.uk/){.btn-ext}
+[{{< fa brands github >}} Atlas code](https://github.com/hsma-programme/decision_intelligence_atlas){.btn-ext}
+:::
 
 ### Contribute to the Atlas
 
@@ -42,7 +73,7 @@ Head to the readme for the atlas to find out how you can contribute. You don't n
 
 ### The tapestry of reusability
 
-![](assets/tor.svg){height="600px"}
+![](assets/tor.svg){.tapestry fig-alt="The tapestry of reusability: ten hexagons labelled GitHub, README.md, licence, docstrings, documentation, folder structure, auto-linter, issues and projects, tests, and package mindset" loading="lazy"}
 
 ### GitHub
 
@@ -73,15 +104,15 @@ You may wish to use these as inspiration for setting up your own template, or ju
 
 If you create it via Github, it helps you choose one and make the file!
 
-![](assets/2025-11-03-16-23-21.png)
+![](assets/2025-11-03-16-23-21.png){fig-alt="GitHub's Add file menu, with Create new file and Upload files" loading="lazy"}
 
-![](assets/2025-11-03-16-23-56.png)
+![](assets/2025-11-03-16-23-56.png){fig-alt="GitHub's new file screen with an empty file name box" loading="lazy"}
 
-![](assets/2025-11-03-16-24-44.png)
+![](assets/2025-11-03-16-24-44.png){fig-alt="A new file named LICENCE.md, with a Choose a license template button" loading="lazy"}
 
-![](assets/2025-11-03-16-25-11.png)
+![](assets/2025-11-03-16-25-11.png){fig-alt="GitHub's list of licence templates" loading="lazy"}
 
-![](assets/2025-11-03-16-38-21.png)
+![](assets/2025-11-03-16-38-21.png){fig-alt="The MIT licence template, showing its permissions and limitations and boxes for year and name" loading="lazy"}
 
 #### What licence should I use?
 
@@ -106,7 +137,7 @@ If you create it via Github, it helps you choose one and make the file!
     - I'm Bergam0t on Github.
     - My readme is in this repository: [github.com/Bergam0t/Bergam0t](https://github.com/Bergam0t/Bergam0t)
     - You can see it on my profile: [github.com/Bergam0t](https://github.com/Bergam0t)
-    - ![](assets/2025-11-11-14-11-40.png)
+    - ![](assets/2025-11-11-14-11-40.png){fig-alt="Sammi's GitHub profile page showing a profile readme" loading="lazy"}
 - Here are some more details from GitHub on this: [docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme)
 - There are lots of cool examples out there
     - This is a great one from one of my colleagues: [github.com/amyheather](https://github.com/amyheather)
@@ -175,31 +206,31 @@ Note that this is only possible only public repositories and the resulting site 
 
 In your repo, go to 'settings'.
 
-![](assets/2025-11-11-18-18-05.png)
+![](assets/2025-11-11-18-18-05.png){fig-alt="A repository's tab bar on GitHub, ending in Settings" loading="lazy"}
 
 Select 'pages' in the menu on the left.
 
-![](assets/2025-11-11-18-18-25.png)
+![](assets/2025-11-11-18-18-25.png){fig-alt="The repository settings menu with Pages selected" loading="lazy"}
 
 The quickest/easiest option is to 'deploy from a branch'.
 
-![](assets/2025-11-11-18-18-49.png)
+![](assets/2025-11-11-18-18-49.png){fig-alt="Build and deployment source set to Deploy from a branch" loading="lazy"}
 
 I prefer to publish from the /docs folder as this keeps everything neater. This will then look in the relevant folder for a file called `index.html`, which will become the homepage of your document.
 
-![](assets/2025-11-11-18-19-06.png)
+![](assets/2025-11-11-18-19-06.png){fig-alt="Pages branch settings set to the main branch and the docs folder" loading="lazy"}
 
 Once you've done this, head over to the settings cog of your repository.
 
-![](assets/2025-11-11-18-26-52.png)
+![](assets/2025-11-11-18-26-52.png){fig-alt="A repository's About panel with its settings cog" loading="lazy"}
 
 Opening this will give you a space to add a description of your repository, as well as add the link.
 
-![](assets/2025-11-11-18-27-49.png)
+![](assets/2025-11-11-18-27-49.png){fig-alt="The Edit repository details box with an empty website field" loading="lazy"}
 
 Ticking the 'use your GitHub pages site' option will automatically put a link to the site in the description.
 
-![](assets/2025-11-11-18-28-16.png)
+![](assets/2025-11-11-18-28-16.png){fig-alt="The same box with Use your GitHub Pages website ticked and the link filled in" loading="lazy"}
 
 **Quarto and GitHub pages**
 
@@ -241,7 +272,7 @@ If you like, you can also make yourself a portfolio site. This is another great 
 
 ### Auto-linting
 
-- Ruff is a brilliant option for Python linting in VSCode: [https://marketplace.visualstudio.com/items?itemName=charliermarsh.ruff](marketplace.visualstudio.com/items?itemName=charliermarsh.ruff)
+- Ruff is a brilliant option for Python linting in VSCode: [https://marketplace.visualstudio.com/items?itemName=charliermarsh.ruff](https://marketplace.visualstudio.com/items?itemName=charliermarsh.ruff)
     - scroll down to the section 'settings' --> 'Configuring VSCode' to see how to set it up to lint-on-save. It's well worth it!
 
 - Air is apparently a great option for R in both VSCode and Positron, though I haven't used it myself: [posit-dev.github.io/air/editor-vscode.html](https://posit-dev.github.io/air/editor-vscode.html)
@@ -250,7 +281,7 @@ If you like, you can also make yourself a portfolio site. This is another great 
 - While there is some support for Air in RStudio, you may be better off with the [styler](https://styler.r-lib.org/) package
     - There's some good information [on R for the rest of us](https://rfortherestofus.com/2024/03/styler-package) about using styler via the RStudio command palette (towards the end of the article)
     - It should also be possible to set it to style on save via the R settings (image credit: [kevinushey](https://github.com/kevinushey) on GitHub: [github.com/rstudio/rstudio/issues/2563](https://github.com/rstudio/rstudio/issues/2563))
-    ![](assets/2025-11-11-18-38-31.png)
+    ![](assets/2025-11-11-18-38-31.png){fig-alt="RStudio's code formatting options with styler chosen as the formatter" loading="lazy"}
 
 ### Tests
 
@@ -288,7 +319,7 @@ For Python, the best introduction I've found is by [Professor Tom Monks](https:/
 
 #### R
 
-The [r packages](r-pkgs.org) ebook by Hadley Wickham and Jennifer Bryan is a great resource
+The [r packages](https://r-pkgs.org) ebook by Hadley Wickham and Jennifer Bryan is a great resource
 
 I think the welcome page has a great bit of advice:
 

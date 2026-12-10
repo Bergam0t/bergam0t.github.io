@@ -56,6 +56,11 @@ html[data-theme="geocities"] {
   --ds-shadow: none;
 }
 
+/* 1997 had no page transitions */
+@view-transition {
+  navigation: none;
+}
+
 /* A starfield drawn in CSS: no image to download for the stub */
 html[data-theme="geocities"] body {
   background-color: #000;

@@ -1,7 +1,12 @@
 ---
 title: "Sammi Rosser"
 description-meta: "Sammi Rosser - Data Science & Operational Research in Healthcare"
-image: "profile.JPG"
+image: "profile-640.jpg"
+image-alt: "Portrait of Sammi Rosser"
+subtitle: "Trainer, HSMA Programme · Data science and operational research in healthcare"
+css:
+  - projects/showcase-common.css
+  - home.css
 page-navigation: false
 toc: false
 #sidebar: false
@@ -43,12 +48,15 @@ about:
 
 ---
 
-:::{#hero-heading .deco-panel}
+:::::: {#hero-heading}
 
+::::: {.deco-panel}
 [Hi there - I'm Sammi! [🚵 🏸 🎷 👩‍💻]{.deco-emoji}]{.deco-lede}
 
 I'm currently a trainer on the Health Service Modelling Associates (HSMA) Programme, teaching public sector analysts, clinicians and managers how to use and apply data science and operational research techniques. I was previously a data analyst, and later data scientist, in a mental health trust in the NHS.
+:::::
 
+::::: {.specialisms}
 I work with and teach a range of technologies to students on the HSMA programme, specialising in
 
 - discrete event simulation (DES)
@@ -58,9 +66,24 @@ I work with and teach a range of technologies to students on the HSMA programme,
 - tree-based machine learning models
 - explainable AI
 - reproducible reporting with Quarto
+:::::
 
+::::::
 
-:::
+::::: {.home-featured}
+:::: {}
+[Python Packages]{.feature-kicker}
+[vidigi · lokigi · stlitepack](projects/python-packages/index.qmd)
+::::
+:::: {}
+[Free HSMA eBooks]{.feature-kicker}
+[Python, DES, geographic and web apps](ebooks/index.qmd)
+::::
+:::: {}
+[Latest talk]{.feature-kicker}
+[Python They Wrote Podcast](talks/2612_pythontheywrote/2612_pythontheywrote.qmd)
+::::
+:::::
 
 We teach exclusively free and open source software on HSMA - primarily using the Python programming language - and all HSMA training material is released under a non-commercial open source licence, so check out [hsma.co.uk/learn](https://hsma.co.uk/learn) if you'd like to work through our teaching sessions, which include all lecture recordings and coding exercises from the full programme, at your own pace. No prior Python experience is necessary - we start from the very beginning!
 
@@ -75,6 +98,16 @@ I'm passionate about making the outputs of the techniques we teach easier for st
 
 You can find out more about vidigi via my [SW25 poster here](talks/sw25_vidigi/sw25.qmd). Here's an example of it in action with a simulated emergency department![^1]
 
-![](vidigi.gif)
+```{=html}
+<figure class="projector home-demo" style="--accent: var(--ds-verdigris)">
+  <div class="projector-bar"><span class="dot"></span>vidigi<code>emergency department</code></div>
+  <div class="projector-screen">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="vidigi-still.png">
+      <img class="no-mount" src="vidigi.gif" width="1626" height="864" loading="lazy" alt="Animation of patients queuing and moving between triage, trauma and non-trauma areas of a simulated emergency department">
+    </picture>
+  </div>
+</figure>
+```
 
 [^1]: Original Model from Thomas Monks. (2022), which is itself a free and open implementation of the Treatment Centre Model from Nelson (2013). TomMonks/treatment-centre-sim: v0.1.0 (v0.1.0). Zenodo. [https://doi.org/10.5281/zenodo.6497477](https://doi.org/10.5281/zenodo.6497477) Animation created by Sammi Rosser as part of vidigi testing.

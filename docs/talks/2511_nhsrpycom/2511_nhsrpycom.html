@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="dcterms.date" content="2025-11-14">
 
 <title>NHSRPySOC 2025 - NHS-R/NHS.pycom Open Source Conference - Keynote – Sammi Rosser</title>
 <style>
@@ -71,16 +72,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
+<link href="../../assets/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-1f6b49074e5d0829091baadfd4d4b39d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-d477fd7d35f680afbe4c44502ea1ff27.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-84d13198229048073af4d67b301aa3a2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/fontawesome6-1.2.0/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -108,13 +112,93 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Site skin: decided before first paint so the page never flashes the wrong one.
+     Order of precedence: ?theme=<name> in the URL, then the saved choice, then
+     "professional". Only known skins are accepted. See assets/theme/theme-switch.js. -->
+<script>
+  (function () {
+    var KNOWN = { professional: 1, geocities: 1 };
+    var theme = "professional";
+    try {
+      var fromUrl = new URLSearchParams(location.search).get("theme");
+      if (fromUrl && KNOWN[fromUrl]) {
+        theme = fromUrl;
+        localStorage.setItem("sr-theme", theme);
+      } else {
+        var saved = localStorage.getItem("sr-theme");
+        if (saved && KNOWN[saved]) theme = saved;
+      }
+    } catch (e) { /* storage blocked: stay professional */ }
+    document.documentElement.setAttribute("data-theme", theme);
+    if (theme === "geocities") {
+      var link = document.createElement("link");
+      link.id = "gc-css";
+      link.rel = "stylesheet";
+      link.href = "/assets/theme/geocities/geocities.css";
+      document.head.appendChild(link);
+    }
+  })();
+</script>
+<meta name="theme-color" content="#0E1F17">
+<link rel="preload" href="../../assets/fonts/faculty-glyphic.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="../../assets/fonts/federo.woff2" as="font" type="font/woff2" crossorigin="">
+<script src="../../assets/theme/theme-switch.js" defer=""></script>
+<script src="../../assets/theme/motion.js" defer=""></script>
+<style>
+
+  /* Unwritten text, and the boxes that only exist to hold it. Preview with
+
+     `quarto preview --profile draft` to see them. */
+
+  html:not(.show-drafts) :is(
+
+    .placeholder,
+
+    .figure-slots figure:has(.slot),
+
+    .photo-slot:has(.placeholder),
+
+    .browser.is-empty,
+
+    .group-band:has(.placeholder),
+
+    .sub-heading:has(+ .figure-slots .slot),
+
+    .figure-slots:not(:has(img)),
+
+    .ext-demo:has(.video-frame .placeholder)
+
+  ) {
+
+    display: none !important;
+
+  }
+
+  html:not(.show-drafts) .ext-body:has(.video-frame .placeholder),
+
+  html:not(.show-drafts) .event:has(.photo-slot .placeholder) {
+
+    grid-template-columns: minmax(0, 1fr);
+
+  }
+
+</style>
 
 
-<link rel="stylesheet" href="../../styles.css">
+
+<link rel="stylesheet" href="../../projects/showcase-common.css">
+<link rel="stylesheet" href="../talks.css">
+<meta property="og:title" content="NHSRPySOC 2025 - NHS-R/NHS.pycom Open Source Conference - Keynote – Sammi Rosser">
+<meta property="og:image" content="https://sammirosser.com/talks/2511_nhsrpycom/assets/tor.svg">
+<meta property="og:site_name" content="Sammi Rosser">
+<meta property="og:image:alt" content="The tapestry of reusability: ten hexagons labelled GitHub, README.md, licence, docstrings, documentation, folder structure, auto-linter, issues and projects, tests, and package mindset">
+<meta name="twitter:title" content="NHSRPySOC 2025 - NHS-R/NHS.pycom Open Source Conference - Keynote – Sammi Rosser">
+<meta name="twitter:image" content="https://sammirosser.com/talks/2511_nhsrpycom/assets/tor.svg">
+<meta name="twitter:image:alt" content="The tapestry of reusability: ten hexagons labelled GitHub, README.md, licence, docstrings, documentation, folder structure, auto-linter, issues and projects, tests, and package mindset">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed showcase prose-headings talk quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -132,44 +216,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html"> 
-<span class="menu-text">Home</span></a>
+    <a class="nav-link" href="../../talks/index.html"> 
+<span class="menu-text">Talks</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-talks-and-posters" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Talks and Posters</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-talks-and-posters">    
-        <li>
-    <a class="dropdown-item" href="../../talks/2511_nhsrpycom/2511_nhsrpycom.html">
- <span class="dropdown-text">RPySOC 2025 Keynote</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../talks/sw25_vidigi/sw25.html">
- <span class="dropdown-text">OR Society Simulation Workshop 2025 Poster</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../talks/2411_nhsr/2411_nhsr.html">
- <span class="dropdown-text">RPySOC 2024 Lightning Talk</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../talks/2402_dsnhs/2402_dsnhs.html">
- <span class="dropdown-text">SWAIH Insight Talk</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../talks/2310_nhsr/2310_nhsr.html">
- <span class="dropdown-text">RPySOC 2023 Plenary Talk</span></a>
-  </li>  
-    </ul>
-  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Projects</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-projects">    
         <li>
-    <a class="dropdown-item" href="../../projects/des_playground.html">
- <span class="dropdown-text">The DES Playground</span></a>
+    <a class="dropdown-item" href="../../projects/python-packages/index.html">
+ <span class="dropdown-text">Python Packages</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/playgrounds/index.html">
+ <span class="dropdown-text">Playgrounds</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../projects/quarto-extensions/index.html">
@@ -180,8 +241,71 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Claude Code Skills and Projects</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../../projects/python-packages/index.html">
- <span class="dropdown-text">Python Packages</span></a>
+    <a class="dropdown-item" href="../../projects/web-design/index.html">
+ <span class="dropdown-text">Web Design</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../teaching/index.html"> 
+<span class="menu-text">Teaching</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-writing" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Writing</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-writing">    
+        <li>
+    <a class="dropdown-item" href="../../ebooks/index.html">
+ <span class="dropdown-text">eBooks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../papers/index.html">
+ <span class="dropdown-text">Papers</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../community/index.html"> 
+<span class="menu-text">Community</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bi-github" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+ <span class="menu-text"></span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-bi-github">    
+        <li>
+    <a class="dropdown-item" href="https://github.com/Bergam0t">
+ <span class="dropdown-text">Bergam0t (personal)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://github.com/hsma-programme">
+ <span class="dropdown-text">HSMA Programme</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://github.com/hsma-tools">
+ <span class="dropdown-text">HSMA Tools</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bi-linkedin" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+ <span class="menu-text"></span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-bi-linkedin">    
+        <li>
+    <a class="dropdown-item" href="https://www.linkedin.com/in/sammijaderosser/">
+ <span class="dropdown-text">Sammi Rosser</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://www.linkedin.com/company/hsma-programme">
+ <span class="dropdown-text">HSMA Programme</span></a>
   </li>  
     </ul>
   </li>
@@ -197,7 +321,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="1">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -225,49 +349,53 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
     </div>
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content">
+<main class="content column-page-left" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">NHSRPySOC 2025 - NHS-R/NHS.pycom Open Source Conference - Keynote</h1></header>
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">NHSRPySOC 2025 - NHS-R/NHS.pycom Open Source Conference - Keynote</h1>
-</div>
+<header id="title-block-header">
 
 
-
-<div class="quarto-title-meta column-page-left">
-
-    
-  
-    
-  </div>
-  
-
-
+<p class="date">14 November 2025</p>
 </header>
 
 
-<section id="friday-14th-november-2025" class="level4 unlisted">
-<h4 class="unlisted anchored" data-anchor-id="friday-14th-november-2025">Friday 14th November 2025</h4>
+<div class="showcase-hero deco-panel">
+<p><span class="hero-kicker is-text">RPySOC 2025 · Keynote</span></p>
+<section id="nhsrpysoc-2025---nhs-rnhs.pycom-open-source-conference---keynote" class="level1 hero-title unnumbered unlisted">
+<h1 class="hero-title unnumbered unlisted">NHSRPySOC 2025 - NHS-R/NHS.pycom Open Source Conference - Keynote</h1>
+<div class="talk-meta">
+<p><span class="chip">14 November 2025</span> <span class="chip">Keynote</span></p>
+</div>
+<div class="ext-links">
+<p><a href="#recording" class="btn-ext"><i class="fa-solid fa-play" aria-label="play"></i> Recording</a> <a href="https://sammirosser.com/RPySOC-2025-keynote/#/title-slide" class="btn-ext"><i class="fa-solid fa-up-right-from-square" aria-label="up-right-from-square"></i> Open slides</a> <a href="https://github.com/Bergam0t/RPySOC-2025-keynote" class="btn-ext"><i class="fa-brands fa-github" aria-label="github"></i> Slide code</a></p>
+</div>
 </section>
+</div>
 <section id="recording" class="level2">
 <h2 class="anchored" data-anchor-id="recording">Recording</h2>
-<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/JU0DG0hB1bQ?si=5JBDJiSFCc-KKb02" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/JU0DG0hB1bQ?si=5JBDJiSFCc-KKb02" title="Recording of the keynote" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
 </section>
 <section id="slides" class="level2">
 <h2 class="anchored" data-anchor-id="slides">Slides</h2>
-<iframe width="900" height="700" src="https://sammirosser.com/RPySOC-2025-keynote/#/title-slide" title="NHS RPYSOC Conference 2025 Presentation">
-</iframe>
-<p>Click <a href="https://sammirosser.com/RPySOC-2025-keynote/#/title-slide">here</a> to open the slides in a new window.</p>
-<p>Click <a href="https://github.com/Bergam0t/RPySOC-2025-keynote">here</a> to open the code for the slides.</p>
+<figure class="projector figure" style="--accent: var(--ds-verdigris);">
+  <div class="projector-bar"><span class="dot"></span>Slides</div>
+  <div class="projector-screen">
+    <iframe src="https://sammirosser.com/RPySOC-2025-keynote/#/title-slide" title="NHS RPYSOC Conference 2025 presentation" loading="lazy" allow="fullscreen" allowfullscreen=""></iframe>
+  </div>
+</figure>
 </section>
 <section id="the-healthcare-services-analytics-decision-science-atlas" class="level2">
 <h2 class="anchored" data-anchor-id="the-healthcare-services-analytics-decision-science-atlas">The Healthcare Services Analytics &amp; Decision Science Atlas</h2>
 <section id="access-the-atlas" class="level3">
 <h3 class="anchored" data-anchor-id="access-the-atlas">Access the Atlas</h3>
-<iframe width="900" height="700" src="https://atlas.hsma.co.uk/packages_projects_tools/packages_projects_tools" title="HSMA Atlas">
-</iframe>
-<p>Click <a href="https://atlas.hsma.co.uk/">here (https://atlas.hsma.co.uk/)</a> to open the atlas in a new window.</p>
-<p>Click <a href="https://github.com/hsma-programme/decision_intelligence_atlas">here (https://github.com/hsma-programme/decision_intelligence_atlas)</a> to open the code for the atlas.</p>
+<figure class="projector figure" style="--accent: var(--ds-heather);">
+  <div class="projector-bar"><span class="dot"></span>atlas.hsma.co.uk</div>
+  <div class="projector-screen tall">
+    <iframe src="https://atlas.hsma.co.uk/" title="HSMA Atlas" loading="lazy" allow="fullscreen" allowfullscreen=""></iframe>
+  </div>
+</figure>
+<div class="ext-links">
+<p><a href="https://atlas.hsma.co.uk/" class="btn-ext"><i class="fa-solid fa-globe" aria-label="globe"></i> Open the atlas</a> <a href="https://github.com/hsma-programme/decision_intelligence_atlas" class="btn-ext"><i class="fa-brands fa-github" aria-label="github"></i> Atlas code</a></p>
+</div>
 </section>
 <section id="contribute-to-the-atlas" class="level3">
 <h3 class="anchored" data-anchor-id="contribute-to-the-atlas">Contribute to the Atlas</h3>
@@ -279,7 +407,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="resources">Resources</h2>
 <section id="the-tapestry-of-reusability" class="level3">
 <h3 class="anchored" data-anchor-id="the-tapestry-of-reusability">The tapestry of reusability</h3>
-<p><img src="assets/tor.svg" height="600"></p>
+<p><img src="assets/tor.svg" class="tapestry img-fluid" loading="lazy" alt="The tapestry of reusability: ten hexagons labelled GitHub, README.md, licence, docstrings, documentation, folder structure, auto-linter, issues and projects, tests, and package mindset"></p>
 </section>
 <section id="github" class="level3">
 <h3 class="anchored" data-anchor-id="github">GitHub</h3>
@@ -314,11 +442,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="creating-a-licence-via-the-github-add-file-web-interface" class="level4">
 <h4 class="anchored" data-anchor-id="creating-a-licence-via-the-github-add-file-web-interface">Creating a licence via the GitHub ‘add file’ web interface</h4>
 <p>If you create it via Github, it helps you choose one and make the file!</p>
-<p><img src="assets/2025-11-03-16-23-21.png" class="img-fluid"></p>
-<p><img src="assets/2025-11-03-16-23-56.png" class="img-fluid"></p>
-<p><img src="assets/2025-11-03-16-24-44.png" class="img-fluid"></p>
-<p><img src="assets/2025-11-03-16-25-11.png" class="img-fluid"></p>
-<p><img src="assets/2025-11-03-16-38-21.png" class="img-fluid"></p>
+<p><img src="assets/2025-11-03-16-23-21.png" class="img-fluid" loading="lazy" alt="GitHub's Add file menu, with Create new file and Upload files"></p>
+<p><img src="assets/2025-11-03-16-23-56.png" class="img-fluid" loading="lazy" alt="GitHub's new file screen with an empty file name box"></p>
+<p><img src="assets/2025-11-03-16-24-44.png" class="img-fluid" loading="lazy" alt="A new file named LICENCE.md, with a Choose a license template button"></p>
+<p><img src="assets/2025-11-03-16-25-11.png" class="img-fluid" loading="lazy" alt="GitHub's list of licence templates"></p>
+<p><img src="assets/2025-11-03-16-38-21.png" class="img-fluid" loading="lazy" alt="The MIT licence template, showing its permissions and limitations and boxes for year and name"></p>
 </section>
 <section id="what-licence-should-i-use" class="level4">
 <h4 class="anchored" data-anchor-id="what-licence-should-i-use">What licence should I use?</h4>
@@ -349,7 +477,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>I’m Bergam0t on Github.</li>
 <li>My readme is in this repository: <a href="https://github.com/Bergam0t/Bergam0t">github.com/Bergam0t/Bergam0t</a></li>
 <li>You can see it on my profile: <a href="https://github.com/Bergam0t">github.com/Bergam0t</a></li>
-<li><img src="assets/2025-11-11-14-11-40.png" class="img-fluid"></li>
+<li><img src="assets/2025-11-11-14-11-40.png" class="img-fluid" loading="lazy" alt="Sammi's GitHub profile page showing a profile readme"></li>
 </ul></li>
 <li>Here are some more details from GitHub on this: <a href="https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme">docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme</a></li>
 <li>There are lots of cool examples out there
@@ -444,19 +572,19 @@ Warning
 </div>
 </div>
 <p>In your repo, go to ‘settings’.</p>
-<p><img src="assets/2025-11-11-18-18-05.png" class="img-fluid"></p>
+<p><img src="assets/2025-11-11-18-18-05.png" class="img-fluid" loading="lazy" alt="A repository's tab bar on GitHub, ending in Settings"></p>
 <p>Select ‘pages’ in the menu on the left.</p>
-<p><img src="assets/2025-11-11-18-18-25.png" class="img-fluid"></p>
+<p><img src="assets/2025-11-11-18-18-25.png" class="img-fluid" loading="lazy" alt="The repository settings menu with Pages selected"></p>
 <p>The quickest/easiest option is to ‘deploy from a branch’.</p>
-<p><img src="assets/2025-11-11-18-18-49.png" class="img-fluid"></p>
+<p><img src="assets/2025-11-11-18-18-49.png" class="img-fluid" loading="lazy" alt="Build and deployment source set to Deploy from a branch"></p>
 <p>I prefer to publish from the /docs folder as this keeps everything neater. This will then look in the relevant folder for a file called <code>index.html</code>, which will become the homepage of your document.</p>
-<p><img src="assets/2025-11-11-18-19-06.png" class="img-fluid"></p>
+<p><img src="assets/2025-11-11-18-19-06.png" class="img-fluid" loading="lazy" alt="Pages branch settings set to the main branch and the docs folder"></p>
 <p>Once you’ve done this, head over to the settings cog of your repository.</p>
-<p><img src="assets/2025-11-11-18-26-52.png" class="img-fluid"></p>
+<p><img src="assets/2025-11-11-18-26-52.png" class="img-fluid" loading="lazy" alt="A repository's About panel with its settings cog"></p>
 <p>Opening this will give you a space to add a description of your repository, as well as add the link.</p>
-<p><img src="assets/2025-11-11-18-27-49.png" class="img-fluid"></p>
+<p><img src="assets/2025-11-11-18-27-49.png" class="img-fluid" loading="lazy" alt="The Edit repository details box with an empty website field"></p>
 <p>Ticking the ‘use your GitHub pages site’ option will automatically put a link to the site in the description.</p>
-<p><img src="assets/2025-11-11-18-28-16.png" class="img-fluid"></p>
+<p><img src="assets/2025-11-11-18-28-16.png" class="img-fluid" loading="lazy" alt="The same box with Use your GitHub Pages website ticked and the link filled in"></p>
 <p><strong>Quarto and GitHub pages</strong></p>
 <p>If you’re using quarto/quartodoc, to achieve this, in your quarto.yml, you’ll want to add an <code>output-dir</code> to the project section.</p>
 <p>e.g</p>
@@ -503,7 +631,7 @@ Warning
 <section id="auto-linting" class="level3">
 <h3 class="anchored" data-anchor-id="auto-linting">Auto-linting</h3>
 <ul>
-<li>Ruff is a brilliant option for Python linting in VSCode: <a href="marketplace.visualstudio.com/items?itemName=charliermarsh.ruff">https://marketplace.visualstudio.com/items?itemName=charliermarsh.ruff</a>
+<li>Ruff is a brilliant option for Python linting in VSCode: <a href="https://marketplace.visualstudio.com/items?itemName=charliermarsh.ruff">https://marketplace.visualstudio.com/items?itemName=charliermarsh.ruff</a>
 <ul>
 <li>scroll down to the section ‘settings’ –&gt; ‘Configuring VSCode’ to see how to set it up to lint-on-save. It’s well worth it!</li>
 </ul></li>
@@ -514,7 +642,7 @@ Warning
 <li>While there is some support for Air in RStudio, you may be better off with the <a href="https://styler.r-lib.org/">styler</a> package
 <ul>
 <li>There’s some good information <a href="https://rfortherestofus.com/2024/03/styler-package">on R for the rest of us</a> about using styler via the RStudio command palette (towards the end of the article)</li>
-<li>It should also be possible to set it to style on save via the R settings (image credit: <a href="https://github.com/kevinushey">kevinushey</a> on GitHub: <a href="https://github.com/rstudio/rstudio/issues/2563">github.com/rstudio/rstudio/issues/2563</a>) <img src="assets/2025-11-11-18-38-31.png" class="img-fluid"></li>
+<li>It should also be possible to set it to style on save via the R settings (image credit: <a href="https://github.com/kevinushey">kevinushey</a> on GitHub: <a href="https://github.com/rstudio/rstudio/issues/2563">github.com/rstudio/rstudio/issues/2563</a>) <img src="assets/2025-11-11-18-38-31.png" class="img-fluid" loading="lazy" alt="RStudio's code formatting options with styler chosen as the formatter"></li>
 </ul></li>
 </ul>
 </section>
@@ -548,7 +676,7 @@ Warning
 </section>
 <section id="r-3" class="level4">
 <h4 class="anchored" data-anchor-id="r-3">R</h4>
-<p>The <a href="r-pkgs.org">r packages</a> ebook by Hadley Wickham and Jennifer Bryan is a great resource</p>
+<p>The <a href="https://r-pkgs.org">r packages</a> ebook by Hadley Wickham and Jennifer Bryan is a great resource</p>
 <p>I think the welcome page has a great bit of advice:</p>
 <blockquote class="blockquote">
 <p>Writing a package can seem overwhelming at first. So start with the basics and improve it over time. It doesn’t matter if your first version isn’t perfect as long as the next version is better.</p>
@@ -633,7 +761,7 @@ Warning
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/sammirosser\.com");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -961,6 +1089,38 @@ Warning
   });
   </script>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Sammi Rosser</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Bergam0t">
+      <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/sammijaderosser/">
+      <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="mailto:hi@sammirosser.com">
+      <i class="bi bi-envelope" role="img" aria-label="Email">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
 
 
 

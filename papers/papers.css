@@ -4,13 +4,6 @@
    section sets --accent inline.
    ========================================================================== */
 
-body.showcase {
-  --hero-1: var(--ds-verdigris);
-  --hero-2: var(--ds-heather);
-  --hero-3: var(--ds-copper);
-  --hero-4: var(--ds-rose);
-}
-
 /* --------------------------------------------------------------------------
    Paper header: titles are long, so a text font rather than monospace
    -------------------------------------------------------------------------- */
@@ -30,19 +23,6 @@ body.showcase {
   flex-basis: 100%;
 }
 
-/* "Papers" is short: keep the intro underneath it, not alongside */
-.showcase-hero h1.hero-title {
-  display: table;
-}
-
-.paper .ext-heading h2 {
-  font-family: var(--bs-body-font-family);
-  font-size: clamp(1.45rem, 2.6vw, 2rem);
-  line-height: 1.25;
-  text-wrap: balance;
-  margin-bottom: 0.6rem;
-}
-
 /* --------------------------------------------------------------------------
    Authors
    -------------------------------------------------------------------------- */
@@ -59,7 +39,6 @@ body.showcase {
   margin: 0 0 0.2rem;
   padding: 0;
   font-size: 1.05rem;
-  font-weight: 600;
 }
 
 .authors a {
@@ -77,9 +56,6 @@ body.showcase {
    -------------------------------------------------------------------------- */
 
 .abstract {
-  border-left: 4px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 8%, var(--ds-surface));
-  border-radius: 0 12px 12px 0;
   padding: 1rem 1.25rem;
   line-height: 1.65;
   font-size: 0.97rem;
@@ -90,11 +66,6 @@ body.showcase {
 }
 
 .abstract-label {
-  font-family: var(--bs-font-monospace, monospace);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--accent);
   margin-right: 0.5rem;
 }
@@ -108,7 +79,7 @@ body.showcase {
 @media (min-width: 992px) {
   .paper .ext-demo {
     position: sticky;
-    top: 90px;
+    top: 5rem;
   }
 }
 
@@ -138,7 +109,7 @@ body.showcase {
   place-items: center;
   padding: 1rem;
   border: 2px dashed var(--sc-line);
-  border-radius: 12px;
+  border-radius: var(--ds-radius);
   background: repeating-linear-gradient(-45deg, var(--ds-surface) 0 14px, var(--ds-bg) 14px 28px);
 }
 
@@ -178,9 +149,9 @@ body.showcase {
   flex-direction: column;
   gap: 0.3rem;
   padding: 0.9rem 1rem;
-  border: 1px solid var(--sc-line);
+  border: 1px solid var(--ds-border-strong);
   border-top: 4px solid var(--accent);
-  border-radius: 12px;
+  border-radius: var(--ds-radius);
   color: var(--sc-ink);
   text-decoration: none;
 }
@@ -191,7 +162,7 @@ body.showcase {
 }
 
 .related-title {
-  font-weight: 700;
+  color: var(--ds-text-emphasis);
 }
 
 .related-title i {

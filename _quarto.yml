@@ -5,31 +5,23 @@ project:
   # cannot discover them from the pages: copy them explicitly.
   resources:
     - "/assets/**"
+    # referenced from a <source> in raw HTML, which Quarto does not follow
+    - "vidigi-still.png"
 
 website:
   title: "Sammi Rosser"
+  site-url: https://sammirosser.com
+  favicon: assets/favicon.svg
+  open-graph: true
+  twitter-card: true
   navbar:
     left:
-      - href: index.qmd
-        text: Home
-      - text: "Talks and Posters"
+      - text: "Talks"
+        href: talks/index.qmd
+      - text: "Projects"
         menu:
-        - href: talks/2612_pythontheywrote/2612_pythontheywrote.qmd
-          text: Python They Wrote Podcast (2026)
-        - href: talks/2511_nhsrpycom/2511_nhsrpycom.qmd
-          text: RPySOC 2025 Keynote
-        - href: talks/sw25_vidigi/sw25.qmd
-          text: OR Society Simulation Workshop 2025 Poster
-        - href: talks/2411_nhsr/2411_nhsr.qmd
-          text: RPySOC 2024 Lightning Talk
-        - href: talks/2402_dsnhs/2402_dsnhs.qmd
-          text: SWAIH Insight Talk
-        - href: talks/2310_nhsr/2310_nhsr.qmd
-          text: RPySOC 2023 Plenary Talk
-      - href: projects/python-packages/index.qmd
-        text: Python Packages
-      - text: "Other Projects"
-        menu:
+        - href: projects/python-packages/index.qmd
+          text: Python Packages
         - href: projects/playgrounds/index.qmd
           text: Playgrounds
         - href: projects/quarto-extensions/index.qmd
@@ -40,10 +32,12 @@ website:
           text: Web Design
       - href: teaching/index.qmd
         text: Teaching
-      - href: ebooks/index.qmd
-        text: eBooks
-      - href: papers/index.qmd
-        text: Papers
+      - text: "Writing"
+        menu:
+        - href: ebooks/index.qmd
+          text: eBooks
+        - href: papers/index.qmd
+          text: Papers
       - href: community/index.qmd
         text: Community
     right:
@@ -63,6 +57,18 @@ website:
           text: Sammi Rosser
         - href: https://www.linkedin.com/company/hsma-programme
           text: HSMA Programme
+  page-footer:
+    left: "© 2026 Sammi Rosser"
+    right:
+      - icon: github
+        href: https://github.com/Bergam0t
+        aria-label: GitHub
+      - icon: linkedin
+        href: https://www.linkedin.com/in/sammijaderosser/
+        aria-label: LinkedIn
+      - icon: envelope
+        href: mailto:hi@sammirosser.com
+        aria-label: Email
 
 format:
   html:
@@ -72,9 +78,9 @@ format:
       - _theme/professional.scss
       - _theme/components.scss
       - _theme/deco.scss
-    highlight-style: gruvbox-dark
+      - _theme/motion.scss
+    highlight-style: _theme/deco.theme
     toc: true
     include-in-header:
       - file: _includes/theme-head.html
-      - text: |
-          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+      - file: _theme/placeholders.html

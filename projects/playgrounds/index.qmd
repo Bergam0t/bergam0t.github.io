@@ -3,7 +3,7 @@ title: "Playgrounds"
 title-block-style: none
 page-layout: full
 toc: false
-body-classes: showcase
+body-classes: showcase prose-headings
 aliases:
   - ../des_playground.html
 css:
@@ -14,7 +14,7 @@ filters:
 ---
 
 :::::: {.showcase-hero .deco-panel}
-[runs in your browser]{.hero-kicker}
+[runs in your browser]{.hero-kicker .is-text}
 
 # Playgrounds {.hero-title .unnumbered .unlisted}
 

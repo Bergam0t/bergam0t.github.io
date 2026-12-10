@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="dcterms.date" content="2024-02-15">
 
 <title>South West Analytics and Infrastructure in Healthcare (SWAIH) Insight Talk – Sammi Rosser</title>
 <style>
@@ -36,16 +37,19 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
+<link href="../../assets/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-1f6b49074e5d0829091baadfd4d4b39d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-d477fd7d35f680afbe4c44502ea1ff27.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-84d13198229048073af4d67b301aa3a2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/fontawesome6-1.2.0/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -73,13 +77,91 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Site skin: decided before first paint so the page never flashes the wrong one.
+     Order of precedence: ?theme=<name> in the URL, then the saved choice, then
+     "professional". Only known skins are accepted. See assets/theme/theme-switch.js. -->
+<script>
+  (function () {
+    var KNOWN = { professional: 1, geocities: 1 };
+    var theme = "professional";
+    try {
+      var fromUrl = new URLSearchParams(location.search).get("theme");
+      if (fromUrl && KNOWN[fromUrl]) {
+        theme = fromUrl;
+        localStorage.setItem("sr-theme", theme);
+      } else {
+        var saved = localStorage.getItem("sr-theme");
+        if (saved && KNOWN[saved]) theme = saved;
+      }
+    } catch (e) { /* storage blocked: stay professional */ }
+    document.documentElement.setAttribute("data-theme", theme);
+    if (theme === "geocities") {
+      var link = document.createElement("link");
+      link.id = "gc-css";
+      link.rel = "stylesheet";
+      link.href = "/assets/theme/geocities/geocities.css";
+      document.head.appendChild(link);
+    }
+  })();
+</script>
+<meta name="theme-color" content="#0E1F17">
+<link rel="preload" href="../../assets/fonts/faculty-glyphic.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="../../assets/fonts/federo.woff2" as="font" type="font/woff2" crossorigin="">
+<script src="../../assets/theme/theme-switch.js" defer=""></script>
+<script src="../../assets/theme/motion.js" defer=""></script>
+<style>
+
+  /* Unwritten text, and the boxes that only exist to hold it. Preview with
+
+     `quarto preview --profile draft` to see them. */
+
+  html:not(.show-drafts) :is(
+
+    .placeholder,
+
+    .figure-slots figure:has(.slot),
+
+    .photo-slot:has(.placeholder),
+
+    .browser.is-empty,
+
+    .group-band:has(.placeholder),
+
+    .sub-heading:has(+ .figure-slots .slot),
+
+    .figure-slots:not(:has(img)),
+
+    .ext-demo:has(.video-frame .placeholder)
+
+  ) {
+
+    display: none !important;
+
+  }
+
+  html:not(.show-drafts) .ext-body:has(.video-frame .placeholder),
+
+  html:not(.show-drafts) .event:has(.photo-slot .placeholder) {
+
+    grid-template-columns: minmax(0, 1fr);
+
+  }
+
+</style>
 
 
-<link rel="stylesheet" href="../../styles.css">
+
+<link rel="stylesheet" href="../../projects/showcase-common.css">
+<link rel="stylesheet" href="../talks.css">
+<meta property="og:title" content="South West Analytics and Infrastructure in Healthcare (SWAIH) Insight Talk – Sammi Rosser">
+<meta property="og:description" content="">
+<meta property="og:site_name" content="Sammi Rosser">
+<meta name="twitter:title" content="South West Analytics and Infrastructure in Healthcare (SWAIH) Insight Talk – Sammi Rosser">
+<meta name="twitter:description" content="">
+<meta name="twitter:card" content="summary">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed showcase prose-headings talk quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -97,44 +179,21 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html"> 
-<span class="menu-text">Home</span></a>
+    <a class="nav-link" href="../../talks/index.html"> 
+<span class="menu-text">Talks</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-talks-and-posters" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Talks and Posters</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-talks-and-posters">    
-        <li>
-    <a class="dropdown-item" href="../../talks/2511_nhsrpycom/2511_nhsrpycom.html">
- <span class="dropdown-text">RPySOC 2025 Keynote</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../talks/sw25_vidigi/sw25.html">
- <span class="dropdown-text">OR Society Simulation Workshop 2025 Poster</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../talks/2411_nhsr/2411_nhsr.html">
- <span class="dropdown-text">RPySOC 2024 Lightning Talk</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../talks/2402_dsnhs/2402_dsnhs.html">
- <span class="dropdown-text">SWAIH Insight Talk</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../talks/2310_nhsr/2310_nhsr.html">
- <span class="dropdown-text">RPySOC 2023 Plenary Talk</span></a>
-  </li>  
-    </ul>
-  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Projects</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-projects">    
         <li>
-    <a class="dropdown-item" href="../../projects/des_playground.html">
- <span class="dropdown-text">The DES Playground</span></a>
+    <a class="dropdown-item" href="../../projects/python-packages/index.html">
+ <span class="dropdown-text">Python Packages</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/playgrounds/index.html">
+ <span class="dropdown-text">Playgrounds</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../projects/quarto-extensions/index.html">
@@ -145,8 +204,71 @@ ul.task-list li input[type="checkbox"] {
  <span class="dropdown-text">Claude Code Skills and Projects</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../../projects/python-packages/index.html">
- <span class="dropdown-text">Python Packages</span></a>
+    <a class="dropdown-item" href="../../projects/web-design/index.html">
+ <span class="dropdown-text">Web Design</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../teaching/index.html"> 
+<span class="menu-text">Teaching</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-writing" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Writing</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-writing">    
+        <li>
+    <a class="dropdown-item" href="../../ebooks/index.html">
+ <span class="dropdown-text">eBooks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../papers/index.html">
+ <span class="dropdown-text">Papers</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../community/index.html"> 
+<span class="menu-text">Community</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bi-github" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+ <span class="menu-text"></span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-bi-github">    
+        <li>
+    <a class="dropdown-item" href="https://github.com/Bergam0t">
+ <span class="dropdown-text">Bergam0t (personal)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://github.com/hsma-programme">
+ <span class="dropdown-text">HSMA Programme</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://github.com/hsma-tools">
+ <span class="dropdown-text">HSMA Tools</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bi-linkedin" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+ <span class="menu-text"></span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-bi-linkedin">    
+        <li>
+    <a class="dropdown-item" href="https://www.linkedin.com/in/sammijaderosser/">
+ <span class="dropdown-text">Sammi Rosser</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://www.linkedin.com/company/hsma-programme">
+ <span class="dropdown-text">HSMA Programme</span></a>
   </li>  
     </ul>
   </li>
@@ -163,40 +285,35 @@ ul.task-list li input[type="checkbox"] {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content column-page" id="quarto-document-content">
+<main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">South West Analytics and Infrastructure in Healthcare (SWAIH) Insight Talk</h1></header>
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">South West Analytics and Infrastructure in Healthcare (SWAIH) Insight Talk</h1>
-</div>
+<header id="title-block-header">
 
 
-
-<div class="quarto-title-meta column-page">
-
-    
-  
-    
-  </div>
-  
-
-
+<p class="date">15 February 2024</p>
 </header>
 
 
+<div class="showcase-hero deco-panel">
+<p><span class="hero-kicker is-text">SWAIH · Insight talk</span></p>
+<section id="south-west-analytics-and-infrastructure-in-healthcare-swaih-insight-talk" class="level1 hero-title unnumbered unlisted">
+<h1 class="hero-title unnumbered unlisted">South West Analytics and Infrastructure in Healthcare (SWAIH) Insight Talk</h1>
+<div class="talk-meta">
+<p><span class="chip">15 February 2024</span></p>
+</div>
+<div class="ext-links">
+<p><a href="https://drive.google.com/file/d/1_fEVfehT_YgQiogC6ie9kCJqejSJK6dU/view" class="btn-ext"><i class="fa-solid fa-folder-open" aria-label="folder-open"></i> Resources mentioned in the talk</a> <a href="https://sites.google.com/nihr.ac.uk/swaih/home" class="btn-ext"><i class="fa-solid fa-globe" aria-label="globe"></i> SWAIH website</a></p>
+</div>
+</section>
+</div>
 <section id="data-science-in-the-nhs---a-journey-through-open-source-tools-linux-and-training-initiatives" class="level2">
 <h2 class="anchored" data-anchor-id="data-science-in-the-nhs---a-journey-through-open-source-tools-linux-and-training-initiatives">Data Science in the NHS - A journey through open source tools, Linux, and training initiatives</h2>
-<section id="th-february-2024" class="level4">
-<h4 class="anchored" data-anchor-id="th-february-2024">15th February 2024</h4>
-<p>Making NHS data science open and reproducible: the importance of open source tools, Linux, and reproducible analytical pipelines, and how the HSMA programme can help organisations get ready for the future”</p>
+<p>Making NHS data science open and reproducible: the importance of open source tools, Linux, and reproducible analytical pipelines, and how the HSMA programme can help organisations get ready for the future</p>
 <p>This talk introduces the value of free and open source software for data science and advanced analytics in the NHS, and how PenARC’s flagship HSMA programme is training staff in organisations to use these tools.</p>
 <p>In the NHS, there are still barriers to installing the software, to sharing code, and to communicating the value of data science an operational research - leading to missed opportunities, frustrated staff, and inefficient processes. With the high-profile machine learning library TensorFlow dropping full support for Windows, is the situation only going to get worse? What can we do?</p>
-<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/PuaLMKIFLcc?si=aheIlxs1TbQ_pLP0" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
-<p><strong>Links to resources mentioned in the talk:</strong> <a href="https://drive.google.com/file/d/1_fEVfehT_YgQiogC6ie9kCJqejSJK6dU/view">Click Here</a></p>
-<p><strong>Visit the SWAIH website:</strong> <a href="https://sites.google.com/nihr.ac.uk/swaih/home">sites.google.com/nihr.ac.uk/swaih/home</a></p>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/PuaLMKIFLcc?si=aheIlxs1TbQ_pLP0" title="Recording of the talk" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -273,7 +390,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/sammirosser\.com");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -601,6 +718,38 @@ ul.task-list li input[type="checkbox"] {
   });
   </script>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Sammi Rosser</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Bergam0t">
+      <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/sammijaderosser/">
+      <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="mailto:hi@sammirosser.com">
+      <i class="bi bi-envelope" role="img" aria-label="Email">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
 
 
 

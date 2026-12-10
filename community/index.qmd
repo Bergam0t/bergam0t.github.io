@@ -3,7 +3,7 @@ title: "Community"
 title-block-style: none
 page-layout: full
 toc: false
-body-classes: showcase
+body-classes: showcase prose-headings
 css:
   - ../projects/showcase-common.css
   - community.css
@@ -23,7 +23,7 @@ filters:
 -->
 
 :::::: {.showcase-hero .deco-panel}
-[Community]{.hero-kicker}
+[Community]{.hero-kicker .is-text}
 
 # Community {.hero-title .unnumbered .unlisted}
 

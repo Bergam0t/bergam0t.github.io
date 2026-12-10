@@ -1,37 +1,23 @@
 /* ==========================================================================
    Showcase pages: shared components
-   Used by the projects/* showcase pages.
-   Each page orders the jewel palette (--hero-1 .. --hero-4) in its own
-   stylesheet, and each section sets --accent inline (a jewel token such as
-   var(--ds-verdigris)); everything keys off those.
+   Used by the showcase pages (projects, papers, teaching, community, eBooks,
+   talks) and for a few pieces on the home page. Each section sets --accent
+   inline (a jewel token such as var(--ds-verdigris)); everything keys off that.
 
    Colours come from the site design tokens (--ds-*, _theme/professional.scss)
    so the showcase follows whichever skin is active. The --sc-* and --term-*
    names are kept as aliases so page stylesheets need not change.
    ========================================================================== */
 
-body.showcase {
+body {
   --sc-ink: var(--ds-text);
   --sc-muted: var(--ds-text-muted);
   --sc-line: var(--ds-border);
-  --hero-1: var(--ds-verdigris);
-  --hero-2: var(--ds-heather);
-  --hero-3: var(--ds-gold);
-  --hero-4: var(--ds-rose);
   --term-bg: var(--ds-chrome);
   --term-line: var(--ds-border);
   --term-text: var(--ds-text);
   --term-muted: var(--ds-text-muted);
   --sc-dots: color-mix(in srgb, var(--ds-gold) 22%, transparent);
-}
-
-/* These use the accent face (Federo), which has a single weight: don't let
-   the browser fake a bold */
-.ext-num,
-.btn-ext,
-.projector-bar,
-.window-bar {
-  font-synthesis-weight: none;
 }
 
 /* The hero carries the page title, so hide Quarto's own title block */
@@ -55,7 +41,7 @@ body.showcase main.content {
   border: 2px dashed #d9a600;
   background: #fff8db;
   color: #6b5200;
-  border-radius: 10px;
+  border-radius: var(--ds-radius-sm);
   padding: 0.9rem 1.1rem;
   font-style: italic;
   margin: 0 0 1.25rem;
@@ -75,7 +61,7 @@ span.placeholder {
   display: inline;
   padding: 0.1rem 0.45rem;
   border-width: 1.5px;
-  border-radius: 6px;
+  border-radius: var(--ds-radius-sm);
 }
 
 /* --------------------------------------------------------------------------
@@ -89,7 +75,7 @@ span.placeholder {
 
 .hero-kicker {
   display: inline-block;
-  font-family: var(--bs-font-monospace, monospace);
+  font-family: var(--ds-font-mono);
   font-size: 0.85rem;
   color: var(--ds-gold);
   background: var(--ds-on-accent);
@@ -97,18 +83,42 @@ span.placeholder {
   margin-bottom: 1rem;
 }
 
+.hero-kicker.is-text {
+  font-family: var(--ds-font-ui);
+  text-transform: uppercase;
+  letter-spacing: var(--ds-label-tracking);
+}
+
 .showcase-hero h1.hero-title {
-  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  font-size: var(--ds-step-5);
   line-height: 1.1;
   margin: 0 0 1.25rem;
   border: none;
-  display: inline-block;
+  /* its own line, so a short title doesn't share it with the intro */
+  display: table;
 }
 
 .showcase-hero .placeholder {
   max-width: 46rem;
   border-color: var(--ds-on-accent);
   border-radius: 0;
+}
+
+/* Chips and buttons that sit directly on the gold */
+.deco-panel .talk-meta .chip {
+  font-size: 0.8rem;
+  color: var(--ds-on-accent);
+  background: transparent;
+  border-color: var(--ds-on-accent);
+}
+
+.deco-panel .ext-links {
+  margin-top: 1.25rem;
+}
+
+.deco-panel .btn-ext:hover,
+.deco-panel .btn-ext:focus-visible {
+  color: var(--ds-gold);
 }
 
 .hero-boxes {
@@ -128,7 +138,7 @@ span.placeholder {
 }
 
 :where(.showcase) .value-box .title {
-  font-family: var(--bs-font-monospace, monospace);
+  font-family: var(--ds-font-mono);
   opacity: 0.8;
 }
 
@@ -149,11 +159,11 @@ span.placeholder {
 
 .chip {
   display: inline-block;
-  font-family: var(--bs-font-monospace, monospace);
-  font-size: 0.72rem;
+  font-family: var(--ds-font-mono);
+  font-size: 0.75rem;
   line-height: 1.5;
   padding: 0.05rem 0.55rem;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-sm);
   color: var(--accent, var(--sc-muted));
   background: color-mix(in srgb, var(--accent, var(--sc-muted)) 12%, var(--ds-bg));
   border: 1px solid color-mix(in srgb, var(--accent, var(--sc-muted)) 45%, var(--ds-bg));
@@ -165,12 +175,11 @@ span.placeholder {
   align-items: center;
   gap: 0.45rem;
   padding: 0.4rem 0.9rem;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-sm);
   border: 1.5px solid var(--accent, var(--sc-ink));
   color: var(--accent, var(--sc-ink));
   background: transparent;
   font-family: var(--ds-font-ui);
-  font-weight: 600;
   font-size: 0.88rem;
   text-decoration: none;
   white-space: nowrap;
@@ -197,16 +206,29 @@ span.placeholder {
 }
 
 .group-band .group-range {
-  font-family: var(--bs-font-monospace, monospace);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
   color: var(--sc-muted);
   white-space: nowrap;
 }
 
 .group-band .placeholder {
   margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Labels
+   -------------------------------------------------------------------------- */
+
+.sub-heading,
+.credit .credit-label,
+.abstract-label,
+.io-label,
+.group-band .group-range {
+  font-family: var(--ds-font-ui);
+  font-size: 0.82rem;
+  font-weight: 400;
+  font-synthesis-weight: none;
+  letter-spacing: var(--ds-label-tracking);
+  text-transform: uppercase;
 }
 
 /* --------------------------------------------------------------------------
@@ -228,7 +250,6 @@ span.placeholder {
 .ext-num {
   font-family: var(--ds-font-ui);
   font-size: 3.6rem;
-  font-weight: 900;
   line-height: 1;
   color: transparent;
   -webkit-text-stroke: 2px var(--accent);
@@ -239,14 +260,26 @@ span.placeholder {
 }
 
 .ext-heading h2 {
-  font-family: var(--bs-font-monospace, monospace);
+  font-family: var(--ds-font-mono);
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   font-weight: 700;
   margin: 0 0 0.35rem;
   padding: 0;
   border: none;
   color: var(--sc-ink);
-  scroll-margin-top: 90px;
+}
+
+/* Sentence-like headings in the page face; mono is kept for package names */
+body.prose-headings .ext-heading {
+  min-width: 0;
+  flex-basis: 20rem;
+}
+
+body.prose-headings .ext-heading h2 {
+  font-family: var(--ds-font-prose);
+  font-size: var(--ds-step-2);
+  font-weight: 400;
+  line-height: 1.25;
 }
 
 .ext-heading h2::after {
@@ -254,7 +287,7 @@ span.placeholder {
   display: block;
   width: 3.5rem;
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--ds-radius-sm);
   background: var(--accent);
   margin-top: 0.4rem;
 }
@@ -293,6 +326,12 @@ span.placeholder {
   margin: 0 0 2rem;
 }
 
+/* A framed embed that keeps its shape on a phone */
+.projector-screen.tall {
+  aspect-ratio: auto;
+  height: clamp(520px, 80vh, 900px);
+}
+
 /* --------------------------------------------------------------------------
    Projector frame around a live deck
    -------------------------------------------------------------------------- */
@@ -301,7 +340,7 @@ span.placeholder {
   margin: 0;
   background: var(--ds-chrome);
   border: 1px solid var(--sc-line);
-  border-radius: 14px;
+  border-radius: var(--ds-radius);
   padding: 10px 10px 0;
   box-shadow:
     0 24px 48px -22px color-mix(in srgb, var(--accent, #000) 70%, transparent),
@@ -316,7 +355,6 @@ span.placeholder {
   color: var(--ds-text);
   font-family: var(--ds-font-ui);
   font-size: 0.85rem;
-  font-weight: 600;
 }
 
 .projector-bar code {
@@ -343,7 +381,7 @@ span.placeholder {
 
 .projector-screen {
   aspect-ratio: 16 / 9;
-  border-radius: 6px;
+  border-radius: var(--ds-radius-sm);
   overflow: hidden;
   background: var(--ds-mount);
 }
@@ -386,9 +424,9 @@ span.placeholder {
   text-align: center;
   padding: 0.05rem 0.4rem;
   margin-right: 0.3rem;
-  border-radius: 5px;
+  border-radius: var(--ds-radius-sm);
   font-size: 0.75rem;
-  font-family: var(--bs-font-monospace, monospace);
+  font-family: var(--ds-font-mono);
   box-shadow: none;
 }
 
@@ -421,11 +459,6 @@ span.placeholder {
    -------------------------------------------------------------------------- */
 
 .sub-heading {
-  font-family: var(--bs-font-monospace, monospace);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--sc-muted);
   margin: 2.25rem 0 0.9rem;
   display: flex;
@@ -447,7 +480,7 @@ span.placeholder {
 .terminal {
   background: var(--term-bg);
   border: 1px solid var(--term-line);
-  border-radius: 12px;
+  border-radius: var(--ds-radius);
   overflow: hidden;
   box-shadow:
     0 18px 36px -20px color-mix(in srgb, var(--accent, #000) 65%, transparent),
@@ -462,7 +495,6 @@ span.placeholder {
   padding: 0.55rem 0.8rem;
   font-family: var(--ds-font-ui);
   font-size: 0.78rem;
-  font-weight: 600;
 }
 
 .terminal .window-bar {
@@ -517,7 +549,7 @@ span.placeholder {
   margin: 0;
   background: var(--ds-surface-2);
   border: 1px solid var(--sc-line);
-  border-radius: 12px;
+  border-radius: var(--ds-radius);
   overflow: hidden;
   box-shadow:
     0 24px 48px -24px color-mix(in srgb, var(--accent, #000) 60%, transparent),
@@ -536,10 +568,10 @@ span.placeholder {
   white-space: nowrap;
   background: var(--ds-chrome);
   border: 1px solid var(--sc-line);
-  border-radius: 999px;
+  border-radius: var(--ds-radius-sm);
   padding: 0.2rem 0.8rem;
-  font-family: var(--bs-font-monospace, monospace);
-  font-size: 0.74rem;
+  font-family: var(--ds-font-mono);
+  font-size: 0.75rem;
   font-weight: 400;
 }
 
@@ -613,14 +645,59 @@ span.placeholder {
 }
 
 /* --------------------------------------------------------------------------
+   Accent cards: a jewel bar down the left edge
+   -------------------------------------------------------------------------- */
+
+.credit,
+.abstract,
+.event,
+.sessions a {
+  border-left: 4px solid var(--accent);
+  border-radius: 0 var(--ds-radius) var(--ds-radius) 0;
+}
+
+.credit,
+.abstract {
+  background: color-mix(in srgb, var(--accent) 8%, var(--ds-surface));
+}
+
+/* --------------------------------------------------------------------------
+   Numbered step cards (.stage on Claude Code, .flow-step on Python packages)
+   -------------------------------------------------------------------------- */
+
+.stage,
+.flow-step {
+  position: relative;
+  background: var(--ds-surface);
+  border: 1px solid var(--sc-line);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--ds-radius);
+  padding: 1.1rem 0.9rem 1rem;
+}
+
+/* The number sits in a diamond */
+.stage::before,
+.flow-step::before {
+  position: absolute;
+  top: -1.1rem;
+  left: 0.7rem;
+  width: 2rem;
+  height: 2rem;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  display: grid;
+  place-items: center;
+  font-family: var(--ds-font-ui);
+  font-size: 0.85rem;
+  background: var(--accent);
+  color: var(--ds-on-accent);
+}
+
+/* --------------------------------------------------------------------------
    Attribution box
    -------------------------------------------------------------------------- */
 
 .credit {
   position: relative;
-  border-left: 4px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 8%, var(--ds-surface));
-  border-radius: 0 12px 12px 0;
   padding: 1rem 1.15rem 1rem 3.2rem;
   margin: 0 0 1.5rem;
 }
@@ -638,11 +715,6 @@ span.placeholder {
 }
 
 .credit .credit-label {
-  font-family: var(--bs-font-monospace, monospace);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--accent);
   margin-bottom: 0.3rem;
 }
@@ -654,7 +726,6 @@ span.placeholder {
 
 .credit .credit-source a {
   color: var(--sc-ink);
-  font-weight: 600;
 }
 
 .credit .placeholder {
@@ -672,7 +743,7 @@ span.placeholder {
   overflow: hidden;
   background: var(--ds-surface);
   border: 1px solid var(--sc-line);
-  border-radius: 18px;
+  border-radius: var(--ds-radius);
   padding: 0.5rem 0 1rem;
   margin-bottom: 2rem;
 }
@@ -688,13 +759,13 @@ span.placeholder {
 }
 
 .carousel-stage .splide__slide img {
-  border-radius: 10px;
+  border-radius: var(--ds-radius-sm);
   background: var(--ds-mount);
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
 }
 
 .carousel-stage .splide_caption {
-  font-family: var(--bs-font-monospace, monospace);
+  font-family: var(--ds-font-mono);
   font-size: 0.8rem;
   color: var(--sc-muted);
 }
@@ -720,18 +791,28 @@ span.placeholder {
 }
 
 /* --------------------------------------------------------------------------
+   Bevelled corners where the browser can draw them; others keep a square
+   -------------------------------------------------------------------------- */
+
+@supports (corner-shape: bevel) {
+  html:not([data-theme="geocities"]) :is(.chip, .btn-ext, .pl-output, .flow-out span) {
+    border-radius: 7px;
+    corner-shape: bevel;
+  }
+
+  html:not([data-theme="geocities"]) :is(.projector, .video-frame, .book-card, .mod-card, .carousel-stage) {
+    border-radius: var(--ds-radius-lg);
+    corner-shape: bevel;
+  }
+}
+
+/* --------------------------------------------------------------------------
    Motion and small screens
    -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: no-preference) {
   .btn-ext {
-    transition: background-color 0.15s ease, color 0.15s ease;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .showcase a.value-box:hover {
-    transform: none;
+    transition: background-color 0.15s ease, color 0.15s ease, translate 0.15s ease;
   }
 }
 

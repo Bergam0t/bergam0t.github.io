@@ -4,13 +4,6 @@
    ../showcase-common.css. Each section sets --accent inline.
    ========================================================================== */
 
-body.showcase {
-  --hero-1: var(--ds-verdigris);
-  --hero-2: var(--ds-heather);
-  --hero-3: var(--ds-copper);
-  --hero-4: var(--ds-rose);
-}
-
 /* Holds the load button until it is swapped for the app */
 .playground-screen {
   display: grid;

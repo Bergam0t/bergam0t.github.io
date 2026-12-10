@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head>
+<link href="../../../assets/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="../../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../../site_libs/quarto-html/tabby.min.js"></script>
 <script src="../../../site_libs/quarto-html/popper.min.js"></script>
@@ -198,6 +199,10 @@
   </style>
   <style>:root { --accent: #7c3aed; }</style>
   <script>window.FragmentToggleConfig = {"key":"a","remember":false,"menu":true};</script>
+<meta property="og:title" content="fragment-toggle demo">
+<meta property="og:site_name" content="Sammi Rosser">
+<meta name="twitter:title" content="fragment-toggle demo">
+<meta name="twitter:card" content="summary">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -580,7 +585,7 @@ Third point
         }
           var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
           var mailtoRegex = new RegExp(/^mailto:/);
-            var filterRegex = new RegExp('/' + window.location.host + '/');
+            var filterRegex = new RegExp("https:\/\/sammirosser\.com");
           var isInternal = (href) => {
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }

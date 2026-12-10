@@ -1,0 +1,43 @@
+/* Talk pages: page-only styles. Shared components live in
+   ../projects/showcase-common.css. */
+
+/* Titles are long */
+body.talk .showcase-hero h1.hero-title {
+  font-size: var(--ds-step-3);
+  line-height: 1.2;
+}
+
+/* The page is full width for the embeds; the words keep a readable measure */
+body.talk main.content :is(p, ul, ol, blockquote, .callout) {
+  max-width: 72ch;
+}
+
+body.talk .deco-panel p {
+  max-width: none;
+}
+
+body.talk .projector {
+  margin-block: 1rem 1.5rem;
+}
+
+body.talk .projector-screen:not(.tall):not(.poster) {
+  aspect-ratio: 16 / 10;
+}
+
+body.talk .projector:has(.poster) {
+  max-width: 46rem;
+}
+
+body.talk .projector-screen.poster {
+  aspect-ratio: 1 / 1.4138;
+}
+
+body.talk .tapestry {
+  max-height: 600px;
+  width: 100%;
+}
+
+/* long bare URLs must wrap on a phone */
+body.talk main.content a {
+  overflow-wrap: anywhere;
+}

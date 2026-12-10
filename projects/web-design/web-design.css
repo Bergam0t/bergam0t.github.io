@@ -3,10 +3,3 @@
    Shared components (hero, chips, buttons, sections, browser frame,
    placeholders) live in ../showcase-common.css.
    ========================================================================== */
-
-body.showcase {
-  --hero-1: var(--ds-verdigris);
-  --hero-2: var(--ds-heather);
-  --hero-3: var(--ds-copper);
-  --hero-4: var(--ds-rose);
-}

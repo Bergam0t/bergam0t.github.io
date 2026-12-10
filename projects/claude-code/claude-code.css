@@ -4,13 +4,6 @@
    ../showcase-common.css. Each section sets --accent inline.
    ========================================================================== */
 
-body.showcase {
-  --hero-1: var(--ds-heather);
-  --hero-2: var(--ds-verdigris);
-  --hero-3: var(--ds-copper);
-  --hero-4: var(--ds-rose);
-}
-
 .ext-stack > * + * {
   margin-top: 1.5rem;
 }
@@ -29,7 +22,7 @@ body.showcase {
   background: var(--ds-surface);
   border: 1px solid var(--sc-line);
   border-top: 3px solid var(--accent);
-  border-radius: 10px;
+  border-radius: var(--ds-radius-sm);
   padding: 0.85rem 1rem;
 }
 
@@ -66,7 +59,7 @@ body.showcase {
   align-items: center;
   margin-top: 1.5rem;
   padding: 1.25rem;
-  border-radius: 14px;
+  border-radius: var(--ds-radius);
   background: color-mix(in srgb, var(--accent) 8%, var(--ds-surface));
   border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--ds-surface));
 }
@@ -75,12 +68,12 @@ body.showcase {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: var(--ds-radius-sm);
   box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.45);
 }
 
 .mod-card .mod-label {
-  font-family: var(--bs-font-monospace, monospace);
+  font-family: var(--ds-font-mono);
   font-size: 0.82rem;
   color: var(--accent);
   font-weight: 700;
@@ -104,7 +97,7 @@ body.showcase {
     radial-gradient(circle, var(--sc-dots) 1px, transparent 1.2px) 0 0 / 18px 18px,
     var(--ds-surface);
   border: 1px solid var(--sc-line);
-  border-radius: 16px;
+  border-radius: var(--ds-radius);
   padding: 1.25rem;
 }
 
@@ -159,7 +152,7 @@ body.showcase {
   max-width: 17rem;
   background: var(--ds-surface-2);
   border: 1.5px solid color-mix(in srgb, var(--accent) 60%, var(--ds-surface));
-  border-radius: 10px;
+  border-radius: var(--ds-radius-sm);
   padding: 0.55rem 0.75rem;
   text-align: center;
   position: relative;
@@ -167,7 +160,7 @@ body.showcase {
 
 .pl-node .name {
   display: block;
-  font-family: var(--bs-font-monospace, monospace);
+  font-family: var(--ds-font-mono);
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--sc-ink);
@@ -176,15 +169,15 @@ body.showcase {
 
 .pl-node .out {
   display: block;
-  font-family: var(--bs-font-monospace, monospace);
-  font-size: 0.72rem;
+  font-family: var(--ds-font-mono);
+  font-size: 0.75rem;
   color: var(--accent);
   margin-top: 0.15rem;
 }
 
 .pl-node .when {
   display: inline-block;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--sc-muted);
   margin-top: 0.3rem;
 }
@@ -213,18 +206,18 @@ body.showcase {
   position: absolute;
   top: -0.6rem;
   right: -0.6rem;
-  font-family: var(--bs-font-monospace, monospace);
-  font-size: 0.68rem;
+  font-family: var(--ds-font-mono);
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--ds-on-accent);
   background: var(--accent);
-  border-radius: 999px;
+  border-radius: var(--ds-radius-sm);
   padding: 0.05rem 0.45rem;
 }
 
 .pl-group {
   border: 1.5px dashed color-mix(in srgb, var(--accent) 50%, var(--ds-surface));
-  border-radius: 14px;
+  border-radius: var(--ds-radius);
   padding: 1rem 0.75rem 0.75rem;
   position: relative;
 }
@@ -236,7 +229,7 @@ body.showcase {
   transform: translateX(-50%);
   background: var(--ds-surface);
   padding: 0 0.5rem;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--sc-muted);
   white-space: nowrap;
 }
@@ -251,9 +244,8 @@ body.showcase {
   gap: 0.5rem;
   background: var(--accent);
   color: var(--ds-on-accent);
-  font-weight: 700;
   font-size: 0.9rem;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-sm);
   padding: 0.45rem 1.1rem;
 }
 
@@ -269,19 +261,18 @@ body.showcase {
 .audience-family {
   background: var(--ds-surface);
   border: 1px solid var(--sc-line);
-  border-radius: 12px;
+  border-radius: var(--ds-radius);
   padding: 0.85rem 1rem;
 }
 
 .audience-family .family-name {
   font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--sc-ink);
+  color: var(--ds-text-emphasis);
   margin-bottom: 0.5rem;
 }
 
 .audience-family .chip {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   margin: 0 0.25rem 0.35rem 0;
 }
 
@@ -293,7 +284,7 @@ body.showcase {
   margin: 0;
   background: var(--ds-chrome);
   border: 1px solid var(--sc-line);
-  border-radius: 14px;
+  border-radius: var(--ds-radius);
   padding: 10px;
   box-shadow:
     0 24px 48px -22px color-mix(in srgb, var(--accent) 70%, transparent),
@@ -303,13 +294,13 @@ body.showcase {
 .video-screen {
   position: relative;
   aspect-ratio: 16 / 9;
-  border-radius: 6px;
+  border-radius: var(--ds-radius-sm);
   overflow: hidden;
   display: grid;
   place-items: center;
   background:
     radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--accent) 35%, transparent) 0, transparent 55%),
-    radial-gradient(circle at 75% 80%, color-mix(in srgb, var(--hero-1) 30%, transparent) 0, transparent 50%),
+    radial-gradient(circle at 75% 80%, color-mix(in srgb, var(--ds-heather) 30%, transparent) 0, transparent 50%),
     var(--ds-surface);
 }
 
@@ -342,13 +333,13 @@ body.showcase {
   padding: 0.6rem 0.25rem 0.2rem;
   color: var(--ds-text-muted);
   font-size: 0.75rem;
-  font-family: var(--bs-font-monospace, monospace);
+  font-family: var(--ds-font-mono);
 }
 
 .video-bar .track {
   flex: 1;
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--ds-radius-sm);
   background: var(--sc-line);
   position: relative;
   overflow: hidden;
@@ -376,30 +367,13 @@ body.showcase {
   margin-top: 0.5rem;
 }
 
+/* Card and number badge: see .stage in showcase-common.css */
 .stage {
-  position: relative;
-  background: var(--ds-surface);
-  border: 1px solid var(--sc-line);
-  border-top: 4px solid var(--accent);
-  border-radius: 12px;
-  padding: 0.9rem 0.9rem 1rem;
   counter-increment: stage;
 }
 
 .stage::before {
   content: counter(stage);
-  position: absolute;
-  top: -0.85rem;
-  left: 0.8rem;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 0.75rem;
-  font-weight: 800;
-  background: var(--accent);
-  color: var(--ds-on-accent);
 }
 
 .stage .stage-icon {
@@ -409,9 +383,8 @@ body.showcase {
 }
 
 .stage .stage-name {
-  font-weight: 800;
-  font-size: 1rem;
-  color: var(--sc-ink);
+  font-size: 1.05rem;
+  color: var(--ds-text-emphasis);
 }
 
 .stage code {
@@ -441,7 +414,7 @@ body.showcase {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 14%, var(--ds-bg));
   border: 1.5px solid color-mix(in srgb, var(--accent) 60%, var(--ds-surface));
@@ -464,7 +437,7 @@ body.showcase {
   width: 1.4rem;
   height: 1.4rem;
   border-radius: 50%;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   margin-right: 0.35rem;
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 14%, var(--ds-bg));

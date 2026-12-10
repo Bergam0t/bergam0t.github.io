@@ -1,10 +1,5 @@
 /* eBooks page only; shared components are in ../projects/showcase-common.css */
 
-/* The title is short enough for the intro to sit beside it: keep it below */
-.showcase-hero h1.hero-title {
-  display: table;
-}
-
 .book-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -26,7 +21,7 @@
   background: var(--ds-surface);
   border: 1px solid var(--sc-line);
   border-top: 3px solid var(--accent);
-  border-radius: 18px;
+  border-radius: var(--ds-radius);
 }
 
 /* Beside the text where there is room, above it where there is not */
@@ -39,14 +34,14 @@
   display: block;
   padding: 0.5rem;
   background: var(--ds-mount);
-  border-radius: 12px;
+  border-radius: var(--ds-radius);
 }
 
 .book-cover img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 6px;
+  border-radius: var(--ds-radius-sm);
 }
 
 .book-text {
@@ -57,12 +52,11 @@
 }
 
 .book-text h2 {
-  font-size: 1.45rem;
+  font-size: var(--ds-step-2);
   line-height: 1.25;
   margin: 0 0 0.5rem;
   padding: 0;
   border: none;
-  scroll-margin-top: 90px;
 }
 
 .book-authors {

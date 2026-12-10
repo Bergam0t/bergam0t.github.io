@@ -3,7 +3,7 @@ title: "Teaching"
 title-block-style: none
 page-layout: full
 toc: false
-body-classes: showcase
+body-classes: showcase prose-headings
 css:
   - ../projects/showcase-common.css
   - teaching.css
@@ -19,7 +19,7 @@ filters:
 -->
 
 :::::: {.showcase-hero .deco-panel}
-[HSMA Programme]{.hero-kicker}
+[HSMA Programme]{.hero-kicker .is-text}
 
 # Teaching {.hero-title .unnumbered .unlisted}
 

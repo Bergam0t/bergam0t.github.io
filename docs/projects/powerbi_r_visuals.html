@@ -36,16 +36,17 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1f6b49074e5d0829091baadfd4d4b39d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-d477fd7d35f680afbe4c44502ea1ff27.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d1ad85190185af4928043834728040ab.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -73,10 +74,84 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Site skin: decided before first paint so the page never flashes the wrong one.
+     Order of precedence: ?theme=<name> in the URL, then the saved choice, then
+     "professional". Only known skins are accepted. See assets/theme/theme-switch.js. -->
+<script>
+  (function () {
+    var KNOWN = { professional: 1, geocities: 1 };
+    var theme = "professional";
+    try {
+      var fromUrl = new URLSearchParams(location.search).get("theme");
+      if (fromUrl && KNOWN[fromUrl]) {
+        theme = fromUrl;
+        localStorage.setItem("sr-theme", theme);
+      } else {
+        var saved = localStorage.getItem("sr-theme");
+        if (saved && KNOWN[saved]) theme = saved;
+      }
+    } catch (e) { /* storage blocked: stay professional */ }
+    document.documentElement.setAttribute("data-theme", theme);
+    if (theme === "geocities") {
+      var link = document.createElement("link");
+      link.id = "gc-css";
+      link.rel = "stylesheet";
+      link.href = "/assets/theme/geocities/geocities.css";
+      document.head.appendChild(link);
+    }
+  })();
+</script>
+<meta name="theme-color" content="#0E1F17">
+<link rel="preload" href="../assets/fonts/faculty-glyphic.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="../assets/fonts/federo.woff2" as="font" type="font/woff2" crossorigin="">
+<script src="../assets/theme/theme-switch.js" defer=""></script>
+<script src="../assets/theme/motion.js" defer=""></script>
+<style>
+
+  /* Unwritten text, and the boxes that only exist to hold it. Preview with
+
+     `quarto preview --profile draft` to see them. */
+
+  html:not(.show-drafts) :is(
+
+    .placeholder,
+
+    .figure-slots figure:has(.slot),
+
+    .photo-slot:has(.placeholder),
+
+    .browser.is-empty,
+
+    .group-band:has(.placeholder),
+
+    .sub-heading:has(+ .figure-slots .slot),
+
+    .figure-slots:not(:has(img)),
+
+    .ext-demo:has(.video-frame .placeholder)
+
+  ) {
+
+    display: none !important;
+
+  }
+
+  html:not(.show-drafts) .ext-body:has(.video-frame .placeholder),
+
+  html:not(.show-drafts) .event:has(.photo-slot .placeholder) {
+
+    grid-template-columns: minmax(0, 1fr);
+
+  }
+
+</style>
 
 
-<link rel="stylesheet" href="../styles.css">
+
+<meta property="og:title" content="Sammi Rosser">
+<meta property="og:site_name" content="Sammi Rosser">
+<meta name="twitter:title" content="Sammi Rosser">
+<meta name="twitter:card" content="summary">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -97,44 +172,21 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../index.html"> 
-<span class="menu-text">Home</span></a>
+    <a class="nav-link" href="../talks/index.html"> 
+<span class="menu-text">Talks</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-talks-and-posters" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Talks and Posters</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-talks-and-posters">    
-        <li>
-    <a class="dropdown-item" href="../talks/2511_nhsrpycom/2511_nhsrpycom.html">
- <span class="dropdown-text">RPySOC 2025 Keynote</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../talks/sw25_vidigi/sw25.html">
- <span class="dropdown-text">OR Society Simulation Workshop 2025 Poster</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../talks/2411_nhsr/2411_nhsr.html">
- <span class="dropdown-text">RPySOC 2024 Lightning Talk</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../talks/2402_dsnhs/2402_dsnhs.html">
- <span class="dropdown-text">SWAIH Insight Talk</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../talks/2310_nhsr/2310_nhsr.html">
- <span class="dropdown-text">RPySOC 2023 Plenary Talk</span></a>
-  </li>  
-    </ul>
-  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Projects</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-projects">    
         <li>
-    <a class="dropdown-item" href="../projects/des_playground.html">
- <span class="dropdown-text">The DES Playground</span></a>
+    <a class="dropdown-item" href="../projects/python-packages/index.html">
+ <span class="dropdown-text">Python Packages</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../projects/playgrounds/index.html">
+ <span class="dropdown-text">Playgrounds</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../projects/quarto-extensions/index.html">
@@ -145,8 +197,71 @@ ul.task-list li input[type="checkbox"] {
  <span class="dropdown-text">Claude Code Skills and Projects</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../projects/python-packages/index.html">
- <span class="dropdown-text">Python Packages</span></a>
+    <a class="dropdown-item" href="../projects/web-design/index.html">
+ <span class="dropdown-text">Web Design</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../teaching/index.html"> 
+<span class="menu-text">Teaching</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-writing" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Writing</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-writing">    
+        <li>
+    <a class="dropdown-item" href="../ebooks/index.html">
+ <span class="dropdown-text">eBooks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../papers/index.html">
+ <span class="dropdown-text">Papers</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../community/index.html"> 
+<span class="menu-text">Community</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bi-github" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+ <span class="menu-text"></span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-bi-github">    
+        <li>
+    <a class="dropdown-item" href="https://github.com/Bergam0t">
+ <span class="dropdown-text">Bergam0t (personal)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://github.com/hsma-programme">
+ <span class="dropdown-text">HSMA Programme</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://github.com/hsma-tools">
+ <span class="dropdown-text">HSMA Tools</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bi-linkedin" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+ <span class="menu-text"></span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-bi-linkedin">    
+        <li>
+    <a class="dropdown-item" href="https://www.linkedin.com/in/sammijaderosser/">
+ <span class="dropdown-text">Sammi Rosser</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://www.linkedin.com/company/hsma-programme">
+ <span class="dropdown-text">HSMA Programme</span></a>
   </li>  
     </ul>
   </li>
@@ -247,7 +362,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/sammirosser\.com");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -575,6 +690,38 @@ ul.task-list li input[type="checkbox"] {
   });
   </script>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Sammi Rosser</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Bergam0t">
+      <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/sammijaderosser/">
+      <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="mailto:hi@sammirosser.com">
+      <i class="bi bi-envelope" role="img" aria-label="Email">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
 
 
 

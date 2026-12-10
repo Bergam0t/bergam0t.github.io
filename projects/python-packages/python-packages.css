@@ -4,13 +4,6 @@
    --accent inline.
    ========================================================================== */
 
-body.showcase {
-  --hero-1: var(--ds-verdigris);
-  --hero-2: var(--ds-gold);
-  --hero-3: var(--ds-copper);
-  --hero-4: var(--ds-rose);
-}
-
 /* --------------------------------------------------------------------------
    vidigi: the live Plotly animation
    -------------------------------------------------------------------------- */
@@ -45,7 +38,7 @@ body.showcase {
   color: var(--ds-text);
   background: color-mix(in srgb, var(--ds-copper) 12%, var(--ds-bg));
   border: 1px solid color-mix(in srgb, var(--ds-copper) 55%, var(--ds-bg));
-  border-radius: 10px;
+  border-radius: var(--ds-radius-sm);
   padding: 0.7rem 0.9rem;
   margin: 0 0 1.25rem;
 }
@@ -76,7 +69,7 @@ body.showcase {
   background: var(--ds-mount);
   border: 1px solid var(--sc-line);
   border-top: 4px solid var(--accent);
-  border-radius: 12px;
+  border-radius: var(--ds-radius);
   padding: 0.75rem;
 }
 
@@ -112,11 +105,6 @@ body.showcase {
 }
 
 .io-label {
-  font-family: var(--bs-font-monospace, monospace);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--accent);
   margin-bottom: 0.5rem;
 }
@@ -135,30 +123,13 @@ body.showcase {
   counter-reset: flow;
 }
 
+/* Card and number badge: see .flow-step in showcase-common.css */
 .flow-step {
-  position: relative;
-  background: var(--ds-surface);
-  border: 1px solid var(--sc-line);
-  border-top: 4px solid var(--accent);
-  border-radius: 12px;
-  padding: 0.9rem 0.9rem 1rem;
   counter-increment: flow;
 }
 
 .flow-step::before {
   content: counter(flow);
-  position: absolute;
-  top: -0.85rem;
-  left: 0.8rem;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 0.75rem;
-  font-weight: 800;
-  background: var(--accent);
-  color: var(--ds-on-accent);
 }
 
 .flow-step:not(:last-child)::after {
@@ -215,10 +186,10 @@ body.showcase {
   gap: 0.5rem;
   background: var(--accent);
   color: var(--ds-on-accent);
-  font-family: var(--bs-font-monospace, monospace);
+  font-family: var(--ds-font-mono);
   font-size: 0.82rem;
   font-weight: 700;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-sm);
   padding: 0.45rem 1.1rem;
   overflow-wrap: anywhere;
 }
@@ -259,10 +230,9 @@ body.showcase {
   align-items: center;
   gap: 0.6rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-sm);
   background: var(--accent);
   color: var(--ds-on-accent);
-  font-weight: 700;
   font-size: 1rem;
   padding: 0.75rem 1.5rem;
   cursor: pointer;
@@ -281,7 +251,7 @@ body.showcase {
 }
 
 .click-to-load .load-app {
-  font-family: var(--bs-font-monospace, monospace);
+  font-family: var(--ds-font-mono);
   font-size: 0.8rem;
   color: var(--accent);
 }

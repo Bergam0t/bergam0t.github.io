@@ -1,0 +1,77 @@
+/* eBooks page only; shared components are in ../projects/showcase-common.css */
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+/* Quarto wraps each card in a <section> because it holds a heading */
+.book-grid > * {
+  min-width: 0;
+  margin: 0;
+}
+
+.book-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--ds-surface);
+  border: 1px solid var(--sc-line);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--ds-radius);
+}
+
+/* Beside the text where there is room, above it where there is not */
+.book-card > p {
+  flex: 0 1 12rem;
+  margin: 0 auto;
+}
+
+.book-cover {
+  display: block;
+  padding: 0.5rem;
+  background: var(--ds-mount);
+  border-radius: var(--ds-radius);
+}
+
+.book-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--ds-radius-sm);
+}
+
+.book-text {
+  flex: 1 1 15rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.book-text h2 {
+  font-size: var(--ds-step-2);
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  border: none;
+}
+
+.book-authors {
+  display: block;
+  color: var(--accent);
+  font-family: var(--ds-font-ui);
+  margin-bottom: 1rem;
+}
+
+.book-text .placeholder {
+  align-self: stretch;
+}
+
+@media (max-width: 991.98px) {
+  .book-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

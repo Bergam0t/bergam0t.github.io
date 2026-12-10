@@ -1,13 +1,32 @@
 ---
 title: "Python They Wrote Podcast: The Case of the Highway to the Data Science Zone"
+date: 2026-12-02
+date-format: "D MMMM YYYY"
+kicker: "Python They Wrote · Podcast"
 image: podcast_3_thumb_sammi.jpg
-format:
-    html:
-        toc: false
-        page-layout: full
+title-block-style: none
+page-layout: full
+toc: false
+body-classes: showcase prose-headings talk
+css:
+  - ../../projects/showcase-common.css
+  - ../talks.css
 ---
 
-### Wednesday 2nd December 2026
+:::::: {.showcase-hero .deco-panel}
+[Python They Wrote · Podcast]{.hero-kicker .is-text}
+
+# Python They Wrote Podcast: The Case of the Highway to the Data Science Zone {.hero-title .unnumbered .unlisted}
+
+::: {.talk-meta}
+[2 December 2026]{.chip} [Podcast]{.chip}
+:::
+
+::: {.ext-links}
+[{{< fa brands spotify >}} Spotify](https://open.spotify.com/episode/4TOxOrbNmaeiJtg1HdSIUo){.btn-ext}
+[{{< fa podcast >}} Episode page](https://podcast.hsma.co.uk/episodes/ep_3/index.html){.btn-ext}
+:::
+::::::
 
 ::: {.columns}
 
@@ -29,7 +48,7 @@ We talked about my early computer memories, my career, my route into health data
 ## Listen
 
 ```{=html}
-<iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/4TOxOrbNmaeiJtg1HdSIUo?utm_source=generator&theme=0" width="100%" height="232" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Python They Wrote episode 3 on Spotify"></iframe>
+<iframe src="https://open.spotify.com/embed/episode/4TOxOrbNmaeiJtg1HdSIUo?utm_source=generator&theme=0" width="100%" height="232" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Python They Wrote episode 3 on Spotify"></iframe>
 ```
 
 - [Listen on Spotify](https://open.spotify.com/episode/4TOxOrbNmaeiJtg1HdSIUo)

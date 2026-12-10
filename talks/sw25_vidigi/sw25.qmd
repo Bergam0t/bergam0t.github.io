@@ -1,61 +1,66 @@
 ---
-title: Operational Research Society Simulation Workshop 2025 - Vidigi Poster
-format:
-    html:
-        toc: false
-        page-layout: full
+title: "Operational Research Society Simulation Workshop 2025 - Vidigi Poster"
+# date only orders the listing; "when" is what gets shown
+date: 2025-04-01
+when: "March/April 2025"
+kicker: "SW25 · Poster"
+title-block-style: none
+page-layout: full
+toc: false
+body-classes: showcase prose-headings talk
+css:
+  - ../../projects/showcase-common.css
+  - ../talks.css
 ---
 
+:::::: {.showcase-hero .deco-panel}
+[SW25 · Poster]{.hero-kicker .is-text}
 
-::::{.columns}
+# Operational Research Society Simulation Workshop 2025 - Vidigi Poster {.hero-title .unnumbered .unlisted}
 
-:::{.column width=45%}
-
-
-[{{< fa book >}} Check out the vidigi package documentation](https://sammirosser.com/vidigi/vidigi_docs/){.btn .btn-outline-primary .btn role="button" data-toggle="tooltip"}
-
+::: {.talk-meta}
+[March/April 2025]{.chip} [Exeter]{.chip} [Poster]{.chip}
 :::
 
-:::{.column width=10%}
-
+::: {.ext-links}
+[{{< fa book >}} vidigi documentation](https://sammirosser.com/vidigi/vidigi_docs/){.btn-ext}
+[{{< fa brands github >}} Source code on GitHub](https://github.com/Bergam0t/vidigi){.btn-ext}
 :::
-
-:::{.column width=45%}
-
-[{{< fa brands github >}} Check out the source code on GitHub](https://github.com/Bergam0t/vidigi){.btn .btn-outline-primary .btn role="button" data-toggle="tooltip"}
-
-:::
-
-::::
+::::::
 
 ## Watch the package in action
 
 ```{=html}
-<div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%;
- padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
- border-radius: 8px; will-change: transform;">
-  <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
-    src="https://www.canva.com/design/DAGiQaZ0BJ8/CdWktcw2PYjOJxMZt2c5aQ/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
-  </iframe>
-</div>
-<a href="https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGiQaZ0BJ8&#x2F;CdWktcw2PYjOJxMZt2c5aQ&#x2F;watch?utm_content=DAGiQaZ0BJ8&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener">Vidigi Showcase</a> by Sammi Rosser
+<figure class="projector" style="--accent: var(--ds-verdigris);">
+  <div class="projector-bar"><span class="dot"></span>Vidigi showcase</div>
+  <div class="projector-screen">
+    <iframe src="https://www.canva.com/design/DAGiQaZ0BJ8/CdWktcw2PYjOJxMZt2c5aQ/watch?embed" title="Vidigi showcase" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+  </div>
+</figure>
 ```
+
+[Vidigi Showcase](https://www.canva.com/design/DAGiQaZ0BJ8/CdWktcw2PYjOJxMZt2c5aQ/watch) by Sammi Rosser
 
 ## View the poster
 
 ```{=html}
-<div style="position: relative; width: 100%; height: 0; padding-top: 141.3793%;
- padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
- border-radius: 8px; will-change: transform;">
-  <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
-    src="https://www.canva.com/design/DAGiK5DIsVg/MD7bN6a8MohUub2tT7m4wA/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
-  </iframe>
-</div>
-<a href="https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGiK5DIsVg&#x2F;MD7bN6a8MohUub2tT7m4wA&#x2F;view?utm_content=DAGiK5DIsVg&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener">vidigi poster - SW25</a> by Sammi Rosser
+<figure class="projector" style="--accent: var(--ds-copper);">
+  <div class="projector-bar"><span class="dot"></span>Poster</div>
+  <div class="projector-screen poster">
+    <iframe src="https://www.canva.com/design/DAGiK5DIsVg/MD7bN6a8MohUub2tT7m4wA/view?embed" title="Vidigi poster, SW25" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+  </div>
+</figure>
 ```
+
+[vidigi poster - SW25](https://www.canva.com/design/DAGiK5DIsVg/MD7bN6a8MohUub2tT7m4wA/view) by Sammi Rosser
 
 ## Have a go with a simple interface
 
 ```{=html}
-<iframe class="hsma-iframe" width="90%" height="900px" src="https://vidigisw25.streamlit.app/?embed=true" title="Simple Interactive Vidigi Demo"></iframe>
+<figure class="projector" style="--accent: var(--ds-heather);">
+  <div class="projector-bar"><span class="dot"></span>vidigi demo</div>
+  <div class="projector-screen tall">
+    <iframe src="https://vidigisw25.streamlit.app/?embed=true" title="Simple Interactive Vidigi Demo" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+  </div>
+</figure>
 ```
