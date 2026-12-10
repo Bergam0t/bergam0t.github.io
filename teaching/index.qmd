@@ -1,0 +1,217 @@
+---
+title: "Teaching"
+title-block-style: none
+page-layout: full
+toc: false
+body-classes: showcase
+css:
+  - ../projects/showcase-common.css
+  - teaching.css
+filters:
+  - value-box
+---
+
+<!--
+  Every block marked PLACEHOLDER is text still to be written.
+  Session titles and links come from the module pages on hsma.co.uk, listing
+  the sessions where Sammi Rosser is the session lead (checked December 2026).
+  Adding a session: copy an <li>, then update the counts in the hero boxes.
+-->
+
+:::::: {.showcase-hero}
+[HSMA Programme]{.hero-kicker}
+
+# Teaching {.hero-title .unnumbered .unlisted}
+
+::: {.placeholder}
+✍ PLACEHOLDER: intro. One or two sentences on what and how you teach.
+:::
+
+::::: {.value-box-row .hero-boxes columns="3" gap="1rem" min-column-width="14rem" width="auto" min-height="130px" padding="1.1rem" value-font-size="1.25rem"}
+::: {.value-box title="HSMA sessions led" value="12" icon="bi-easel" icon-size="2.2em" color="#0e7490" href="#module-3"}
+:::
+
+::: {.value-box title="HSMA modules" value="4" icon="bi-collection" icon-size="2.2em" color="#4f46e5" href="#module-3"}
+:::
+
+::: {.value-box title="LTHE, Exeter" value="Parts 1 and 2" icon="bi-mortarboard" icon-size="2.2em" color="#b45309" href="#teaching-qualifications"}
+:::
+:::::
+::::::
+
+<!-- ------------------------------------------------------------ Module 3 -->
+
+:::::: {.ext-section .module style="--accent: var(--ds-verdigris);"}
+::::: {.ext-header}
+[03]{.ext-num}
+
+:::: {.ext-heading}
+## Geographic Modelling and Visualisation {#module-3}
+::::
+
+:::: {.ext-links}
+[{{< fa globe >}} Module 3](https://hsma.co.uk/hsma_content/modules/current_module_details/3_geographic_modelling_visualisation.html){.btn-ext}
+::::
+:::::
+
+```{=html}
+<ul class="sessions">
+  <li><a href="https://hsma.co.uk/hsma_content/modules/current_module_details/3_geographic_modelling_visualisation.html#session-3a"><span class="session-code">3A</span><span>Introduction to Geospatial Problems in Health &amp; Geographic Visualisation using QGIS - Part 1</span></a>
+    <div class="session-notes">
+      <div class="placeholder">✍ PLACEHOLDER: 3A, what we covered in a bit more detail.</div>
+    </div>
+  </li>
+  <li><a href="https://hsma.co.uk/hsma_content/modules/current_module_details/3_geographic_modelling_visualisation.html#session-3b"><span class="session-code">3B</span><span>QGIS - Part 2 and Creating Static Maps in Python with geopandas and matplotlib</span></a>
+    <div class="session-notes">
+      <div class="placeholder">✍ PLACEHOLDER: 3B, what we covered in a bit more detail.</div>
+    </div>
+  </li>
+  <li><a href="https://hsma.co.uk/hsma_content/modules/current_module_details/3_geographic_modelling_visualisation.html#session-3c"><span class="session-code">3C</span><span>Interactive Maps in Python with folium, visualising travel time data in Python, and obtaining travel time data with routingpy</span></a>
+    <div class="session-notes">
+      <div class="placeholder">✍ PLACEHOLDER: 3C, what we covered in a bit more detail.</div>
+    </div>
+  </li>
+  <li><a href="https://hsma.co.uk/hsma_content/modules/current_module_details/3_geographic_modelling_visualisation.html#session-3d"><span class="session-code">3D</span><span>Location Allocation Problems</span></a>
+    <div class="session-notes">
+      <div class="placeholder">✍ PLACEHOLDER: 3D, what we covered in a bit more detail.</div>
+    </div>
+  </li>
+</ul>
+```
+::::::
+
+<!-- ------------------------------------------------------------ Module 4 -->
+
+:::::: {.ext-section .module style="--accent: var(--ds-heather);"}
+::::: {.ext-header}
+[04]{.ext-num}
+
+:::: {.ext-heading}
+## Machine Learning {#module-4}
+::::
+
+:::: {.ext-links}
+[{{< fa globe >}} Module 4](https://hsma.co.uk/hsma_content/modules/current_module_details/4_machine_learning.html){.btn-ext}
+::::
+:::::
+
+```{=html}
+<ul class="sessions">
+  <li><a href="https://hsma.co.uk/hsma_content/modules/current_module_details/4_machine_learning.html#session-4d"><span class="session-code">4D</span><span>Decision Trees and Random Forests</span></a>
+    <div class="session-notes">
+      <div class="placeholder">✍ PLACEHOLDER: 4D, what we covered in a bit more detail.</div>
+    </div>
+  </li>
+  <li><a href="https://hsma.co.uk/hsma_content/modules/current_module_details/4_machine_learning.html#session-4e"><span class="session-code">4E</span><span>Boosted Trees for Classification, and Tackling Regression (Numeric Prediction) Problems with Machine Learning</span></a>
+    <div class="session-notes">
+      <div class="placeholder">✍ PLACEHOLDER: 4E, what we covered in a bit more detail.</div>
+    </div>
+  </li>
+  <li><a href="https://hsma.co.uk/hsma_content/modules/current_module_details/4_machine_learning.html#session-4g"><span class="session-code">4G</span><span>Explainable AI</span></a>
+    <div class="session-notes">
+      <div class="placeholder">✍ PLACEHOLDER: 4G, what we covered in a bit more detail.</div>
+    </div>
+  </li>
+  <li><a href="https://hsma.co.uk/hsma_content/modules/current_module_details/4_machine_learning.html#session-4j"><span class="session-code">4J</span><span>Optimising Machine Learning Models</span></a>
+    <div class="session-notes">
+      <div class="placeholder">✍ PLACEHOLDER: 4J, what we covered in a bit more detail.</div>
+    </div>
+  </li>
+</ul>
+```
+::::::
+
+<!-- ------------------------------------------------------------ Module 7 -->
+
+:::::: {.ext-section .module style="--accent: var(--ds-gold);"}
+::::: {.ext-header}
+[07]{.ext-num}
+
+:::: {.ext-heading}
+## Open Source Collaborative Development and Web Development {#module-7}
+::::
+
+:::: {.ext-links}
+[{{< fa globe >}} Module 7](https://hsma.co.uk/hsma_content/modules/current_module_details/7_git_and_web_development.html){.btn-ext}
+::::
+:::::
+
+```{=html}
+<ul class="sessions">
+  <li><a href="https://hsma.co.uk/hsma_content/modules/current_module_details/7_git_and_web_development.html#session-7b"><span class="session-code">7B</span><span>An Introduction to Python Web Apps with Streamlit</span></a>
+    <div class="session-notes">
+      <div class="placeholder">✍ PLACEHOLDER: 7B, what we covered in a bit more detail.</div>
+    </div>
+  </li>
+  <li><a href="https://hsma.co.uk/hsma_content/modules/current_module_details/7_git_and_web_development.html#session-7c"><span class="session-code">7C</span><span>Python Web Apps with Streamlit - Discrete Event Simulation and Advanced Streamlit</span></a>
+    <div class="session-notes">
+      <div class="placeholder">✍ PLACEHOLDER: 7C, what we covered in a bit more detail.</div>
+    </div>
+  </li>
+</ul>
+```
+::::::
+
+<!-- ------------------------------------------------------------ Module 8 -->
+
+:::::: {.ext-section .module style="--accent: var(--ds-rose);"}
+::::: {.ext-header}
+[08]{.ext-num}
+
+:::: {.ext-heading}
+## Modern Analytics {#module-8}
+::::
+
+:::: {.ext-links}
+[{{< fa globe >}} Module 8](https://hsma.co.uk/hsma_content/modules/current_module_details/8_modern_analytics.html){.btn-ext}
+::::
+:::::
+
+```{=html}
+<ul class="sessions">
+  <li><a href="https://hsma.co.uk/hsma_content/modules/current_module_details/8_modern_analytics.html#session-8a"><span class="session-code">8A</span><span>Reproducible Reporting in Python with Quarto and xlsxwriter</span></a>
+    <div class="session-notes">
+      <div class="placeholder">✍ PLACEHOLDER: 8A, what we covered in a bit more detail.</div>
+    </div>
+  </li>
+  <li><a href="https://hsma.co.uk/hsma_content/modules/current_module_details/8_modern_analytics.html#session-8c"><span class="session-code">8C</span><span>Tips, Tricks, and the Things We Couldn't Cover</span></a>
+    <div class="session-notes">
+      <div class="placeholder">✍ PLACEHOLDER: 8C, what we covered in a bit more detail.</div>
+    </div>
+  </li>
+</ul>
+```
+::::::
+
+<!-- ------------------------------------------------- Support and mentoring -->
+
+:::::: {.ext-section style="--accent: var(--ds-heather);"}
+::::: {.ext-header}
+:::: {.ext-heading}
+## Student support and mentoring {#student-support}
+::::
+:::::
+
+::: {.placeholder}
+✍ PLACEHOLDER: how you support and mentor students.
+:::
+::::::
+
+<!-- ------------------------------------------------------ Qualifications -->
+
+:::::: {.ext-section style="--accent: var(--ds-verdigris);"}
+::::: {.ext-header}
+:::: {.ext-heading}
+## Teaching qualifications {#teaching-qualifications}
+::::
+:::::
+
+Completed parts 1 and 2 of the University of Exeter's Learning and Teaching in Higher Education (LTHE) programme.
+::::::
+
+:::::: {.showcase-footer}
+:::: {.ext-links}
+[{{< fa computer >}} HSMA modules](https://hsma.co.uk/modules.html){.btn-ext style="--accent: var(--ds-verdigris);"}
+[{{< fa book >}} HSMA eBooks](https://hsma.co.uk/books){.btn-ext style="--accent: var(--ds-heather);"}
+::::
+::::::

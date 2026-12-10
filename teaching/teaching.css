@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Teaching: page-only styles
+   Shared components live in ../projects/showcase-common.css. Each module
+   section sets --accent inline.
+   ========================================================================== */
+
+/* "Teaching" is short: keep the intro underneath it, not alongside */
+.showcase-hero h1.hero-title {
+  display: table;
+}
+
+/* Module names are long: a text font rather than monospace */
+.ext-heading {
+  min-width: 0;
+  flex-basis: 20rem;
+}
+
+.ext-heading h2 {
+  font-family: var(--bs-body-font-family);
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.sessions {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sessions a {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--sc-line);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  color: var(--sc-ink);
+  text-decoration: none;
+}
+
+.sessions a:hover,
+.sessions a:focus-visible {
+  background: color-mix(in srgb, var(--accent) 8%, var(--ds-surface));
+}
+
+.session-code {
+  font-family: var(--bs-font-monospace, monospace);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Notes under each session, indented to line up with its title */
+.session-notes {
+  margin: 0.5rem 0 0.75rem 4.6rem;
+  font-size: 0.92rem;
+}
+
+.session-notes > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 575.98px) {
+  .session-notes {
+    margin-left: 0;
+  }
+}

@@ -36,6 +36,8 @@ website:
           text: Claude Code Skills and Projects
         - href: projects/python-packages/index.qmd
           text: Python Packages
+      - href: teaching/index.qmd
+        text: Teaching
       - href: papers/index.qmd
         text: Papers
 
