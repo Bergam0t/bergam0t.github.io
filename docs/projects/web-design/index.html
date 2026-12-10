@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-d477fd7d35f680afbe4c44502ea1ff27.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-26723cad85cc3ab9a50f6a497ae14d8b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-712542927ca54daa8e5c568149661ae9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/value-box-styles-1.0.0/value-box.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
@@ -79,54 +79,103 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <!-- Site skin: decided before first paint so the page never flashes the wrong one.
+
      Order of precedence: ?theme=<name> in the URL, then the saved choice, then
+
      "professional". Only known skins are accepted. See assets/theme/theme-switch.js. -->
+
 <script>
+
   (function () {
+
     var KNOWN = { professional: 1, geocities: 1 };
+
     var theme = "professional";
+
     try {
+
       var fromUrl = new URLSearchParams(location.search).get("theme");
+
       if (fromUrl && KNOWN[fromUrl]) {
+
         theme = fromUrl;
+
         localStorage.setItem("sr-theme", theme);
+
       } else {
+
         var saved = localStorage.getItem("sr-theme");
+
         if (saved && KNOWN[saved]) theme = saved;
+
       }
+
     } catch (e) { /* storage blocked: stay professional */ }
+
     var root = document.documentElement;
+
     root.setAttribute("data-theme", theme);
 
+
+
     // Moving between pages of this site: the margin pattern is already lit,
+
     // so don't fade it in again (_theme/motion.scss). A reload still plays it.
+
     try {
+
       var nav = performance.getEntriesByType("navigation")[0];
+
       var fromHere = document.referrer && new URL(document.referrer).origin === location.origin;
+
       if (nav && (nav.type === "back_forward" || (nav.type === "navigate" && fromHere))) {
+
         root.classList.add("ds-internal");
+
       }
+
     } catch (e) { /* no timing API: play the fade */ }
 
+
+
     // Arriving by a view transition: the hero morphs into place, so the
+
     // page-load entrances would only replay what the morph already did
+
     addEventListener("pagereveal", function (e) {
+
       if (e.viewTransition) root.classList.add("ds-arrived");
+
     });
+
     if (theme === "geocities") {
+
       var link = document.createElement("link");
+
       link.id = "gc-css";
+
       link.rel = "stylesheet";
+
       link.href = "/assets/theme/geocities/geocities.css";
+
       document.head.appendChild(link);
+
     }
+
   })();
+
 </script>
+
 <meta name="theme-color" content="#0E1F17">
+
 <link rel="preload" href="../../assets/fonts/faculty-glyphic.woff2" as="font" type="font/woff2" crossorigin="">
+
 <link rel="preload" href="../../assets/fonts/federo.woff2" as="font" type="font/woff2" crossorigin="">
+
 <script src="../../assets/theme/theme-switch.js" defer=""></script>
+
 <script src="../../assets/theme/motion.js" defer=""></script>
+
 
 
 <link rel="stylesheet" href="../showcase-common.css">
@@ -170,6 +219,10 @@ ul.task-list li input[type="checkbox"] {
         <li>
     <a class="dropdown-item" href="../../projects/playgrounds/index.html">
  <span class="dropdown-text">Playgrounds</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/games/index.html">
+ <span class="dropdown-text">Games</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../projects/quarto-extensions/index.html">

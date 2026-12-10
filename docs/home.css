@@ -51,6 +51,73 @@
   background: var(--ds-surface-2);
 }
 
+/* Languages: a caps line along the foot of the gold panel, logos in ink */
+.deco-panel .languages {
+  margin: 1.5rem 0 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  font-family: var(--ds-font-display);
+  font-size: 0.8rem;
+  letter-spacing: var(--ds-label-tracking);
+  text-transform: uppercase;
+}
+
+.deco-panel .languages .lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.3rem;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.deco-panel .languages svg {
+  width: 1.4em;
+  height: 1.4em;
+  fill: currentColor;
+}
+
+/* Outside work: two quiet plaques near the foot of the page */
+.off-duty {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+
+.off-duty-card {
+  padding: 1.1rem 1.25rem 1rem;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border-strong);
+  border-radius: var(--ds-radius);
+}
+
+.off-duty-icons {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.off-duty-icons svg {
+  width: 1.9rem;
+  height: 1.9rem;
+  fill: var(--ds-gold);
+}
+
+.off-duty-card h3 {
+  margin: 0 0 0.25rem;
+  font-size: var(--ds-step-1);
+  text-transform: uppercase;
+  letter-spacing: var(--ds-label-tracking);
+}
+
+.off-duty-card p {
+  margin: 0;
+  color: var(--ds-text-muted, var(--ds-text));
+}
+
 /* Specialisms as plaques under the gold panel */
 .specialisms {
   margin: 0 7px;
@@ -140,5 +207,21 @@
   .quarto-about-trestles .about-entity .about-links .about-link {
     width: auto;
     font-size: 0.75rem !important;
+  }
+}
+
+/* Breathing room after the demo above */
+section.off-duty-heading {
+  margin-top: 3.5rem;
+}
+
+.deco-panel .languages .lang-group {
+  white-space: nowrap;
+}
+
+/* Narrow panels: centred, so a wrapped line clears the corner ornaments */
+@media (max-width: 575.98px) {
+  .deco-panel .languages {
+    text-align: center;
   }
 }

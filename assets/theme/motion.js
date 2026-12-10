@@ -30,7 +30,7 @@
   var SELECTOR = [
     ".ext-header", ".ext-body", ".sub-heading", ".group-band", ".cmd-card",
     ".stage", ".flow-step", ".event", ".book-card", ".sessions > li",
-    ".related > a", ".talk-card", ".home-featured > *", ".showcase-footer",
+    ".related > a", ".talk-card", ".home-featured > *", ".off-duty-card", ".showcase-footer",
     "body:not(.showcase) #quarto-document-content > section.level2",
   ].join(",");
 

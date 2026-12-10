@@ -81,7 +81,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-d477fd7d35f680afbe4c44502ea1ff27.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-143fcfa61aea2b3e6d71b5275d43d40c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e6e2f8a6b891a2a85037a9587c55810d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <link href="../site_libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/fontawesome6-1.2.0/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -112,54 +112,103 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 <!-- Site skin: decided before first paint so the page never flashes the wrong one.
+
      Order of precedence: ?theme=<name> in the URL, then the saved choice, then
+
      "professional". Only known skins are accepted. See assets/theme/theme-switch.js. -->
+
 <script>
+
   (function () {
+
     var KNOWN = { professional: 1, geocities: 1 };
+
     var theme = "professional";
+
     try {
+
       var fromUrl = new URLSearchParams(location.search).get("theme");
+
       if (fromUrl && KNOWN[fromUrl]) {
+
         theme = fromUrl;
+
         localStorage.setItem("sr-theme", theme);
+
       } else {
+
         var saved = localStorage.getItem("sr-theme");
+
         if (saved && KNOWN[saved]) theme = saved;
+
       }
+
     } catch (e) { /* storage blocked: stay professional */ }
+
     var root = document.documentElement;
+
     root.setAttribute("data-theme", theme);
 
+
+
     // Moving between pages of this site: the margin pattern is already lit,
+
     // so don't fade it in again (_theme/motion.scss). A reload still plays it.
+
     try {
+
       var nav = performance.getEntriesByType("navigation")[0];
+
       var fromHere = document.referrer && new URL(document.referrer).origin === location.origin;
+
       if (nav && (nav.type === "back_forward" || (nav.type === "navigate" && fromHere))) {
+
         root.classList.add("ds-internal");
+
       }
+
     } catch (e) { /* no timing API: play the fade */ }
 
+
+
     // Arriving by a view transition: the hero morphs into place, so the
+
     // page-load entrances would only replay what the morph already did
+
     addEventListener("pagereveal", function (e) {
+
       if (e.viewTransition) root.classList.add("ds-arrived");
+
     });
+
     if (theme === "geocities") {
+
       var link = document.createElement("link");
+
       link.id = "gc-css";
+
       link.rel = "stylesheet";
+
       link.href = "/assets/theme/geocities/geocities.css";
+
       document.head.appendChild(link);
+
     }
+
   })();
+
 </script>
+
 <meta name="theme-color" content="#0E1F17">
+
 <link rel="preload" href="../assets/fonts/faculty-glyphic.woff2" as="font" type="font/woff2" crossorigin="">
+
 <link rel="preload" href="../assets/fonts/federo.woff2" as="font" type="font/woff2" crossorigin="">
+
 <script src="../assets/theme/theme-switch.js" defer=""></script>
+
 <script src="../assets/theme/motion.js" defer=""></script>
+
 
 
 <link rel="stylesheet" href="../projects/showcase-common.css">
@@ -203,6 +252,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li>
     <a class="dropdown-item" href="../projects/playgrounds/index.html">
  <span class="dropdown-text">Playgrounds</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../projects/games/index.html">
+ <span class="dropdown-text">Games</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../projects/quarto-extensions/index.html">
