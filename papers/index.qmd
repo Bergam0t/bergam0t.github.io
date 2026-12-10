@@ -9,7 +9,6 @@ css:
   - ../projects/showcase-common.css
   - papers.css
 filters:
-  - value-box
   - splide-carousel
 ---
 
@@ -20,7 +19,7 @@ filters:
   BibTeX come from doi.org.
 
   Adding a paper: copy the whole `.paper` section, bump the numeral (02, 03,
-  ...), give the heading a new id, and add a hero box linking to it.
+  ...), and give the heading a new id.
 -->
 
 :::::: {.showcase-hero .deco-panel}
@@ -31,17 +30,6 @@ filters:
 ::: {.placeholder}
 ✍ PLACEHOLDER: intro. One or two sentences on what you write about.
 :::
-
-::::: {.value-box-row .hero-boxes columns="3" gap="1rem" min-column-width="14rem" width="auto" min-height="130px" padding="1.1rem" value-font-size="1.25rem"}
-::: {.value-box title="Journal of Simulation" value="2026" icon="bi-journal-text" icon-size="2.2em" color="var(--ds-verdigris-deep)" href="#vidigi-paper"}
-:::
-
-::: {.value-box title="CC BY 4.0" value="Open access" icon="bi-unlock" icon-size="2.2em" color="var(--ds-heather-deep)" href="#vidigi-paper"}
-:::
-
-::: {.value-box title="Python library" value="vidigi" icon="bi-play-circle" icon-size="2.2em" color="var(--ds-copper-deep)" href="#vidigi-paper"}
-:::
-:::::
 ::::::
 
 <!-- ---------------------------------------------------------------- 01 -->
