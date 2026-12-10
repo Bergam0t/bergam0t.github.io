@@ -1,0 +1,30 @@
+<!-- Site skin: decided before first paint so the page never flashes the wrong one.
+     Order of precedence: ?theme=<name> in the URL, then the saved choice, then
+     "professional". Only known skins are accepted. See assets/theme/theme-switch.js. -->
+<script>
+  (function () {
+    var KNOWN = { professional: 1, geocities: 1 };
+    var theme = "professional";
+    try {
+      var fromUrl = new URLSearchParams(location.search).get("theme");
+      if (fromUrl && KNOWN[fromUrl]) {
+        theme = fromUrl;
+        localStorage.setItem("sr-theme", theme);
+      } else {
+        var saved = localStorage.getItem("sr-theme");
+        if (saved && KNOWN[saved]) theme = saved;
+      }
+    } catch (e) { /* storage blocked: stay professional */ }
+    document.documentElement.setAttribute("data-theme", theme);
+    if (theme === "geocities") {
+      var link = document.createElement("link");
+      link.id = "gc-css";
+      link.rel = "stylesheet";
+      link.href = "/assets/theme/geocities/geocities.css";
+      document.head.appendChild(link);
+    }
+  })();
+</script>
+<link rel="preload" href="/assets/fonts/faculty-glyphic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/federo.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/theme/theme-switch.js" defer></script>

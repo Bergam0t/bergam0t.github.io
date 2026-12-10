@@ -31,15 +31,15 @@ filters:
 :::
 
 ::::: {.value-box-row .hero-boxes columns="3" gap="1rem" min-column-width="14rem" width="auto" min-height="150px" padding="1.1rem" value-font-size="1.25rem"}
-::: {.value-box title="01" value="vidigi" icon="bi-play-circle" icon-size="2.2em" color="#0e7490" href="#vidigi"}
+::: {.value-box title="01" value="vidigi" icon="bi-play-circle" icon-size="2.2em" color="var(--ds-verdigris-deep)" href="#vidigi"}
 [PyPI]{.chip} [conda-forge]{.chip}
 :::
 
-::: {.value-box title="02" value="lokigi" icon="bi-geo-alt" icon-size="2.2em" color="#15803d" href="#lokigi"}
+::: {.value-box title="02" value="lokigi" icon="bi-geo-alt" icon-size="2.2em" color="var(--ds-gold-deep)" href="#lokigi"}
 [PyPI]{.chip} [alpha]{.chip}
 :::
 
-::: {.value-box title="03" value="stlitepack" icon="bi-box-seam" icon-size="2.2em" color="#e11d48" href="#stlitepack"}
+::: {.value-box title="03" value="stlitepack" icon="bi-box-seam" icon-size="2.2em" color="var(--ds-rose-deep)" href="#stlitepack"}
 [PyPI]{.chip}
 :::
 :::::
@@ -57,7 +57,7 @@ filters:
 
 <!-- ---------------------------------------------------------------- 01 -->
 
-:::::: {.ext-section style="--accent: #0e7490;"}
+:::::: {.ext-section style="--accent: var(--ds-verdigris);"}
 ::::: {.ext-header}
 [01]{.ext-num}
 
@@ -136,7 +136,7 @@ my_trial.trial_logger.animate_activity_log(
 [Examples]{.sub-heading}
 
 :::: {.carousel-stage}
-::: {.splide-carousel interval="5000" preview="false" toggle-text-color="#0e7490"}
+::: {.splide-carousel interval="5000" preview="false" toggle-text-color="var(--ds-verdigris)"}
 ![salabim bank](assets/vidigi-bank.gif){width="100%"}
 ![packing robot](assets/vidigi-packing-robot.gif){width="100%"}
 ![ciw · cafe floorplan](assets/vidigi-ciw-cafe.gif){width="100%"}
@@ -162,7 +162,7 @@ my_trial.trial_logger.animate_activity_log(
 
 <!-- ---------------------------------------------------------------- 02 -->
 
-:::::: {.ext-section style="--accent: #15803d;"}
+:::::: {.ext-section style="--accent: var(--ds-gold);"}
 ::::: {.ext-header}
 [02]{.ext-num}
 
@@ -242,7 +242,7 @@ solutions.plot_n_best_combinations_bar()
 ```
 
 :::: {.carousel-stage}
-::: {.splide-carousel interval="5000" preview="false" toggle-text-color="#15803d"}
+::: {.splide-carousel interval="5000" preview="false" toggle-text-color="var(--ds-gold)"}
 ![best 3 site combination · weighted average travel time](assets/lokigi-best-3-sites.jpg){width="100%"}
 ![site allocation for the best 3 site combination](assets/lokigi-allocations.jpg){width="100%"}
 ![the 4 best combinations](assets/lokigi-4-options.jpg){width="100%"}
@@ -271,7 +271,7 @@ solutions.plot_n_best_combinations_bar()
 
 <!-- ---------------------------------------------------------------- 03 -->
 
-:::::: {.ext-section style="--accent: #e11d48;"}
+:::::: {.ext-section style="--accent: var(--ds-rose);"}
 ::::: {.ext-header}
 [03]{.ext-num}
 
@@ -396,14 +396,14 @@ setup_github_pages(mode="gh-actions")
 
 ::::: {.showcase-footer}
 :::: {.ext-links}
-[{{< fa brands github >}} vidigi](https://github.com/hsma-tools/vidigi){.btn-ext style="--accent: #0e7490;"}
-[{{< fa brands github >}} lokigi](https://github.com/hsma-tools/lokigi){.btn-ext style="--accent: #15803d;"}
-[{{< fa brands github >}} stlitepack](https://github.com/hsma-tools/stlitepack){.btn-ext style="--accent: #e11d48;"}
+[{{< fa brands github >}} vidigi](https://github.com/hsma-tools/vidigi){.btn-ext style="--accent: var(--ds-verdigris);"}
+[{{< fa brands github >}} lokigi](https://github.com/hsma-tools/lokigi){.btn-ext style="--accent: var(--ds-gold);"}
+[{{< fa brands github >}} stlitepack](https://github.com/hsma-tools/stlitepack){.btn-ext style="--accent: var(--ds-rose);"}
 ::::
 
 :::: {.ext-links}
-[{{< fa code-branch >}} metapy](https://github.com/health-data-science-OR/healthcare-logistics/tree/master/optimisation/metapy){.btn-ext style="--accent: #5b6372;"}
-[{{< fa code-branch >}} stlite](https://github.com/whitphx/stlite){.btn-ext style="--accent: #5b6372;"}
+[{{< fa code-branch >}} metapy](https://github.com/health-data-science-OR/healthcare-logistics/tree/master/optimisation/metapy){.btn-ext style="--accent: var(--ds-text-muted);"}
+[{{< fa code-branch >}} stlite](https://github.com/whitphx/stlite){.btn-ext style="--accent: var(--ds-text-muted);"}
 ::::
 
 [✍ PLACEHOLDER: optional sign-off.]{.placeholder}

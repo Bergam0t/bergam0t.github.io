@@ -1,0 +1,224 @@
+/*-- scss:defaults --*/
+
+// ==========================================================================
+// Professional theme: palette, type and Bootstrap defaults.
+//
+// Every colour and font on the site reads a --ds-* custom property (defined
+// in the rules section below). The SCSS variables here hold the same values
+// so Bootstrap and Quarto compile sensible defaults, but the runtime source
+// of truth is the --ds-* tokens: an alternative skin (see
+// assets/theme/geocities/) overrides those under html[data-theme="..."]
+// without recompiling anything.
+//
+// Contrast (WCAG): text on bg 12.1:1, muted 8.0:1, gold 7.9:1, links 9.2:1.
+// Keep every text/background pair at >= 4.5:1 (body text >= 7:1) if you
+// change these.
+// ==========================================================================
+
+// Palette
+$ds-bg:          #13281F; // forest
+$ds-surface:     #1A3529; // cards, panels
+$ds-surface-2:   #22412F; // raised panels
+$ds-chrome:      #0E1F17; // navbar, footer, code, terminals
+$ds-border:      #2F5240;
+$ds-text:        #E9E3D0; // parchment
+$ds-text-muted:  #B3BDA9; // sage
+$ds-gold:        #D9B45A; // antique gold: headings, rules, accents
+$ds-link:        #E2C46E;
+$ds-link-hover:  #F0D88F;
+$ds-on-accent:   #13281F; // text on a filled gold/jewel shape
+$ds-mount:       #F3ECDA; // cream mat around embeds and screenshots
+
+// Jewel accents (all >= 4.5:1 on every surface). Used for showcase
+// sections, the hero gradient and value-box fills (the -deep variants,
+// which carry white text at >= 6.3:1).
+$ds-verdigris:   #6FB3A5;
+$ds-heather:     #ABA6DE;
+$ds-rose:        #DA9A9E;
+$ds-copper:      #D39A5E;
+
+// Type
+// Faculty Glyphic (page text) and Federo (headings and accents) each come
+// in a single weight, 400: no bold, no italic. Display text is kept at 400
+// with faux bold switched off (see components.scss); body <strong>/<em> are
+// synthesised by the browser.
+$ds-font-prose: "Faculty Glyphic", Georgia, "Times New Roman", serif;
+$ds-font-ui:    "Federo", "Segoe UI", system-ui, -apple-system, sans-serif;
+$ds-font-mono:  "Source Code Pro", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+// Bootstrap / Quarto
+$primary:   $ds-gold;
+$secondary: $ds-text-muted;
+$success:   $ds-verdigris;
+$info:      $ds-heather;
+$warning:   $ds-copper;
+$danger:    $ds-rose;
+$light:     $ds-text;
+$dark:      $ds-chrome;
+
+$body-bg:              $ds-bg;
+$body-color:           $ds-text;
+$body-secondary-color: $ds-text-muted;
+$body-secondary-bg:    $ds-surface;
+$body-tertiary-bg:     $ds-surface-2;
+$body-emphasis-color:  #FFF8E6;
+$text-muted:           $ds-text-muted;
+$border-color:         $ds-border;
+
+$link-color:            $ds-link;
+$link-hover-color:      $ds-link-hover;
+$link-decoration:       underline;
+$link-underline-offset: 0.2em;
+
+$font-family-sans-serif: $ds-font-ui;
+$font-family-base:       $ds-font-prose;
+$font-family-monospace:  $ds-font-mono;
+$headings-font-family:   $ds-font-ui;
+$headings-font-weight:   400;
+$headings-color:         $ds-gold;
+$font-size-base:         1.0625rem;
+$line-height-base:       1.65;
+
+$navbar-bg: $ds-chrome;
+$navbar-fg: $ds-text;
+$navbar-hl: $ds-gold;
+$footer-bg: $ds-chrome;
+$footer-fg: $ds-text-muted;
+
+$code-color:            #E7C9A0;
+$code-bg:               $ds-surface-2;
+$code-block-bg:         $ds-chrome;
+$code-block-border-left: $ds-gold;
+
+$callout-color-note:      $ds-heather;
+$callout-color-tip:       $ds-verdigris;
+$callout-color-important: $ds-rose;
+$callout-color-caution:   $ds-copper;
+$callout-color-warning:   $ds-copper;
+
+$toc-color:           $ds-text-muted;
+$toc-active-border:   $ds-gold;
+$toc-inactive-border: $ds-border;
+
+$dropdown-bg:                $ds-surface;
+$dropdown-color:             $ds-text;
+$dropdown-link-color:        $ds-text;
+$dropdown-link-hover-color:  $ds-link-hover;
+$dropdown-link-hover-bg:     $ds-surface-2;
+$dropdown-border-color:      $ds-border;
+
+$input-bg:           $ds-chrome;
+$input-color:        $ds-text;
+$input-border-color: $ds-border;
+
+$table-color:        $ds-text;
+$table-border-color: $ds-border;
+
+/*-- scss:rules --*/
+
+// --------------------------------------------------------------------------
+// Self-hosted fonts (SIL OFL, see assets/fonts/OFL-*.txt). Absolute URLs:
+// this stylesheet is emitted under site_libs/, the fonts live at /assets/.
+// --------------------------------------------------------------------------
+
+@font-face {
+  font-family: "Faculty Glyphic";
+  src: url("/assets/fonts/faculty-glyphic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Faculty Glyphic";
+  src: url("/assets/fonts/faculty-glyphic-latin-ext.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Federo";
+  src: url("/assets/fonts/federo.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Code Pro";
+  src: url("/assets/fonts/source-code-pro-var.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+// --------------------------------------------------------------------------
+// Design tokens: the contract every stylesheet on the site reads.
+// A skin overrides these under html[data-theme="<name>"].
+// --------------------------------------------------------------------------
+
+:root {
+  // Surfaces
+  --ds-bg: #{$ds-bg};
+  --ds-surface: #{$ds-surface};
+  --ds-surface-2: #{$ds-surface-2};
+  --ds-chrome: #{$ds-chrome};
+  --ds-border: #{$ds-border};
+  --ds-mount: #{$ds-mount};
+
+  // Text
+  --ds-text: #{$ds-text};
+  --ds-text-muted: #{$ds-text-muted};
+  --ds-heading: #{$ds-gold};
+  --ds-link: #{$ds-link};
+  --ds-link-hover: #{$ds-link-hover};
+  --ds-link-underline: #{rgba($ds-link, 0.45)};
+  --ds-code: #E7C9A0;
+  --ds-on-accent: #{$ds-on-accent};
+  --ds-focus: #{$ds-link-hover};
+
+  // Accents
+  --ds-gold: #{$ds-gold};
+  --ds-rule: #{rgba($ds-gold, 0.4)};
+  --ds-verdigris: #{$ds-verdigris};
+  --ds-heather: #{$ds-heather};
+  --ds-rose: #{$ds-rose};
+  --ds-copper: #{$ds-copper};
+
+  // Deep jewel fills: white text on these is >= 6.3:1
+  --ds-gold-deep: #7A5B12;
+  --ds-verdigris-deep: #1E5F55;
+  --ds-heather-deep: #4C437F;
+  --ds-rose-deep: #7D3540;
+  --ds-copper-deep: #7E4519;
+
+  // Type. Written out literally: Sass interpolation (#{}) strips the quotes
+  // from family names, and an unquoted name containing a bare number (e.g.
+  // Source Sans 3) is invalid CSS, which voids the whole token.
+  --ds-font-prose: "Faculty Glyphic", Georgia, "Times New Roman", serif;
+  --ds-font-ui: "Federo", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ds-font-mono: "Source Code Pro", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --ds-font-display: "Federo", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  // Shape
+  --ds-radius: 6px;
+  --ds-radius-lg: 14px;
+  --ds-shadow: 0 18px 36px -20px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.25);
+
+  // Bootstrap's runtime variables follow the tokens, so a skin swap
+  // reaches Bootstrap components without a recompile.
+  --bs-body-bg: var(--ds-bg);
+  --bs-body-color: var(--ds-text);
+  --bs-body-font-family: var(--ds-font-prose);
+  --bs-font-sans-serif: var(--ds-font-ui);
+  --bs-font-monospace: var(--ds-font-mono);
+  --bs-heading-color: var(--ds-heading);
+  --bs-border-color: var(--ds-border);
+  --bs-secondary-color: var(--ds-text-muted);
+  --bs-secondary-bg: var(--ds-surface);
+  --bs-tertiary-bg: var(--ds-surface-2);
+  --bs-code-color: var(--ds-code);
+}

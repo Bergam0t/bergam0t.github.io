@@ -5,10 +5,10 @@
    ========================================================================== */
 
 body.showcase {
-  --hero-1: #4f46e5;
-  --hero-2: #059669;
-  --hero-3: #ea580c;
-  --hero-4: #d97757;
+  --hero-1: var(--ds-heather);
+  --hero-2: var(--ds-verdigris);
+  --hero-3: var(--ds-copper);
+  --hero-4: var(--ds-rose);
 }
 
 .hero-boxes .value-box .value {
@@ -30,7 +30,7 @@ body.showcase {
 }
 
 .cmd-card {
-  background: #fff;
+  background: var(--ds-surface);
   border: 1px solid var(--sc-line);
   border-top: 3px solid var(--accent);
   border-radius: 10px;
@@ -71,8 +71,8 @@ body.showcase {
   margin-top: 1.5rem;
   padding: 1.25rem;
   border-radius: 14px;
-  background: color-mix(in srgb, var(--accent) 6%, white);
-  border: 1px solid color-mix(in srgb, var(--accent) 22%, white);
+  background: color-mix(in srgb, var(--accent) 8%, var(--ds-surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--ds-surface));
 }
 
 .mod-card img {
@@ -105,8 +105,8 @@ body.showcase {
 
 .pipeline {
   background:
-    radial-gradient(circle, #dfe3ea 1px, transparent 1.2px) 0 0 / 18px 18px,
-    #fbfbfd;
+    radial-gradient(circle, var(--sc-dots) 1px, transparent 1.2px) 0 0 / 18px 18px,
+    var(--ds-surface);
   border: 1px solid var(--sc-line);
   border-radius: 16px;
   padding: 1.25rem;
@@ -144,7 +144,7 @@ body.showcase {
   content: "";
   width: 2px;
   height: 100%;
-  background: color-mix(in srgb, var(--accent) 45%, white);
+  background: color-mix(in srgb, var(--accent) 60%, var(--ds-surface));
 }
 
 .pl-arrow::after {
@@ -154,15 +154,15 @@ body.showcase {
   left: 50%;
   transform: translateX(-50%);
   border: 6px solid transparent;
-  border-top-color: color-mix(in srgb, var(--accent) 60%, white);
+  border-top-color: color-mix(in srgb, var(--accent) 75%, var(--ds-surface));
   border-bottom: 0;
 }
 
 .pl-node {
   flex: 1 1 11rem;
   max-width: 17rem;
-  background: #fff;
-  border: 1.5px solid color-mix(in srgb, var(--accent) 45%, white);
+  background: var(--ds-surface-2);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 60%, var(--ds-surface));
   border-radius: 10px;
   padding: 0.55rem 0.75rem;
   text-align: center;
@@ -195,7 +195,7 @@ body.showcase {
 
 .pl-node.optional {
   border-style: dashed;
-  background: #fbfbfd;
+  background: var(--ds-surface);
 }
 
 .pl-node.main {
@@ -207,10 +207,10 @@ body.showcase {
 .pl-node.fan {
   margin: 0 8px 8px 0;
   box-shadow:
-    4px 4px 0 -1.5px #fff,
-    4px 4px 0 0 color-mix(in srgb, var(--accent) 40%, white),
-    8px 8px 0 -1.5px #fff,
-    8px 8px 0 0 color-mix(in srgb, var(--accent) 28%, white);
+    4px 4px 0 -1.5px var(--ds-surface-2),
+    4px 4px 0 0 color-mix(in srgb, var(--accent) 45%, var(--ds-surface)),
+    8px 8px 0 -1.5px var(--ds-surface-2),
+    8px 8px 0 0 color-mix(in srgb, var(--accent) 30%, var(--ds-surface));
 }
 
 .pl-node .times {
@@ -220,14 +220,14 @@ body.showcase {
   font-family: var(--bs-font-monospace, monospace);
   font-size: 0.68rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--ds-on-accent);
   background: var(--accent);
   border-radius: 999px;
   padding: 0.05rem 0.45rem;
 }
 
 .pl-group {
-  border: 1.5px dashed color-mix(in srgb, var(--accent) 35%, white);
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 50%, var(--ds-surface));
   border-radius: 14px;
   padding: 1rem 0.75rem 0.75rem;
   position: relative;
@@ -238,7 +238,7 @@ body.showcase {
   top: -0.6rem;
   left: 50%;
   transform: translateX(-50%);
-  background: #fbfbfd;
+  background: var(--ds-surface);
   padding: 0 0.5rem;
   font-size: 0.7rem;
   color: var(--sc-muted);
@@ -254,7 +254,7 @@ body.showcase {
   align-items: center;
   gap: 0.5rem;
   background: var(--accent);
-  color: #fff;
+  color: var(--ds-on-accent);
   font-weight: 700;
   font-size: 0.9rem;
   border-radius: 999px;
@@ -271,7 +271,7 @@ body.showcase {
 }
 
 .audience-family {
-  background: #fff;
+  background: var(--ds-surface);
   border: 1px solid var(--sc-line);
   border-radius: 12px;
   padding: 0.85rem 1rem;
@@ -295,7 +295,8 @@ body.showcase {
 
 .video-frame {
   margin: 0;
-  background: #111216;
+  background: var(--ds-chrome);
+  border: 1px solid var(--sc-line);
   border-radius: 14px;
   padding: 10px;
   box-shadow:
@@ -313,7 +314,7 @@ body.showcase {
   background:
     radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--accent) 35%, transparent) 0, transparent 55%),
     radial-gradient(circle at 75% 80%, color-mix(in srgb, var(--hero-1) 30%, transparent) 0, transparent 50%),
-    #1b1d23;
+    var(--ds-surface);
 }
 
 .video-screen .play {
@@ -324,7 +325,7 @@ body.showcase {
   place-items: center;
   background: rgba(255, 255, 255, 0.12);
   border: 2px solid rgba(255, 255, 255, 0.5);
-  color: #fff;
+  color: var(--ds-text);
   font-size: 1.6rem;
   padding-left: 0.25rem;
 }
@@ -343,7 +344,7 @@ body.showcase {
   align-items: center;
   gap: 0.75rem;
   padding: 0.6rem 0.25rem 0.2rem;
-  color: #9aa1ae;
+  color: var(--ds-text-muted);
   font-size: 0.75rem;
   font-family: var(--bs-font-monospace, monospace);
 }
@@ -352,7 +353,7 @@ body.showcase {
   flex: 1;
   height: 4px;
   border-radius: 2px;
-  background: #2c2f37;
+  background: var(--sc-line);
   position: relative;
   overflow: hidden;
 }
@@ -381,7 +382,7 @@ body.showcase {
 
 .stage {
   position: relative;
-  background: #fff;
+  background: var(--ds-surface);
   border: 1px solid var(--sc-line);
   border-top: 4px solid var(--accent);
   border-radius: 12px;
@@ -402,7 +403,7 @@ body.showcase {
   font-size: 0.75rem;
   font-weight: 800;
   background: var(--accent);
-  color: #fff;
+  color: var(--ds-on-accent);
 }
 
 .stage .stage-icon {
@@ -446,8 +447,8 @@ body.showcase {
   place-items: center;
   font-size: 0.7rem;
   color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, white);
-  border: 1.5px solid color-mix(in srgb, var(--accent) 45%, white);
+  background: color-mix(in srgb, var(--accent) 14%, var(--ds-bg));
+  border: 1.5px solid color-mix(in srgb, var(--accent) 60%, var(--ds-surface));
 }
 
 .stages-legend {
@@ -470,8 +471,8 @@ body.showcase {
   font-size: 0.6rem;
   margin-right: 0.35rem;
   color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, white);
-  border: 1.5px solid color-mix(in srgb, var(--accent) 45%, white);
+  background: color-mix(in srgb, var(--accent) 14%, var(--ds-bg));
+  border: 1.5px solid color-mix(in srgb, var(--accent) 60%, var(--ds-surface));
   vertical-align: middle;
 }
 

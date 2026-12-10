@@ -28,23 +28,23 @@ filters:
 :::
 
 ::::: {.value-box-row .hero-boxes columns="5" gap="1rem" min-column-width="10.5rem" width="auto" min-height="150px" padding="1.1rem" value-font-size="1.15rem"}
-::: {.value-box title="01" value="focus-list" icon="bi-list-check" icon-size="2.2em" color="#0d9488" href="#focus-list"}
+::: {.value-box title="01" value="focus-list" icon="bi-list-check" icon-size="2.2em" color="var(--ds-verdigris-deep)" href="#focus-list"}
 [revealjs]{.chip} [html]{.chip}
 :::
 
-::: {.value-box title="02" value="code-typewriter" icon="bi-cursor-text" icon-size="2.2em" color="#2563eb" href="#code-typewriter"}
+::: {.value-box title="02" value="code-typewriter" icon="bi-cursor-text" icon-size="2.2em" color="var(--ds-heather-deep)" href="#code-typewriter"}
 [revealjs]{.chip}
 :::
 
-::: {.value-box title="03" value="fragment-toggle" icon="bi-toggles" icon-size="2.2em" color="#7c3aed" href="#fragment-toggle"}
+::: {.value-box title="03" value="fragment-toggle" icon="bi-toggles" icon-size="2.2em" color="var(--ds-rose-deep)" href="#fragment-toggle"}
 [revealjs]{.chip}
 :::
 
-::: {.value-box title="04" value="value-box" icon="bi-card-heading" icon-size="2.2em" color="#d97706" href="#value-box"}
+::: {.value-box title="04" value="value-box" icon="bi-card-heading" icon-size="2.2em" color="var(--ds-gold-deep)" href="#value-box"}
 [revealjs]{.chip} [html]{.chip}
 :::
 
-::: {.value-box title="05" value="splide-carousel" icon="bi-images" icon-size="2.2em" color="#e8505b" href="#splide-carousel"}
+::: {.value-box title="05" value="splide-carousel" icon="bi-images" icon-size="2.2em" color="var(--ds-copper-deep)" href="#splide-carousel"}
 [revealjs]{.chip} [html]{.chip}
 :::
 :::::
@@ -62,7 +62,7 @@ filters:
 
 <!-- ---------------------------------------------------------------- 01 -->
 
-:::::: {.ext-section style="--accent: #0d9488;"}
+:::::: {.ext-section style="--accent: var(--ds-verdigris);"}
 ::::: {.ext-header}
 [01]{.ext-num}
 
@@ -121,7 +121,7 @@ filters:
 
 <!-- ---------------------------------------------------------------- 02 -->
 
-:::::: {.ext-section .flip style="--accent: #2563eb;"}
+:::::: {.ext-section .flip style="--accent: var(--ds-heather);"}
 ::::: {.ext-header}
 [02]{.ext-num}
 
@@ -192,7 +192,7 @@ st.write(f"Chosen value: {chosen_value}")
 
 <!-- ---------------------------------------------------------------- 03 -->
 
-:::::: {.ext-section style="--accent: #7c3aed;"}
+:::::: {.ext-section style="--accent: var(--ds-rose);"}
 ::::: {.ext-header}
 [03]{.ext-num}
 
@@ -290,7 +290,7 @@ fragment-toggle:
 
 <!-- ---------------------------------------------------------------- 04 -->
 
-:::::: {.ext-section style="--accent: #d97706;"}
+:::::: {.ext-section style="--accent: var(--ds-gold);"}
 ::::: {.ext-header}
 [04]{.ext-num}
 
@@ -326,8 +326,8 @@ fragment-toggle:
 `delta-direction="down"`
 :::
 
-::: {.value-box value="42" icon="bi-palette-fill" color="#7c3aed"}
-`color="#7c3aed"`
+::: {.value-box value="42" icon="bi-palette-fill" color="var(--ds-rose-deep)"}
+`color="var(--ds-rose-deep)"`
 :::
 
 ::: {.value-box value="88%" icon="bi-speedometer2" icon-position="left" color="bg-navy"}
@@ -380,7 +380,7 @@ Here's a more advanced type of box with an icon and some formatting, but no valu
 
 <!-- ---------------------------------------------------------------- 05 -->
 
-:::::: {.ext-section style="--accent: #e8505b;"}
+:::::: {.ext-section style="--accent: var(--ds-copper);"}
 ::::: {.ext-header}
 [05]{.ext-num}
 
@@ -404,7 +404,7 @@ Here's a more advanced type of box with an icon and some formatting, but no valu
      The images are screenshots of the demo decks on this page. -->
 
 :::: {.carousel-stage}
-::: {.splide-carousel interval="4500" padding="22%" toggle-text-color="#e8505b"}
+::: {.splide-carousel interval="4500" padding="22%" toggle-text-color="var(--ds-copper)"}
 ![focus-list](assets/focus-list.png)
 ![code-typewriter · typing](assets/code-typewriter.png)
 ![fragment-toggle · steps off](assets/fragment-toggle-off.png)
@@ -463,11 +463,11 @@ filters:
 
 ::::: {.showcase-footer}
 :::: {.ext-links}
-[{{< fa brands github >}} focus-list](https://github.com/Bergam0t/quarto-focus-list){.btn-ext style="--accent: #0d9488;"}
-[{{< fa brands github >}} code-typewriter](https://github.com/Bergam0t/quarto-code-typewriter){.btn-ext style="--accent: #2563eb;"}
-[{{< fa brands github >}} fragment-toggle](https://github.com/Bergam0t/quarto-fragment-toggle){.btn-ext style="--accent: #7c3aed;"}
-[{{< fa brands github >}} value-box](https://github.com/Bergam0t/quarto-value-box){.btn-ext style="--accent: #d97706;"}
-[{{< fa brands github >}} splide-carousel](https://github.com/Bergam0t/quarto-splide-carousel){.btn-ext style="--accent: #e8505b;"}
+[{{< fa brands github >}} focus-list](https://github.com/Bergam0t/quarto-focus-list){.btn-ext style="--accent: var(--ds-verdigris);"}
+[{{< fa brands github >}} code-typewriter](https://github.com/Bergam0t/quarto-code-typewriter){.btn-ext style="--accent: var(--ds-heather);"}
+[{{< fa brands github >}} fragment-toggle](https://github.com/Bergam0t/quarto-fragment-toggle){.btn-ext style="--accent: var(--ds-rose);"}
+[{{< fa brands github >}} value-box](https://github.com/Bergam0t/quarto-value-box){.btn-ext style="--accent: var(--ds-gold);"}
+[{{< fa brands github >}} splide-carousel](https://github.com/Bergam0t/quarto-splide-carousel){.btn-ext style="--accent: var(--ds-copper);"}
 ::::
 
 [✍ PLACEHOLDER: optional sign-off, such as an invitation to open issues or contribute.]{.placeholder}

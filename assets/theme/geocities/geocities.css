@@ -1,0 +1,144 @@
+/* ==========================================================================
+   GeoCities skin. STUB: token overrides plus a few signature touches, to
+   prove the switch end to end. The full skin comes later (see the roadmap
+   in geocities.js).
+
+   Loaded only when <html data-theme="geocities">, after the professional
+   stylesheet. Everything is scoped to that attribute, so even if this file
+   lingered it would not touch the professional skin.
+
+   Rules for this file:
+   - Change the look through the --ds-* tokens first; add selectors only for
+     things tokens cannot express.
+   - Anything that moves or blinks goes inside
+     @media (prefers-reduced-motion: no-preference), and nothing flashes
+     more than three times a second.
+   ========================================================================== */
+
+html[data-theme="geocities"] {
+  --ds-bg: #000000;
+  --ds-surface: #000033;
+  --ds-surface-2: #000066;
+  --ds-chrome: #000080;
+  --ds-border: #00ff00;
+  --ds-mount: #c0c0c0;
+
+  --ds-text: #00ff00;
+  --ds-text-muted: #ffff00;
+  --ds-heading: #ff00ff;
+  --ds-link: #00ffff;
+  --ds-link-hover: #ffff00;
+  --ds-link-underline: currentColor;
+  --ds-code: #ffffff;
+  --ds-on-accent: #000000;
+  --ds-focus: #ffff00;
+
+  --ds-gold: #ffff00;
+  --ds-rule: #ff00ff;
+  --ds-verdigris: #00ffff;
+  --ds-heather: #ff99ff;
+  --ds-rose: #ff6666;
+  --ds-copper: #ff9900;
+
+  --ds-gold-deep: #808000;
+  --ds-verdigris-deep: #008080;
+  --ds-heather-deep: #800080;
+  --ds-rose-deep: #800000;
+  --ds-copper-deep: #804000;
+
+  --ds-font-prose: "Times New Roman", Times, serif;
+  --ds-font-ui: "MS Sans Serif", Tahoma, Verdana, sans-serif;
+  --ds-font-mono: "Courier New", Courier, monospace;
+  --ds-font-display: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+
+  --ds-radius: 0;
+  --ds-radius-lg: 0;
+  --ds-shadow: none;
+}
+
+/* A starfield drawn in CSS: no image to download for the stub */
+html[data-theme="geocities"] body {
+  background-color: #000;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 90px 120px, #ff0 50%, transparent 51%),
+    radial-gradient(1px 1px at 160px 60px, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 200px 170px, #0ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 60px 190px, #fff 50%, transparent 51%);
+  background-size: 220px 220px;
+}
+
+html[data-theme="geocities"] h1,
+html[data-theme="geocities"] .title {
+  text-shadow: 3px 3px 0 #0000ff;
+}
+
+html[data-theme="geocities"] :where(main) a:visited {
+  color: #ff99ff;
+}
+
+/* The toggle becomes a loud bevelled Windows 95 button */
+html[data-theme="geocities"] .ds-theme-toggle {
+  border: 2px outset #ffffff;
+  border-radius: 0;
+  background: #c0c0c0;
+  color: #000000;
+  font-weight: 700;
+  padding: 0 0.6rem;
+}
+
+html[data-theme="geocities"] .ds-theme-toggle .ds-theme-toggle-label {
+  display: inline;
+}
+
+@media (max-width: 575.98px) {
+  html[data-theme="geocities"] .ds-theme-toggle .ds-theme-toggle-label {
+    display: none;
+  }
+}
+
+html[data-theme="geocities"] .ds-theme-toggle:active {
+  border-style: inset;
+}
+
+/* Banner injected by geocities.js (removed again by exit()) */
+.gc-banner {
+  margin: 1rem 0 2rem;
+  padding: 0.5rem 0;
+  border: 3px ridge #ff00ff;
+  background: #000080;
+  color: #ffff00;
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.gc-banner .gc-banner-text {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme="geocities"] .ds-theme-toggle {
+    animation: gc-blink 1.6s steps(1, end) infinite;
+  }
+
+  .gc-banner .gc-banner-text {
+    padding-left: 100%;
+    animation: gc-marquee 14s linear infinite;
+  }
+}
+
+@keyframes gc-blink {
+  50% {
+    background: #ffff00;
+  }
+}
+
+@keyframes gc-marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}

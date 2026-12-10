@@ -29,15 +29,15 @@ filters:
 :::
 
 ::::: {.value-box-row .hero-boxes columns="3" gap="1rem" min-column-width="14rem" width="auto" min-height="150px" padding="1.1rem" value-font-size="1.25rem"}
-::: {.value-box title="01" value="kompreni" icon="bi-chat-square-text" icon-size="2.2em" color="#4f46e5" href="#kompreni"}
+::: {.value-box title="01" value="kompreni" icon="bi-chat-square-text" icon-size="2.2em" color="var(--ds-heather-deep)" href="#kompreni"}
 [plugin]{.chip} [mod]{.chip}
 :::
 
-::: {.value-box title="02" value="codebase-tutorial" icon="bi-journal-code" icon-size="2.2em" color="#059669" href="#codebase-tutorial"}
+::: {.value-box title="02" value="codebase-tutorial" icon="bi-journal-code" icon-size="2.2em" color="var(--ds-verdigris-deep)" href="#codebase-tutorial"}
 [plugin]{.chip} [quarto]{.chip}
 :::
 
-::: {.value-box title="03" value="animation-template" icon="bi-camera-reels" icon-size="2.2em" color="#ea580c" href="#animation-template"}
+::: {.value-box title="03" value="animation-template" icon="bi-camera-reels" icon-size="2.2em" color="var(--ds-copper-deep)" href="#animation-template"}
 [template]{.chip} [skills]{.chip}
 :::
 :::::
@@ -55,7 +55,7 @@ filters:
 
 <!-- ---------------------------------------------------------------- 01 -->
 
-:::::: {.ext-section style="--accent: #4f46e5;"}
+:::::: {.ext-section style="--accent: var(--ds-heather);"}
 ::::: {.ext-header}
 [01]{.ext-num}
 
@@ -149,7 +149,7 @@ filters:
 
 <!-- ---------------------------------------------------------------- 02 -->
 
-:::::: {.ext-section style="--accent: #059669;"}
+:::::: {.ext-section style="--accent: var(--ds-verdigris);"}
 ::::: {.ext-header}
 [02]{.ext-num}
 
@@ -296,7 +296,7 @@ filters:
 
 <!-- ---------------------------------------------------------------- 03 -->
 
-:::::: {.ext-section .flip style="--accent: #ea580c;"}
+:::::: {.ext-section .flip style="--accent: var(--ds-copper);"}
 ::::: {.ext-header}
 [03]{.ext-num}
 
@@ -401,14 +401,14 @@ filters:
 
 ::::: {.showcase-footer}
 :::: {.ext-links}
-[{{< fa brands github >}} kompreni](https://github.com/Bergam0t/kompreni-claude-code-skill){.btn-ext style="--accent: #4f46e5;"}
-[{{< fa brands github >}} codebase-tutorial](https://github.com/Bergam0t/tutorial-codebase-knowledge-claude-code-skill){.btn-ext style="--accent: #059669;"}
-[{{< fa brands github >}} animation-template](https://github.com/hsma-tools/animation-template){.btn-ext style="--accent: #ea580c;"}
+[{{< fa brands github >}} kompreni](https://github.com/Bergam0t/kompreni-claude-code-skill){.btn-ext style="--accent: var(--ds-heather);"}
+[{{< fa brands github >}} codebase-tutorial](https://github.com/Bergam0t/tutorial-codebase-knowledge-claude-code-skill){.btn-ext style="--accent: var(--ds-verdigris);"}
+[{{< fa brands github >}} animation-template](https://github.com/hsma-tools/animation-template){.btn-ext style="--accent: var(--ds-copper);"}
 ::::
 
 :::: {.ext-links}
-[{{< fa code-branch >}} PocketFlow Tutorial-Codebase-Knowledge](https://github.com/The-Pocket/PocketFlow-Tutorial-Codebase-Knowledge){.btn-ext style="--accent: #5b6372;"}
-[{{< fa newspaper >}} What is slop?](https://substack.hadley.nz/p/what-is-slop){.btn-ext style="--accent: #5b6372;"}
+[{{< fa code-branch >}} PocketFlow Tutorial-Codebase-Knowledge](https://github.com/The-Pocket/PocketFlow-Tutorial-Codebase-Knowledge){.btn-ext style="--accent: var(--ds-text-muted);"}
+[{{< fa newspaper >}} What is slop?](https://substack.hadley.nz/p/what-is-slop){.btn-ext style="--accent: var(--ds-text-muted);"}
 ::::
 
 [✍ PLACEHOLDER: optional sign-off.]{.placeholder}

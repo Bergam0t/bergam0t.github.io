@@ -1,0 +1,383 @@
+/*-- scss:rules --*/
+
+// ==========================================================================
+// Components: makes Quarto's and Bootstrap's pieces read the --ds-* tokens.
+// Anything with a colour or font here must use a token, never a literal,
+// so a skin (html[data-theme="..."]) can restyle it without a recompile.
+// ==========================================================================
+
+// --------------------------------------------------------------------------
+// Base
+// --------------------------------------------------------------------------
+
+body {
+  background-color: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: var(--ds-font-prose);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.title, .quarto-title .title {
+  font-family: var(--ds-font-display);
+  color: var(--ds-heading);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+h2, .h2 {
+  border-bottom-color: var(--ds-rule);
+}
+
+.subtitle,
+.quarto-title-meta-heading,
+.quarto-title-meta-contents,
+.figure-caption,
+figcaption,
+.caption,
+.text-muted {
+  color: var(--ds-text-muted) !important;
+}
+
+::selection {
+  background: var(--ds-gold);
+  color: var(--ds-on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 2px;
+}
+
+// Links in content: underlined, gold. :where() keeps specificity at a bare
+// "a" so any component class (.btn-ext, .value-box, .chip...) still wins.
+:where(main, .page-footer) a {
+  color: var(--ds-link);
+  text-decoration: underline;
+  text-decoration-color: var(--ds-link-underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+:where(main, .page-footer) a:hover {
+  color: var(--ds-link-hover);
+  text-decoration-color: currentColor;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--ds-rule);
+  opacity: 1;
+}
+
+blockquote,
+.blockquote {
+  border-left: 3px solid var(--ds-gold);
+  color: var(--ds-text);
+  font-style: italic;
+  padding-left: 1rem;
+}
+
+// --------------------------------------------------------------------------
+// Accent type: navigation and controls use the accent face (Federo).
+// Captions and tables are page content and keep the page face.
+// --------------------------------------------------------------------------
+
+.navbar,
+.dropdown-menu,
+#TOC, .toc-actions, #toc-title,
+.sidebar,
+.btn,
+.callout-title-container,
+.quarto-title-meta-heading,
+.nav-footer,
+.about-link,
+.ds-theme-toggle {
+  font-family: var(--ds-font-ui);
+}
+
+// Federo has one weight. Wherever it's used, stop the browser smearing a
+// fake bold (it still has a bold-ish fallback if the font fails to load).
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.title,
+.navbar, .dropdown-menu, #TOC, .btn,
+.callout-title-container,
+.value-box .title, .value-box .value,
+.ds-theme-toggle {
+  font-synthesis-weight: none;
+}
+
+// --------------------------------------------------------------------------
+// Navbar
+// --------------------------------------------------------------------------
+
+#quarto-header .navbar {
+  background-color: var(--ds-chrome);
+  border-bottom: 1px solid var(--ds-rule);
+}
+
+#quarto-header .navbar-title {
+  font-family: var(--ds-font-display);
+  font-weight: 400;
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  color: var(--ds-gold);
+}
+
+#quarto-header .navbar .nav-link,
+#quarto-header .navbar .menu-text {
+  color: var(--ds-text);
+}
+
+#quarto-header .navbar .nav-link:hover,
+#quarto-header .navbar .nav-link:focus-visible,
+#quarto-header .navbar .nav-link.active {
+  color: var(--ds-gold);
+}
+
+#quarto-header .navbar .navbar-toggler {
+  border-color: var(--ds-border);
+}
+
+.dropdown-menu {
+  background-color: var(--ds-surface);
+  border-color: var(--ds-border);
+  box-shadow: var(--ds-shadow);
+}
+
+.dropdown-item {
+  color: var(--ds-text);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus,
+.dropdown-item.active {
+  background-color: var(--ds-surface-2);
+  color: var(--ds-link-hover);
+}
+
+// --------------------------------------------------------------------------
+// The skin toggle (button built by assets/theme/theme-switch.js)
+// --------------------------------------------------------------------------
+
+.ds-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  margin-left: 0.25rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ds-text-muted);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ds-theme-toggle:hover,
+.ds-theme-toggle:focus-visible {
+  color: var(--ds-gold);
+  border-color: var(--ds-rule);
+}
+
+// Icon only in the professional skin (the title and aria-label describe it).
+// Quarto keeps .quarto-navbar-tools in the top bar on small screens too, so
+// there is no room for the label there.
+.ds-theme-toggle .ds-theme-toggle-label {
+  display: none;
+}
+
+// --------------------------------------------------------------------------
+// Table of contents, sidebar, footer
+// --------------------------------------------------------------------------
+
+#TOC .nav-link,
+#TOC a {
+  color: var(--ds-text-muted);
+  text-decoration: none;
+}
+
+#TOC .nav-link.active,
+#TOC .nav-link:hover {
+  color: var(--ds-gold);
+}
+
+#toc-title {
+  color: var(--ds-text);
+}
+
+.nav-footer {
+  background-color: var(--ds-chrome);
+  border-top: 1px solid var(--ds-rule);
+  color: var(--ds-text-muted);
+}
+
+// --------------------------------------------------------------------------
+// Code
+// --------------------------------------------------------------------------
+
+code {
+  color: var(--ds-code);
+}
+
+:not(pre) > code {
+  background-color: var(--ds-surface-2);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+
+div.sourceCode,
+pre.sourceCode,
+.code-with-filename .code-with-filename-file {
+  background-color: var(--ds-chrome);
+  border-color: var(--ds-border);
+}
+
+div.sourceCode pre,
+pre.sourceCode {
+  color: var(--ds-text);
+}
+
+.code-with-filename .code-with-filename-file pre {
+  color: var(--ds-text-muted);
+}
+
+// --------------------------------------------------------------------------
+// Callouts, tables, buttons
+// --------------------------------------------------------------------------
+
+.callout {
+  background-color: var(--ds-surface);
+  border-color: var(--ds-border);
+}
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--ds-text);
+  --bs-table-border-color: var(--ds-border);
+  --bs-table-striped-bg: var(--ds-surface);
+  --bs-table-striped-color: var(--ds-text);
+  --bs-table-hover-bg: var(--ds-surface-2);
+  --bs-table-hover-color: var(--ds-text);
+}
+
+.table > thead {
+  border-bottom-color: var(--ds-gold);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--ds-gold);
+  --bs-btn-border-color: var(--ds-gold);
+  --bs-btn-color: var(--ds-on-accent);
+  --bs-btn-hover-bg: var(--ds-link-hover);
+  --bs-btn-hover-border-color: var(--ds-link-hover);
+  --bs-btn-hover-color: var(--ds-on-accent);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--ds-gold);
+  --bs-btn-border-color: var(--ds-gold);
+  --bs-btn-hover-bg: var(--ds-gold);
+  --bs-btn-hover-border-color: var(--ds-gold);
+  --bs-btn-hover-color: var(--ds-on-accent);
+  --bs-btn-active-bg: var(--ds-gold);
+  --bs-btn-active-color: var(--ds-on-accent);
+}
+
+// --------------------------------------------------------------------------
+// Home page (about: trestles)
+// --------------------------------------------------------------------------
+
+.quarto-about-trestles .about-entity .about-link {
+  color: var(--ds-text);
+  border-color: var(--ds-border);
+  text-decoration: none;
+}
+
+.quarto-about-trestles .about-entity .about-link:hover {
+  color: var(--ds-gold);
+  border-color: var(--ds-gold);
+}
+
+.quarto-about-trestles .about-image {
+  box-shadow: 0 0 0 1px var(--ds-gold), 0 0 0 6px var(--ds-bg), 0 0 0 7px var(--ds-rule);
+}
+
+// --------------------------------------------------------------------------
+// The mount: a cream mat with a gold hairline around embeds, screenshots
+// and figures, so white-backed content reads as framed rather than glaring
+// (and dark-lined transparent images stay visible). Borders, not padding,
+// so it also works on .ratio boxes whose iframe is absolutely positioned.
+//
+// Opt out with .no-mount. Showcase frames (.projector, .browser, .terminal,
+// carousels, cards) already frame their contents and are excluded.
+// --------------------------------------------------------------------------
+
+$ds-unmounted: ".no-mount, .no-mount *, .quarto-video *, .about-image, .value-box *, .projector *, .browser *, .terminal *, .video-frame *, .carousel-stage *, .splide *, .mod-card *, .input-card *, .navbar *";
+
+:where(main) iframe:not(#{$ds-unmounted}),
+:where(main) .quarto-video:not(#{$ds-unmounted}),
+:where(main) figure img:not(#{$ds-unmounted}),
+:where(main) p > img:not(#{$ds-unmounted}),
+:where(main) .quarto-figure img:not(#{$ds-unmounted}) {
+  box-sizing: border-box;
+  max-width: 100%;
+  background-color: var(--ds-mount);
+  border: 8px solid var(--ds-mount);
+  border-radius: 3px;
+  outline: 1px solid var(--ds-rule);
+  outline-offset: 4px;
+  box-shadow: var(--ds-shadow);
+}
+
+:where(main) figure img:not(#{$ds-unmounted}),
+:where(main) p > img:not(#{$ds-unmounted}),
+:where(main) .quarto-figure img:not(#{$ds-unmounted}) {
+  height: auto;
+}
+
+// Leave room for the outline so neighbours don't touch it
+:where(main) iframe:not(#{$ds-unmounted}),
+:where(main) .quarto-video:not(#{$ds-unmounted}) {
+  margin-block: 0.75rem;
+}
+
+// --------------------------------------------------------------------------
+// Extensions: value-box and splide-carousel expose custom properties
+// --------------------------------------------------------------------------
+
+.value-box {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), var(--ds-shadow);
+}
+
+.value-box .title,
+.value-box .value {
+  font-family: var(--ds-font-ui);
+}
+
+:root {
+  --splide-toggle-color: var(--ds-link);
+}
+
+.splide__pagination__page {
+  background: var(--ds-border);
+}
+
+.splide__pagination__page.is-active {
+  background: var(--ds-gold);
+}
+
+.splide__arrow {
+  background: var(--ds-surface-2);
+}
+
+.splide__arrow svg {
+  fill: var(--ds-gold);
+}

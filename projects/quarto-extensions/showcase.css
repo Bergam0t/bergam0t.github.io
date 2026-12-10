@@ -4,10 +4,11 @@
    ========================================================================== */
 
 :root {
-  --qx-teal: #0d9488;
-  --qx-violet: #7c3aed;
-  --qx-amber: #d97706;
-  --qx-coral: #e8505b;
+  /* Names kept from the original palette; values follow the site's jewel tokens */
+  --qx-teal: var(--ds-verdigris);
+  --qx-violet: var(--ds-heather);
+  --qx-amber: var(--ds-gold);
+  --qx-coral: var(--ds-copper);
 }
 
 body.showcase {
@@ -37,8 +38,8 @@ body.showcase {
   display: grid;
   place-items: center;
   color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 10%, white);
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, white);
+  background: color-mix(in srgb, var(--accent) 12%, var(--ds-bg));
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--ds-bg));
 }
 
 .twin-view .placeholder {

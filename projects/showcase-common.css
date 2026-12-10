@@ -1,22 +1,37 @@
 /* ==========================================================================
    Showcase pages: shared components
-   Used by projects/quarto-extensions and projects/claude-code.
-   Each page sets its palette (--hero-1 .. --hero-4) in its own stylesheet,
-   and each section sets --accent inline; everything keys off those.
+   Used by the projects/* showcase pages.
+   Each page orders the jewel palette (--hero-1 .. --hero-4) in its own
+   stylesheet, and each section sets --accent inline (a jewel token such as
+   var(--ds-verdigris)); everything keys off those.
+
+   Colours come from the site design tokens (--ds-*, _theme/professional.scss)
+   so the showcase follows whichever skin is active. The --sc-* and --term-*
+   names are kept as aliases so page stylesheets need not change.
    ========================================================================== */
 
 body.showcase {
-  --sc-ink: #1f2430;
-  --sc-muted: #5b6372;
-  --sc-line: #e6e8ee;
-  --hero-1: #0d9488;
-  --hero-2: #7c3aed;
-  --hero-3: #d97706;
-  --hero-4: #e8505b;
-  --term-bg: #17181c;
-  --term-line: #2c2f37;
-  --term-text: #e6e8ee;
-  --term-muted: #8b93a3;
+  --sc-ink: var(--ds-text);
+  --sc-muted: var(--ds-text-muted);
+  --sc-line: var(--ds-border);
+  --hero-1: var(--ds-verdigris);
+  --hero-2: var(--ds-heather);
+  --hero-3: var(--ds-gold);
+  --hero-4: var(--ds-rose);
+  --term-bg: var(--ds-chrome);
+  --term-line: var(--ds-border);
+  --term-text: var(--ds-text);
+  --term-muted: var(--ds-text-muted);
+  --sc-dots: color-mix(in srgb, var(--ds-gold) 22%, transparent);
+}
+
+/* These use the accent face (Federo), which has a single weight: don't let
+   the browser fake a bold */
+.ext-num,
+.btn-ext,
+.projector-bar,
+.window-bar {
+  font-synthesis-weight: none;
 }
 
 /* The hero carries the page title, so hide Quarto's own title block */
@@ -44,6 +59,12 @@ body.showcase main.content {
   padding: 0.9rem 1.1rem;
   font-style: italic;
   margin: 0 0 1.25rem;
+  /* Bootstrap also defines .placeholder (a loading skeleton): undo its
+     half opacity and wait cursor */
+  opacity: 1;
+  cursor: auto;
+  vertical-align: baseline;
+  min-height: 0;
 }
 
 .placeholder p:last-child {
@@ -71,8 +92,8 @@ span.placeholder {
     radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--hero-2) 14%, transparent) 0, transparent 40%),
     radial-gradient(circle at 85% 95%, color-mix(in srgb, var(--hero-4) 12%, transparent) 0, transparent 40%),
     radial-gradient(circle at 15% 100%, color-mix(in srgb, var(--hero-3) 12%, transparent) 0, transparent 40%),
-    radial-gradient(circle, #d7dbe4 1px, transparent 1.2px) 0 0 / 22px 22px,
-    #fbfbfd;
+    radial-gradient(circle, var(--sc-dots) 1px, transparent 1.2px) 0 0 / 22px 22px,
+    var(--ds-surface);
   border: 1px solid var(--sc-line);
 }
 
@@ -81,7 +102,7 @@ span.placeholder {
   font-family: var(--bs-font-monospace, monospace);
   font-size: 0.85rem;
   color: var(--sc-muted);
-  background: #fff;
+  background: var(--ds-chrome);
   border: 1px solid var(--sc-line);
   border-radius: 999px;
   padding: 0.25rem 0.8rem;
@@ -151,8 +172,8 @@ span.placeholder {
   padding: 0.05rem 0.55rem;
   border-radius: 999px;
   color: var(--accent, var(--sc-muted));
-  background: color-mix(in srgb, var(--accent, #888) 10%, white);
-  border: 1px solid color-mix(in srgb, var(--accent, #888) 30%, white);
+  background: color-mix(in srgb, var(--accent, var(--sc-muted)) 12%, var(--ds-bg));
+  border: 1px solid color-mix(in srgb, var(--accent, var(--sc-muted)) 45%, var(--ds-bg));
   margin-right: 0.25rem;
 }
 
@@ -164,7 +185,8 @@ span.placeholder {
   border-radius: 999px;
   border: 1.5px solid var(--accent, var(--sc-ink));
   color: var(--accent, var(--sc-ink));
-  background: #fff;
+  background: transparent;
+  font-family: var(--ds-font-ui);
   font-weight: 600;
   font-size: 0.88rem;
   text-decoration: none;
@@ -174,7 +196,7 @@ span.placeholder {
 .btn-ext:hover,
 .btn-ext:focus-visible {
   background: var(--accent, var(--sc-ink));
-  color: #fff;
+  color: var(--ds-on-accent);
 }
 
 /* --------------------------------------------------------------------------
@@ -221,7 +243,7 @@ span.placeholder {
 }
 
 .ext-num {
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--ds-font-ui);
   font-size: 3.6rem;
   font-weight: 900;
   line-height: 1;
@@ -294,7 +316,8 @@ span.placeholder {
 
 .projector {
   margin: 0;
-  background: #16181d;
+  background: var(--ds-chrome);
+  border: 1px solid var(--sc-line);
   border-radius: 14px;
   padding: 10px 10px 0;
   box-shadow:
@@ -307,13 +330,14 @@ span.placeholder {
   align-items: center;
   gap: 0.6rem;
   padding: 0.1rem 0.3rem 0.6rem;
-  color: #e6e8ee;
+  color: var(--ds-text);
+  font-family: var(--ds-font-ui);
   font-size: 0.85rem;
   font-weight: 600;
 }
 
 .projector-bar code {
-  color: #aeb5c2;
+  color: var(--ds-text-muted);
   background: transparent;
   font-size: 0.78rem;
   font-weight: 400;
@@ -338,7 +362,7 @@ span.placeholder {
   aspect-ratio: 16 / 9;
   border-radius: 6px;
   overflow: hidden;
-  background: #fff;
+  background: var(--ds-mount);
 }
 
 .projector-screen iframe {
@@ -355,12 +379,13 @@ span.placeholder {
   align-items: center;
   gap: 0.35rem 1rem;
   padding: 0.6rem 0.35rem 0.7rem;
-  color: #c9ced6;
+  color: var(--ds-text-muted);
+  font-family: var(--ds-font-ui);
   font-size: 0.8rem;
 }
 
 .projector .keys code {
-  color: #aeb5c2;
+  color: var(--ds-text-muted);
   background: rgba(255, 255, 255, 0.06);
   font-size: 0.75rem;
 }
@@ -385,15 +410,15 @@ span.placeholder {
 }
 
 .projector kbd {
-  background: #2a2e36;
-  border: 1px solid #424855;
+  background: var(--ds-surface-2);
+  border: 1px solid var(--sc-line);
   border-bottom-width: 2px;
-  color: #fff;
+  color: var(--ds-text);
 }
 
 .keys-strip kbd {
-  background: #fff;
-  border: 1px solid #cfd4dd;
+  background: var(--ds-surface-2);
+  border: 1px solid var(--sc-line);
   border-bottom-width: 2px;
   color: var(--sc-ink);
 }
@@ -438,6 +463,7 @@ span.placeholder {
 
 .terminal {
   background: var(--term-bg);
+  border: 1px solid var(--term-line);
   border-radius: 12px;
   overflow: hidden;
   box-shadow:
@@ -451,6 +477,7 @@ span.placeholder {
   align-items: center;
   gap: 0.4rem;
   padding: 0.55rem 0.8rem;
+  font-family: var(--ds-font-ui);
   font-size: 0.78rem;
   font-weight: 600;
 }
@@ -470,7 +497,7 @@ span.placeholder {
   width: 0.65rem;
   height: 0.65rem;
   border-radius: 50%;
-  background: #3a3e48;
+  background: var(--sc-line);
 }
 
 .terminal .window-bar .lights i:first-child {
@@ -505,8 +532,8 @@ span.placeholder {
 
 .browser {
   margin: 0;
-  background: #eef0f4;
-  border: 1px solid #d9dde5;
+  background: var(--ds-surface-2);
+  border: 1px solid var(--sc-line);
   border-radius: 12px;
   overflow: hidden;
   box-shadow:
@@ -524,8 +551,8 @@ span.placeholder {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  background: #fff;
-  border: 1px solid #d9dde5;
+  background: var(--ds-chrome);
+  border: 1px solid var(--sc-line);
   border-radius: 999px;
   padding: 0.2rem 0.8rem;
   font-family: var(--bs-font-monospace, monospace);
@@ -539,8 +566,8 @@ span.placeholder {
 }
 
 .browser-screen {
-  background: #fff;
-  border-top: 1px solid #d9dde5;
+  background: var(--ds-mount);
+  border-top: 1px solid var(--sc-line);
 }
 
 .browser-screen iframe {
@@ -579,11 +606,11 @@ span.placeholder {
 .browser-tabs button.chip[aria-pressed="true"] {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--ds-on-accent);
 }
 
 .browser.is-empty {
-  background: #f7f8fa;
+  background: var(--ds-surface);
   border-style: dashed;
   border-width: 2px;
   box-shadow: none;
@@ -594,7 +621,7 @@ span.placeholder {
   display: grid;
   place-items: center;
   padding: 1.5rem;
-  background: repeating-linear-gradient(-45deg, #fafbfc 0 14px, #f3f4f7 14px 28px);
+  background: repeating-linear-gradient(-45deg, var(--ds-surface) 0 14px, var(--ds-bg) 14px 28px);
 }
 
 .browser.is-empty .placeholder {
@@ -609,7 +636,7 @@ span.placeholder {
 .credit {
   position: relative;
   border-left: 4px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 5%, white);
+  background: color-mix(in srgb, var(--accent) 8%, var(--ds-surface));
   border-radius: 0 12px 12px 0;
   padding: 1rem 1.15rem 1rem 3.2rem;
   margin: 0 0 1.5rem;
@@ -620,7 +647,7 @@ span.placeholder {
   position: absolute;
   left: 0.8rem;
   top: 0.15rem;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--ds-font-display);
   font-size: 3.2rem;
   line-height: 1;
   color: var(--accent);
@@ -660,7 +687,7 @@ span.placeholder {
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
-  background: #f5f6f9;
+  background: var(--ds-surface);
   border: 1px solid var(--sc-line);
   border-radius: 18px;
   padding: 0.5rem 0 1rem;
@@ -679,7 +706,8 @@ span.placeholder {
 
 .carousel-stage .splide__slide img {
   border-radius: 10px;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.12));
+  background: var(--ds-mount);
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
 }
 
 .carousel-stage .splide_caption {

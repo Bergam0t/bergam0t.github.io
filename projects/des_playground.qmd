@@ -12,46 +12,63 @@ grid:
 ```{=html}
 <style>
 
-body {
-	text-align: center;
+/* Page-only styles. Scoped to this page's content so they don't fight the
+   site theme; colours come from the design tokens (--ds-*). */
+
+#quarto-document-content {
+  text-align: center;
 }
 
-a {
-	color: rgb(25, 22, 22);
-	text-decoration: underline;
-	-webkit-text-decoration: underline;
-	-moz-text-decoration: underline;
-	-ms-text-decoration: underline;
-	-o-text-decoration: underline;
-  padding: 2px
+.project-links {
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
 }
 
-.custom-button:hover a {
-  background-color: white;    /* White background on hover */
-  color: #3d3d3d;              /* Grey text on hover */
-  border-color: #3498db;      /* Blue border on hover */
+.custom-button {
+  padding: 0;
+  border: 1.5px solid var(--ds-gold);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--ds-font-ui);
+  font-weight: 600;
+}
+
+.custom-button a {
+  display: inline-block;
+  padding: 0.45rem 1rem;
+  color: var(--ds-gold);
+  text-decoration: none;
+}
+
+.custom-button:hover,
+.custom-button:focus-within {
+  background: var(--ds-gold);
+}
+
+.custom-button:hover a,
+.custom-button:focus-within a {
+  color: var(--ds-on-accent);
 }
 
 @media only screen and (max-width: 600px) {
-
-.hsma-iframe {
-  height: 350px
-}
-}
-
-@media only screen and (max-width: 800px) {
-
-.hsma-iframe {
-  height: 450px
-}
+  .hsma-iframe {
+    height: 350px;
+  }
 }
 
-@media only screen and (min-width: 800px) {
-
-.hsma-iframe {
-  height: 700px
+@media only screen and (min-width: 600.02px) and (max-width: 800px) {
+  .hsma-iframe {
+    height: 450px;
+  }
 }
 
+@media only screen and (min-width: 800.02px) {
+  .hsma-iframe {
+    height: 700px;
+  }
 }
 
 </style>

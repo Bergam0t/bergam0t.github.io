@@ -1,6 +1,10 @@
 project:
   type: website
   output-dir: docs
+  # Loaded on demand by JS (fonts, skin switch, GeoCities skin), so Quarto
+  # cannot discover them from the pages: copy them explicitly.
+  resources:
+    - "/assets/**"
 
 website:
   title: "Sammi Rosser"
@@ -35,9 +39,14 @@ website:
 
 format:
   html:
-    theme: cosmo
-    css: styles.css
+    # Design system: tokens + Bootstrap defaults, then components.
+    # The GeoCities skin is a runtime override, see assets/theme/.
+    theme:
+      - _theme/professional.scss
+      - _theme/components.scss
+    highlight-style: gruvbox-dark
     toc: true
     include-in-header:
+      - file: _includes/theme-head.html
       - text: |
           <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
