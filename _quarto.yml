@@ -38,6 +38,8 @@ website:
           text: Python Packages
       - href: teaching/index.qmd
         text: Teaching
+      - href: ebooks/index.qmd
+        text: eBooks
       - href: papers/index.qmd
         text: Papers
 
