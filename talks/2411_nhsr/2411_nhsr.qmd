@@ -23,8 +23,9 @@ While the work primarily revolves around the SimPy package in Python, several el
 
 With the first version of the book available, several example models created, and the visualisation package due to be released in late 2024, now is a great time to start exploring the world of pathway simulation!
 
+Fast forward to 42:50 in the video below to watch my talk.
 
-{{< video https://youtu.be/s21lNo3pZVQ?list=PLXCrMzQaI6c2vQUabRSOg9_FCxp6x6cVg&t=2566 >}}
+{{< video https://youtu.be/s21lNo3pZVQ?t=2571 >}}
 
 ## Slides
 
