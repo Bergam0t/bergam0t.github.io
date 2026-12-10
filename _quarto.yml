@@ -30,8 +30,8 @@ website:
         text: Python Packages
       - text: "Other Projects"
         menu:
-        - href: projects/des_playground.qmd
-          text: The DES Playground
+        - href: projects/playgrounds/index.qmd
+          text: Playgrounds
         - href: projects/quarto-extensions/index.qmd
           text: Quarto Extensions
         - href: projects/claude-code/index.qmd

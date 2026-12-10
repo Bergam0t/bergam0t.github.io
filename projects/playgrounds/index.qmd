@@ -1,0 +1,210 @@
+---
+title: "Playgrounds"
+title-block-style: none
+page-layout: full
+toc: false
+body-classes: showcase
+aliases:
+  - ../des_playground.html
+css:
+  - ../showcase-common.css
+  - playgrounds.css
+filters:
+  - value-box
+---
+
+:::::: {.showcase-hero}
+[runs in your browser]{.hero-kicker}
+
+# Playgrounds {.hero-title .unnumbered .unlisted}
+
+Each of these playgrounds gives you a hands-on taste of a technique, built around a realistic healthcare problem. There's nothing to install and no code to write - everything runs in your web browser.
+
+The first time you open a playground, it can take a little while to load while your browser downloads everything it needs to run the model.
+
+::::: {.value-box-row .hero-boxes columns="4" gap="1rem" min-column-width="12rem" width="auto" min-height="150px" padding="1.1rem" value-font-size="1.15rem"}
+::: {.value-box title="01" value="Discrete Event Simulation" icon="bi-hourglass-split" icon-size="2.2em" color="var(--ds-verdigris-deep)" href="#des"}
+[taster]{.chip}
+:::
+
+::: {.value-box title="02" value="DES Concepts" icon="bi-diagram-3" icon-size="2.2em" color="var(--ds-heather-deep)" href="#des-concepts"}
+[in depth]{.chip}
+:::
+
+::: {.value-box title="03" value="Geographic Modelling" icon="bi-map" icon-size="2.2em" color="var(--ds-copper-deep)" href="#geographic"}
+[taster]{.chip}
+:::
+
+::: {.value-box title="04" value="Machine Learning" icon="bi-cpu" icon-size="2.2em" color="var(--ds-rose-deep)" href="#machine-learning"}
+[taster]{.chip}
+:::
+:::::
+::::::
+
+<!-- ---------------------------------------------------------------- 01 -->
+
+:::::: {.ext-section style="--accent: var(--ds-verdigris);"}
+::::: {.ext-header}
+[01]{.ext-num}
+
+:::: {.ext-heading}
+## Discrete Event Simulation {#des}
+
+[taster]{.chip} [DES]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa globe >}} Open in a new tab](https://des-playground.hsma.co.uk/){.btn-ext target="_blank"}
+[{{< fa brands github >}} View the code](https://github.com/hsma-programme/des_playground_mini){.btn-ext target="_blank"}
+::::
+:::::
+
+*“I want to fix my delays, and see what works before I try it”*
+
+Discrete event simulation lets you build a computer model of a pathway - like patients arriving at an emergency department, queuing, and being seen - and then try out changes such as adding staff or altering processes in a safe environment before you make them for real.
+
+In this playground, you can change how a department is resourced, run the simulation, and watch the queues build up (or disappear!) in an animated view of the pathway.
+
+```{=html}
+<figure class="browser">
+  <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span><span class="address"><a href="https://des-playground.hsma.co.uk/" target="_blank" rel="noopener">des-playground.hsma.co.uk</a></span></div>
+  <div class="browser-screen playground-screen">
+    <button type="button" class="btn-ext playground-load" data-src="https://des-playground.hsma.co.uk/" data-title="HSMA Discrete Event Simulation Playground"><i class="fa-solid fa-play" aria-hidden="true"></i> Load it here</button>
+  </div>
+</figure>
+```
+::::::
+
+<!-- ---------------------------------------------------------------- 02 -->
+
+:::::: {.ext-section style="--accent: var(--ds-heather);"}
+::::: {.ext-header}
+[02]{.ext-num}
+
+:::: {.ext-heading}
+## DES Concepts {#des-concepts}
+
+[in depth]{.chip} [DES]{.chip} [stlite]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa globe >}} Open in a new tab](https://playground.hsma.co.uk/){.btn-ext target="_blank"}
+[{{< fa brands github >}} View the code](https://github.com/hsma-programme/Teaching_DES_Concepts_Streamlit){.btn-ext target="_blank"}
+::::
+:::::
+
+Discrete Event Simulation is a powerful tool for improving pathways, of which there are a lot in healthcare services.
+
+Originally built for introducing people to Discrete Event Simulation at our HSMA open day, this web application is freely available for you to use and adapt under a [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en) licence.
+
+It gradually introduces key concepts relating to discrete event simulation, including sampling from distributions, the role of random seeds, resources, multiple runs, and more.
+
+Users are able to adjust a range of parameters and rerun the model.
+
+A range of animations, built using code that would go on to become the vidigi package, help users to develop their understanding of discrete event simulation as a technique, with a range of other visualisations used to guide their attention to important learning points at each stage.
+
+Written using [stlite](https://github.com/whitphx/stlite) - which brings the power of browser-based python to the Streamlit framework - the tool has been tested with 50+ concurrent users, with the users' hardware undertaking all calculations. A traditional server-based approach with Streamlit community cloud could not cope with more than a couple of users at a time before reaching the limits of the free tier.
+
+:::{.callout-note}
+Due to the use of browser-based Python, the tool can run slowly on older hardware. It is recommended to be used on a laptop or desktop PC rather than a phone (though a phone will work - slowly - in a pinch!)
+:::
+
+```{=html}
+<figure class="browser">
+  <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span><span class="address"><a href="https://playground.hsma.co.uk/" target="_blank" rel="noopener">playground.hsma.co.uk</a></span></div>
+  <div class="browser-screen playground-screen">
+    <button type="button" class="btn-ext playground-load" data-src="https://playground.hsma.co.uk/" data-title="HSMA DES Concepts Playground"><i class="fa-solid fa-play" aria-hidden="true"></i> Load it here</button>
+  </div>
+</figure>
+```
+::::::
+
+<!-- ---------------------------------------------------------------- 03 -->
+
+:::::: {.ext-section style="--accent: var(--ds-copper);"}
+::::: {.ext-header}
+[03]{.ext-num}
+
+:::: {.ext-heading}
+## Geographic Modelling {#geographic}
+
+[taster]{.chip} [location optimisation]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa globe >}} Open in a new tab](https://geo-playground.hsma.co.uk/){.btn-ext target="_blank"}
+[{{< fa brands github >}} View the code](https://github.com/hsma-programme/geographic_playground_mini){.btn-ext target="_blank"}
+::::
+:::::
+
+*“Where is demand, and where should I put my services?”*
+
+Geographic modelling helps you understand where the need for a service is, how long it takes people to reach it, and where new sites should go to balance priorities like travel time, fair access for everyone, and cost.
+
+In this playground, you get to decide where a new diagnostic centre should go, see how your choice affects travel times across the area, and compare your picks with those found by an optimisation algorithm.
+
+```{=html}
+<figure class="browser">
+  <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span><span class="address"><a href="https://geo-playground.hsma.co.uk/" target="_blank" rel="noopener">geo-playground.hsma.co.uk</a></span></div>
+  <div class="browser-screen playground-screen">
+    <button type="button" class="btn-ext playground-load" data-src="https://geo-playground.hsma.co.uk/" data-title="HSMA Geographic Modelling Playground"><i class="fa-solid fa-play" aria-hidden="true"></i> Load it here</button>
+  </div>
+</figure>
+```
+::::::
+
+<!-- ---------------------------------------------------------------- 04 -->
+
+:::::: {.ext-section style="--accent: var(--ds-rose);"}
+::::: {.ext-header}
+[04]{.ext-num}
+
+:::: {.ext-heading}
+## Machine Learning {#machine-learning}
+
+[taster]{.chip} [prediction]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa globe >}} Open in a new tab](https://ml-playground.hsma.co.uk/){.btn-ext target="_blank"}
+[{{< fa brands github >}} View the code](https://github.com/hsma-programme/ml_playground_mini){.btn-ext target="_blank"}
+::::
+:::::
+
+*“I want to identify patients to target with interventions”*
+
+Machine learning models learn patterns from past data so that they can make predictions about the future - such as which patients are most likely to miss an upcoming appointment - helping services target their interventions where they will make the biggest difference.
+
+In this playground, you can see how a model predicts missed appointments, explore which factors drive its predictions, and compare targeting reminder calls using the model against simpler approaches - including a rule of your own.
+
+```{=html}
+<figure class="browser">
+  <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span><span class="address"><a href="https://ml-playground.hsma.co.uk/" target="_blank" rel="noopener">ml-playground.hsma.co.uk</a></span></div>
+  <div class="browser-screen playground-screen">
+    <button type="button" class="btn-ext playground-load" data-src="https://ml-playground.hsma.co.uk/" data-title="HSMA Machine Learning Playground"><i class="fa-solid fa-play" aria-hidden="true"></i> Load it here</button>
+  </div>
+</figure>
+```
+::::::
+
+::: {.showcase-footer}
+Thank you to Amy Heather and Dr Dan Chalk for their feedback.
+
+I'd love to know if you use these as part of your course, a workshop, or in any other way. Please do drop me a message at [hi@sammirosser.com](mailto:hi@sammirosser.com) or on [LinkedIn](https://www.linkedin.com/in/sammijaderosser/).
+:::
+
+```{=html}
+<script>
+// Each app downloads a Python runtime, so only load the one the visitor picks
+document.querySelectorAll(".playground-load").forEach(function (button) {
+  button.addEventListener("click", function () {
+    var iframe = document.createElement("iframe");
+    iframe.src = button.dataset.src;
+    iframe.title = button.dataset.title;
+    iframe.allow = "fullscreen";
+    button.replaceWith(iframe);
+    iframe.focus();
+  });
+});
+</script>
+```
