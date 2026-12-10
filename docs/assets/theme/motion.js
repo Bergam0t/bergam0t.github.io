@@ -10,6 +10,20 @@
 (function () {
   "use strict";
 
+  // Page transitions: the hero only morphs into the next page if it is on
+  // screen. Scrolled away, it would fly in from above, so drop its names
+  // (_theme/motion.scss) and let the next page fade in. Cleared again when the
+  // page comes back from the back-forward cache.
+  var root = document.documentElement;
+  addEventListener("pageswap", function (e) {
+    if (!e.viewTransition) return;
+    var panel = document.querySelector(".deco-panel");
+    if (panel && panel.getBoundingClientRect().bottom < 80) root.classList.add("ds-no-morph");
+  });
+  addEventListener("pageshow", function () {
+    root.classList.remove("ds-no-morph");
+  });
+
   if (!("IntersectionObserver" in window)) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 

@@ -34,6 +34,11 @@ re-render. Keep the unused patterns unless asked to remove them.
   `SELECTOR` list.
 - Move things with `translate`/`scale`, not `transform`, so entrances don't
   override hover effects.
+- Page transitions morph the hero panel and its parts (kicker, title, chips,
+  buttons, value boxes) between pages. Each `view-transition-name` must be
+  unique on a page, or the browser cancels the transition. Arriving by a
+  transition skips the page-load entrances, and moving within the site skips the
+  margin-pattern fade; the classes for both are set in `_includes/theme-head.html`.
 
 ## Placeholders
 

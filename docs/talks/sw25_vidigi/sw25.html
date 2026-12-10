@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-d477fd7d35f680afbe4c44502ea1ff27.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-a18394a620984e716d616b7e8f76f8a3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-26723cad85cc3ab9a50f6a497ae14d8b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/fontawesome6-1.2.0/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -94,7 +94,24 @@ ul.task-list li input[type="checkbox"] {
         if (saved && KNOWN[saved]) theme = saved;
       }
     } catch (e) { /* storage blocked: stay professional */ }
-    document.documentElement.setAttribute("data-theme", theme);
+    var root = document.documentElement;
+    root.setAttribute("data-theme", theme);
+
+    // Moving between pages of this site: the margin pattern is already lit,
+    // so don't fade it in again (_theme/motion.scss). A reload still plays it.
+    try {
+      var nav = performance.getEntriesByType("navigation")[0];
+      var fromHere = document.referrer && new URL(document.referrer).origin === location.origin;
+      if (nav && (nav.type === "back_forward" || (nav.type === "navigate" && fromHere))) {
+        root.classList.add("ds-internal");
+      }
+    } catch (e) { /* no timing API: play the fade */ }
+
+    // Arriving by a view transition: the hero morphs into place, so the
+    // page-load entrances would only replay what the morph already did
+    addEventListener("pagereveal", function (e) {
+      if (e.viewTransition) root.classList.add("ds-arrived");
+    });
     if (theme === "geocities") {
       var link = document.createElement("link");
       link.id = "gc-css";

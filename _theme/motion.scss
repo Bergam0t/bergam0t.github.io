@@ -51,41 +51,70 @@
 
   html:not([data-theme="geocities"]) {
     // ----------------------------------------------------------------------
-    // Page load
+    // Page load. Skipped when arriving by a view transition (.ds-arrived,
+    // set in _includes/theme-head.html): the morph below is the entrance.
     // ----------------------------------------------------------------------
-    body::before {
+    &:not(.ds-internal) body::before {
       animation: ds-fade 2.2s ease-in-out both; // the margin pattern lights up
     }
 
-    .deco-panel {
-      // The sheen only ever lightens, so the ink keeps its contrast
-      background:
-        linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.3) 50%, transparent 58%)
-          0 0 / 250% 100% no-repeat,
-        linear-gradient(160deg, color-mix(in srgb, var(--ds-gold) 78%, white), var(--ds-gold) 55%);
-      animation:
-        ds-rise var(--ds-dur-3) var(--ds-ease-out) both,
-        ds-sheen 1.6s 450ms var(--ds-ease-deco) both;
-      view-transition-name: ds-hero; // one panel per page
-    }
+    &:not(.ds-arrived) {
+      .deco-panel {
+        // The sheen only ever lightens, so the ink keeps its contrast
+        background:
+          linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.3) 50%, transparent 58%)
+            0 0 / 250% 100% no-repeat,
+          linear-gradient(160deg, color-mix(in srgb, var(--ds-gold) 78%, white), var(--ds-gold) 55%);
+        animation:
+          ds-rise var(--ds-dur-3) var(--ds-ease-out) both,
+          ds-sheen 1.6s 450ms var(--ds-ease-deco) both;
+      }
 
-    .deco-panel :is(h1.hero-title, .deco-lede)::after {
-      transform-origin: left;
-      animation: ds-draw 700ms 250ms var(--ds-ease-deco) both;
-    }
+      .deco-panel :is(h1.hero-title, .deco-lede)::after {
+        transform-origin: left;
+        animation: ds-draw 700ms 250ms var(--ds-ease-deco) both;
+      }
 
-    .deco-panel .value-box {
-      animation: ds-rise 520ms calc(300ms + var(--ds-i, 0) * var(--ds-stagger)) var(--ds-ease-out) both;
-    }
+      .deco-panel .value-box {
+        animation: ds-rise 520ms calc(300ms + var(--ds-i, 0) * var(--ds-stagger)) var(--ds-ease-out) both;
+      }
 
-    @for $i from 2 through 6 {
-      .deco-panel .value-box:nth-child(#{$i}) {
-        --ds-i: #{$i - 1};
+      @for $i from 2 through 6 {
+        .deco-panel .value-box:nth-child(#{$i}) {
+          --ds-i: #{$i - 1};
+        }
       }
     }
 
+    // ----------------------------------------------------------------------
+    // Page transitions: the header holds still, and the hero and its parts
+    // each glide to their place on the next page. Names must be unique on a
+    // page (a duplicate cancels the transition), hence h1.hero-title: Quarto
+    // also puts .hero-title on the h1's section. motion.js adds .ds-no-morph
+    // when the hero has been scrolled away, so it doesn't fly in from above.
+    // ----------------------------------------------------------------------
     #quarto-header {
       view-transition-name: ds-header;
+    }
+
+    &:not(.ds-no-morph) .deco-panel {
+      view-transition-name: ds-hero; // one panel per page
+
+      .hero-kicker { view-transition-name: ds-kicker; }
+      :is(h1.hero-title, .deco-lede) { view-transition-name: ds-title; }
+      .talk-meta { view-transition-name: ds-meta; }
+      .ext-links { view-transition-name: ds-links; }
+
+      :is(h1.hero-title, .deco-lede, .hero-kicker, .talk-meta, .ext-links) {
+        view-transition-class: ds-text;
+      }
+
+      @for $i from 1 through 6 {
+        .value-box-row > .value-box:nth-child(#{$i}) {
+          view-transition-name: ds-box-#{$i};
+          view-transition-class: ds-box;
+        }
+      }
     }
 
     // ----------------------------------------------------------------------
@@ -188,6 +217,49 @@
   ::view-transition-group(*) {
     animation-duration: 280ms;
     animation-timing-function: var(--ds-ease-out);
+  }
+
+  // The hero and its parts glide a little slower than the page fades
+  ::view-transition-group(ds-hero) {
+    animation-duration: 420ms;
+    animation-timing-function: var(--ds-ease-deco);
+  }
+
+  // The panel stretches to its new height instead of leaving the taller
+  // snapshot hanging off the bottom (its text is snapshotted separately)
+  ::view-transition-old(ds-hero),
+  ::view-transition-new(ds-hero) {
+    height: 100%;
+  }
+
+  ::view-transition-group(*.ds-text),
+  ::view-transition-group(*.ds-box) {
+    animation-duration: 420ms;
+    animation-timing-function: var(--ds-ease-deco);
+  }
+
+  // Text keeps its own size while its box moves, rather than being
+  // stretched to the other page's width
+  ::view-transition-old(*.ds-text),
+  ::view-transition-new(*.ds-text) {
+    width: auto;
+    height: auto;
+  }
+
+  // Parts the next page doesn't have (its boxes, a kicker) leave quickly
+  // rather than hang over the content arriving beneath them
+  ::view-transition-old(*.ds-text):only-child,
+  ::view-transition-old(*.ds-box):only-child {
+    animation-duration: 160ms;
+  }
+
+  // Boxes change width when the count differs (three to five): crop rather
+  // than squash the text inside
+  ::view-transition-old(*.ds-box),
+  ::view-transition-new(*.ds-box) {
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
   }
 }
 

@@ -15,7 +15,24 @@
         if (saved && KNOWN[saved]) theme = saved;
       }
     } catch (e) { /* storage blocked: stay professional */ }
-    document.documentElement.setAttribute("data-theme", theme);
+    var root = document.documentElement;
+    root.setAttribute("data-theme", theme);
+
+    // Moving between pages of this site: the margin pattern is already lit,
+    // so don't fade it in again (_theme/motion.scss). A reload still plays it.
+    try {
+      var nav = performance.getEntriesByType("navigation")[0];
+      var fromHere = document.referrer && new URL(document.referrer).origin === location.origin;
+      if (nav && (nav.type === "back_forward" || (nav.type === "navigate" && fromHere))) {
+        root.classList.add("ds-internal");
+      }
+    } catch (e) { /* no timing API: play the fade */ }
+
+    // Arriving by a view transition: the hero morphs into place, so the
+    // page-load entrances would only replay what the morph already did
+    addEventListener("pagereveal", function (e) {
+      if (e.viewTransition) root.classList.add("ds-arrived");
+    });
     if (theme === "geocities") {
       var link = document.createElement("link");
       link.id = "gc-css";
