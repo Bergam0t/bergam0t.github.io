@@ -83,4 +83,3 @@ format:
     toc: true
     include-in-header:
       - file: _includes/theme-head.html
-      - file: _theme/placeholders.html

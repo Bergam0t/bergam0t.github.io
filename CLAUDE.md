@@ -37,9 +37,8 @@ re-render. Keep the unused patterns unless asked to remove them.
 
 ## Placeholders
 
-Unwritten `.placeholder` blocks (and boxes that only hold one) are hidden on the
-rendered site by `_theme/placeholders.html`. To see them:
-`quarto preview --profile draft`.
+`.placeholder` blocks mark text still to be written. They are meant to show on
+the rendered site: don't hide them.
 
 ## Talks
 

@@ -137,46 +137,6 @@ ul.task-list li input[type="checkbox"] {
 <link rel="preload" href="../assets/fonts/federo.woff2" as="font" type="font/woff2" crossorigin="">
 <script src="../assets/theme/theme-switch.js" defer=""></script>
 <script src="../assets/theme/motion.js" defer=""></script>
-<style>
-
-  /* Unwritten text, and the boxes that only exist to hold it. Preview with
-
-     `quarto preview --profile draft` to see them. */
-
-  html:not(.show-drafts) :is(
-
-    .placeholder,
-
-    .figure-slots figure:has(.slot),
-
-    .photo-slot:has(.placeholder),
-
-    .browser.is-empty,
-
-    .group-band:has(.placeholder),
-
-    .sub-heading:has(+ .figure-slots .slot),
-
-    .figure-slots:not(:has(img)),
-
-    .ext-demo:has(.video-frame .placeholder)
-
-  ) {
-
-    display: none !important;
-
-  }
-
-  html:not(.show-drafts) .ext-body:has(.video-frame .placeholder),
-
-  html:not(.show-drafts) .event:has(.photo-slot .placeholder) {
-
-    grid-template-columns: minmax(0, 1fr);
-
-  }
-
-</style>
-
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>

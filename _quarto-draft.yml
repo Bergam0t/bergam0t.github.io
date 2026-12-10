@@ -1,6 +1,0 @@
-# quarto preview --profile draft : show the unwritten PLACEHOLDER boxes
-format:
-  html:
-    include-after-body:
-      - text: |
-          <script>document.documentElement.classList.add("show-drafts")</script>
