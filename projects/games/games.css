@@ -1,0 +1,33 @@
+/* ==========================================================================
+   Games: page-only styles
+   Shared components (hero, chips, buttons, sections, browser frame) live in
+   ../showcase-common.css. Each section sets --accent inline.
+   ========================================================================== */
+
+/* The game's own 7:5 shape (448 x 320). Holds the load button until it is
+   swapped for the game. */
+.game-screen {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 7 / 5;
+  max-width: 100%;
+}
+
+.game-screen iframe {
+  width: 100%;
+  height: 100%;
+}
+
+/* Keep the frame small enough to fit on a laptop screen */
+.ext-section .browser:has(.game-screen) {
+  max-width: calc(80vh * 7 / 5);
+  min-width: min(100%, 448px);
+  margin-inline: auto;
+}
+
+.game-load {
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 0.7rem 1.8rem;
+  background: var(--ds-surface);
+}

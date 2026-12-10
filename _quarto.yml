@@ -24,6 +24,8 @@ website:
           text: Python Packages
         - href: projects/playgrounds/index.qmd
           text: Playgrounds
+        - href: projects/games/index.qmd
+          text: Games
         - href: projects/quarto-extensions/index.qmd
           text: Quarto Extensions
         - href: projects/claude-code/index.qmd

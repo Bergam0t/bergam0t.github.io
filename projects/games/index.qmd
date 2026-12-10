@@ -1,0 +1,62 @@
+---
+title: "Games"
+title-block-style: none
+page-layout: full
+toc: false
+body-classes: showcase prose-headings
+css:
+  - ../showcase-common.css
+  - games.css
+---
+
+:::::: {.showcase-hero .deco-panel}
+[runs in your browser]{.hero-kicker .is-text}
+
+# Games {.hero-title .unnumbered .unlisted}
+
+Games that help people get to grips with a technique by playing with it. There's nothing to install - they run in your web browser.
+::::::
+
+:::::: {.ext-section style="--accent: var(--ds-verdigris);"}
+::::: {.ext-header}
+[01]{.ext-num}
+
+:::: {.ext-heading}
+## Dan Chalk's Treasure Hunt {#treasure-hunt}
+
+[reinforcement learning]{.chip} [Godot]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa globe >}} Open in a new tab](https://treasurehunt.hsma.co.uk/){.btn-ext target="_blank"}
+[{{< fa brands github >}} View the code](https://github.com/hsma-programme/ReinforcementLearningGame){.btn-ext target="_blank"}
+::::
+:::::
+
+Originally built for introducing people to reinforcement learning as part of the HSMA programme. Made in [Godot](https://godotengine.org/).
+
+```{=html}
+<figure class="browser">
+  <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span><span class="address"><a href="https://treasurehunt.hsma.co.uk/" target="_blank" rel="noopener">treasurehunt.hsma.co.uk</a></span></div>
+  <div class="browser-screen game-screen">
+    <button type="button" class="btn-ext game-load" data-src="https://treasurehunt.hsma.co.uk/" data-title="Dan Chalk's Treasure Hunt"><i class="fa-solid fa-play" aria-hidden="true"></i> Play it here</button>
+  </div>
+</figure>
+```
+::::::
+
+```{=html}
+<script>
+// The game is a large download and plays music, so only load it when asked
+document.querySelectorAll(".game-load").forEach(function (button) {
+  button.addEventListener("click", function () {
+    var iframe = document.createElement("iframe");
+    iframe.src = button.dataset.src;
+    iframe.title = button.dataset.title;
+    iframe.allow = "autoplay; fullscreen";
+    button.replaceWith(iframe);
+    iframe.focus();
+  });
+});
+</script>
+```
