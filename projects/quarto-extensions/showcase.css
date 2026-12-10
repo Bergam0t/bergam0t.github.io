@@ -60,42 +60,6 @@ body.showcase {
   border-radius: 4px;
 }
 
-.carousel-stage {
-  min-width: 0;
-  max-width: 100%;
-  overflow: hidden;
-  background: #f5f6f9;
-  border: 1px solid var(--sc-line);
-  border-radius: 18px;
-  padding: 0.5rem 0 1rem;
-  margin-bottom: 2rem;
-}
-
-.carousel-stage .splide {
-  min-width: 0;
-  max-width: 100%;
-  padding-bottom: 2rem;
-}
-
-.carousel-stage .splide__pagination {
-  bottom: 0.25rem;
-}
-
-.carousel-stage .splide__slide img {
-  border-radius: 10px;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.12));
-}
-
-.carousel-stage .splide_caption {
-  font-family: var(--bs-font-monospace, monospace);
-  font-size: 0.8rem;
-  color: var(--sc-muted);
-}
-
-.carousel-stage .splide__optional-button-container {
-  padding-right: 1.25rem;
-}
-
 /* --------------------------------------------------------------------------
    Finale and footer
    -------------------------------------------------------------------------- */
@@ -132,13 +96,5 @@ body.showcase {
   .twin-link {
     margin: 0 auto;
     transform: rotate(90deg);
-  }
-}
-
-@media (max-width: 575.98px) {
-  /* The carousel's desktop side padding leaves tiny slides on a phone */
-  .carousel-stage .splide__track {
-    padding-left: 1.5rem !important;
-    padding-right: 1.5rem !important;
   }
 }

@@ -1,0 +1,350 @@
+/* ==========================================================================
+   Python packages: page-only styles
+   Shared components live in ../showcase-common.css. Each section sets
+   --accent inline.
+   ========================================================================== */
+
+body.showcase {
+  --hero-1: #0e7490;
+  --hero-2: #15803d;
+  --hero-3: #d97706;
+  --hero-4: #e11d48;
+}
+
+.hero-boxes .value-box .value {
+  font-family: var(--bs-font-monospace, monospace);
+}
+
+/* --------------------------------------------------------------------------
+   vidigi: the live Plotly animation
+   -------------------------------------------------------------------------- */
+
+.projector-screen.anim {
+  aspect-ratio: 5 / 3.4;
+  background: #fff;
+}
+
+.projector .keys a {
+  color: inherit;
+}
+
+/* Carousels on this page show figures of mixed sizes */
+.carousel-stage .splide__slide img {
+  max-height: 440px;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   lokigi: alpha note, and input data → solutions
+   -------------------------------------------------------------------------- */
+
+.alpha-note {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  font-size: 0.88rem;
+  color: #7a4b00;
+  background: #fff4e0;
+  border: 1px solid #f3cf8e;
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  margin: 0 0 1.25rem;
+}
+
+.alpha-note .src {
+  display: block;
+  font-size: 0.75rem;
+  color: #9a6a1c;
+  margin-top: 0.2rem;
+}
+
+.in-out {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) auto minmax(0, 7fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.in-out .io-arrow {
+  align-self: center;
+}
+
+.in-out figure {
+  margin: 0;
+}
+
+.in-out .input-card {
+  background: #fff;
+  border: 1px solid var(--sc-line);
+  border-top: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 0.75rem;
+}
+
+.in-out .input-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.in-out figcaption {
+  font-size: 0.82rem;
+  color: var(--sc-muted);
+  margin-top: 0.6rem;
+}
+
+.in-out figcaption code {
+  font-size: 0.75rem;
+}
+
+.in-out .carousel-stage {
+  margin-bottom: 0;
+}
+
+.io-arrow {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, white);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, white);
+}
+
+.io-label {
+  font-family: var(--bs-font-monospace, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   stlitepack: app.py → GitHub Pages flow
+   -------------------------------------------------------------------------- */
+
+.flow {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.4rem;
+  counter-reset: flow;
+}
+
+.flow-step {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--sc-line);
+  border-top: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 0.9rem 0.9rem 1rem;
+  counter-increment: flow;
+}
+
+.flow-step::before {
+  content: counter(flow);
+  position: absolute;
+  top: -0.85rem;
+  left: 0.8rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: var(--accent);
+  color: #fff;
+}
+
+.flow-step:not(:last-child)::after {
+  content: "\f061";
+  font-family: "Font Awesome 6 Free", "Font Awesome 5 Free";
+  font-weight: 900;
+  position: absolute;
+  right: -1.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  color: color-mix(in srgb, var(--accent) 60%, white);
+}
+
+.flow-step .flow-icon {
+  color: var(--accent);
+  font-size: 1.3rem;
+  margin-bottom: 0.35rem;
+}
+
+.flow .flow-step code {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--sc-ink);
+  font-weight: 700;
+  background: transparent;
+  padding: 0;
+  margin-bottom: 0.4rem;
+  overflow-wrap: anywhere;
+}
+
+.flow-step .flow-what {
+  font-size: 0.82rem;
+  color: var(--sc-muted);
+  line-height: 1.4;
+}
+
+.flow .flow-step .flow-what code {
+  display: inline;
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+.flow-out {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.4rem;
+}
+
+.flow-out span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--bs-font-monospace, monospace);
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   stlitepack: click-to-load live app
+   -------------------------------------------------------------------------- */
+
+.app-screen {
+  height: clamp(480px, 75vh, 760px);
+  position: relative;
+}
+
+.app-screen iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.click-to-load {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.9rem;
+  text-align: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--accent) 14%, transparent) 0, transparent 45%),
+    radial-gradient(circle, #dfe3ea 1px, transparent 1.2px) 0 0 / 18px 18px,
+    #fbfbfd;
+}
+
+.click-to-load button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 12px 24px -12px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+
+.click-to-load button:hover,
+.click-to-load button:focus-visible {
+  filter: brightness(1.08);
+}
+
+.click-to-load .load-note {
+  font-size: 0.8rem;
+  color: var(--sc-muted);
+  max-width: 26rem;
+}
+
+.click-to-load .load-app {
+  font-family: var(--bs-font-monospace, monospace);
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.app-credits {
+  font-size: 0.85rem;
+  color: var(--sc-muted);
+  margin-top: 0.75rem;
+}
+
+.app-credits [hidden] {
+  display: none;
+}
+
+.app-credits a {
+  color: var(--sc-ink);
+}
+
+.app-credits .sep {
+  margin: 0 0.4rem;
+  opacity: 0.6;
+}
+
+/* --------------------------------------------------------------------------
+   Small screens
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 991.98px) {
+  .in-out {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .io-arrow {
+    margin: 0 auto;
+    transform: rotate(90deg);
+  }
+
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.6rem;
+  }
+
+  .flow-step:not(:last-child)::after {
+    right: auto;
+    top: auto;
+    left: 50%;
+    bottom: -2.1rem;
+    transform: translateX(-50%) rotate(90deg);
+  }
+}
+
+@media (max-width: 575.98px) {
+  /* These carousels show one whole slide at a time, on phones too */
+  .carousel-stage .splide__track {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .projector-screen.anim {
+    aspect-ratio: 4 / 3.6;
+  }
+}

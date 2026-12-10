@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.0">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Python Packages – Sammi Rosser</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-1f6b49074e5d0829091baadfd4d4b39d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-8d6a1ea628226cb82a0294fff85f72f2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/value-box-styles-1.0.0/value-box.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/splide-carousel-styles-1.0.0/splide-carousel.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/fontawesome6-1.2.0/latex-fontsize.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/js/glightbox.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/css/glightbox.css">
+
+
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../showcase-common.css">
+<link rel="stylesheet" href="python-packages.css">
+</head>
+
+<body class="nav-fixed showcase quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Sammi Rosser</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-talks-and-posters" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Talks and Posters</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-talks-and-posters">    
+        <li>
+    <a class="dropdown-item" href="../../talks/2511_nhsrpycom/2511_nhsrpycom.html">
+ <span class="dropdown-text">RPySOC 2025 Keynote</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../talks/sw25_vidigi/sw25.html">
+ <span class="dropdown-text">OR Society Simulation Workshop 2025 Poster</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../talks/2411_nhsr/2411_nhsr.html">
+ <span class="dropdown-text">RPySOC 2024 Lightning Talk</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../talks/2402_dsnhs/2402_dsnhs.html">
+ <span class="dropdown-text">SWAIH Insight Talk</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../talks/2310_nhsr/2310_nhsr.html">
+ <span class="dropdown-text">RPySOC 2023 Plenary Talk</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Projects</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-projects">    
+        <li>
+    <a class="dropdown-item" href="../../projects/des_playground.html">
+ <span class="dropdown-text">The DES Playground</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/quarto-extensions/index.html">
+ <span class="dropdown-text">Quarto Extensions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/claude-code/index.html">
+ <span class="dropdown-text">Claude Code Skills and Projects</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/python-packages/index.html">
+ <span class="dropdown-text">Python Packages</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Python Packages</h1></header>
+
+<header id="title-block-header">
+
+
+</header>
+
+
+<!--
+  Every block marked PLACEHOLDER is text still to be written.
+  `grep -n PLACEHOLDER projects/python-packages/index.qmd` lists them all.
+  Code, captions and labels are quoted from each package's README or docs.
+  The vidigi animation is generated by _build/make_vidigi_demo.py (no Python
+  runs when the site renders).
+-->
+<div class="showcase-hero">
+<p><span class="hero-kicker">pip install vidigi lokigi stlitepack</span></p>
+<section id="python-packages" class="level1 hero-title unnumbered unlisted">
+<h1 class="hero-title unnumbered unlisted">Python Packages</h1>
+<div class="placeholder">
+<p>✍ PLACEHOLDER: intro. One or two sentences on what these packages are and who they are for.</p>
+</div>
+<div class="value-box-row vb-row-grid hero-boxes" style="--vb-row-columns:3; --vb-row-gap:1rem; --vb-row-min-col:14rem; ">
+<a href="#vidigi" class="value-box " style="--vb-width:auto; --vb-min-height:150px; --vb-padding:1.1rem; --vb-bg:#0e7490; "><i class="icon vb-bearing-left bi bi-play-circle" style="font-size:2.2em; "></i><div class="vb-content" style=""><div class="title" style="">01</div><div class="value" style="font-size:1.25rem; ">vidigi</div><div class="details" style="">
+<p><span class="chip">PyPI</span> <span class="chip">conda-forge</span></p>
+</div></div></a>
+<a href="#lokigi" class="value-box " style="--vb-width:auto; --vb-min-height:150px; --vb-padding:1.1rem; --vb-bg:#15803d; "><i class="icon vb-bearing-left bi bi-geo-alt" style="font-size:2.2em; "></i><div class="vb-content" style=""><div class="title" style="">02</div><div class="value" style="font-size:1.25rem; ">lokigi</div><div class="details" style="">
+<p><span class="chip">PyPI</span> <span class="chip">alpha</span></p>
+</div></div></a>
+<a href="#stlitepack" class="value-box " style="--vb-width:auto; --vb-min-height:150px; --vb-padding:1.1rem; --vb-bg:#e11d48; "><i class="icon vb-bearing-left bi bi-box-seam" style="font-size:2.2em; "></i><div class="vb-content" style=""><div class="title" style="">03</div><div class="value" style="font-size:1.25rem; ">stlitepack</div><div class="details" style="">
+<p><span class="chip">PyPI</span></p>
+</div></div></a>
+</div>
+</section>
+</div>
+<!-- ======================================================================
+     Group 1: vidigi and lokigi
+     ====================================================================== -->
+<div class="group-band">
+<p><span class="group-range">01 — 02</span></p>
+<p><span class="placeholder">✍ PLACEHOLDER: heading and one line framing vidigi and lokigi.</span></p>
+</div>
+<!-- ---------------------------------------------------------------- 01 -->
+<div class="ext-section" style="--accent: #0e7490;">
+<div class="ext-header">
+<p><span class="ext-num">01</span></p>
+<section id="vidigi" class="level2 ext-heading">
+<h2 class="anchored" data-anchor-id="vidigi">vidigi</h2>
+<p><span class="chip">simpy</span> <span class="chip">ciw</span> <span class="chip">plotly</span> <span class="chip">MIT</span></p>
+</section>
+<div class="ext-links">
+<p><a href="https://github.com/hsma-tools/vidigi" class="btn-ext"><i class="fa-brands fa-github" aria-label="github"></i> GitHub</a> <a href="https://hsma-tools.github.io/vidigi/" class="btn-ext"><i class="fa-solid fa-globe" aria-label="globe"></i> Docs</a> <a href="https://pypi.org/project/vidigi/" class="btn-ext"><i class="fa-brands fa-python" aria-label="python"></i> PyPI</a> <a href="../../talks/sw25_vidigi/sw25.html" class="btn-ext"><i class="fa-solid fa-file-lines" aria-label="file-lines"></i> SW25 poster</a></p>
+</div>
+</div>
+<div class="ext-body">
+<div class="ext-text">
+<div class="placeholder">
+<p>✍ PLACEHOLDER: what vidigi does and why.</p>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install vidigi</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>model.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="model.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> vidigi.utils <span class="im">import</span> EventPosition, create_event_position_df</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>event_position_df <span class="op">=</span> create_event_position_df(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    [</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        EventPosition(event<span class="op">=</span><span class="st">"arrival"</span>, x<span class="op">=</span><span class="dv">25</span>, y<span class="op">=</span><span class="dv">400</span>, label<span class="op">=</span><span class="st">"Arrival"</span>),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        EventPosition(</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>            event<span class="op">=</span><span class="st">"treatment_wait_begins"</span>, x<span class="op">=</span><span class="dv">205</span>, y<span class="op">=</span><span class="dv">275</span>, label<span class="op">=</span><span class="st">"Waiting for Treatment"</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        ),</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        EventPosition(</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>            event<span class="op">=</span><span class="st">"treatment_cubicle_start"</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>            x<span class="op">=</span><span class="dv">205</span>,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>            y<span class="op">=</span><span class="dv">175</span>,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>            resource<span class="op">=</span><span class="st">"n_cubicles"</span>,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="st">"Being Treated"</span>,</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>        ),</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>        EventPosition(event<span class="op">=</span><span class="st">"depart"</span>, x<span class="op">=</span><span class="dv">270</span>, y<span class="op">=</span><span class="dv">70</span>, label<span class="op">=</span><span class="st">"Exit"</span>),</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>my_trial.trial_logger.animate_activity_log(</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    run_number<span class="op">=</span><span class="dv">1</span>,</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    event_position_df<span class="op">=</span>event_position_df,</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    scenario<span class="op">=</span>g(),</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    include_play_button<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    limit_duration<span class="op">=</span><span class="dv">240</span>,</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    time_display_units<span class="op">=</span><span class="st">"dhm"</span>,</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="ext-demo">
+<figure class="projector figure">
+  <div class="projector-bar"><span class="dot"></span>vidigi<code>animate_activity_log()</code></div>
+  <div class="projector-screen anim">
+    <iframe src="assets/vidigi-ex1.html" title="A vidigi animation of a simple treatment centre model: patients arrive, wait, are treated in one of four cubicles, and leave" loading="lazy"></iframe>
+  </div>
+  <figcaption class="keys">
+    <span><i class="fa-solid fa-play" aria-hidden="true"></i>&nbsp; play, or drag the time slider</span>
+    <span style="margin-left:auto"><a href="https://github.com/hsma-tools/vidigi/tree/main/examples/example_1_simplest_case">example 1 · simplest case <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i></a></span>
+  </figcaption>
+</figure>
+</div>
+</div>
+<p><span class="sub-heading">Examples</span></p>
+<div class="carousel-stage">
+<section id="splide-carousel-1" class="splide splide-carousel" aria-label="Beautiful Images" style="--splide-toggle-color: #0e7490;">
+  <div class="splide__optional-button-container">
+    <button class="splide__toggle" type="button">
+      <a class="splide__toggle__play"><i class="fa-solid fa-play"></i><span style="padding-left: 10px;">Resume Slideshow</span></a>
+      <a class="splide__toggle__pause"><i class="fa-solid fa-pause"></i><span style="padding-left: 10px;">Pause Slideshow</span></a>
+    </button>
+  </div>
+  <div class="splide__track">
+    <ul class="splide__list">
+      <li class="splide__slide" style="width: 100%">
+        <img src="assets/vidigi-bank.gif" alt="salabim bank" class="glightbox">
+        <div class="splide_caption">salabim bank</div>
+      </li>
+      <li class="splide__slide" style="width: 100%">
+        <img src="assets/vidigi-packing-robot.gif" alt="packing robot" class="glightbox">
+        <div class="splide_caption">packing robot</div>
+      </li>
+      <li class="splide__slide" style="width: 100%">
+        <img src="assets/vidigi-ciw-cafe.gif" alt="ciw · cafe floorplan" class="glightbox">
+        <div class="splide_caption">ciw · cafe floorplan</div>
+      </li>
+      <li class="splide__slide" style="width: 100%">
+        <img src="assets/vidigi-wards.gif" alt="wide resource spacing · multiple wards" class="glightbox">
+        <div class="splide_caption">wide resource spacing · multiple wards</div>
+      </li>
+      <li class="splide__slide" style="width: 100%">
+        <img src="assets/vidigi-moving-resource.gif" alt="moving resource" class="glightbox">
+        <div class="splide_caption">moving resource</div>
+      </li>
+      <li class="splide__slide" style="width: 100%">
+        <img src="assets/vidigi-repeating-overlay.gif" alt="repeating overlay" class="glightbox">
+        <div class="splide_caption">repeating overlay</div>
+      </li>
+    </ul>
+  </div>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var splideInstance = new Splide('#splide-carousel-1', {
+    type: 'loop',
+    padding: '0',
+    autoplay: 'play',
+    interval: 5000,
+    focus: false,
+    pauseOnHover: true,
+    pauseOnFocus: false,
+    resetProgress: false
+  }).mount();
+
+  var lightboxInstance = GLightbox({
+    selector: '#splide-carousel-1 .glightbox',
+    touchNavigation: true,
+    loop: true
+  });
+
+  splideInstance.on('moved', function () {
+    lightboxInstance.reload();
+  });
+});
+</script>
+
+</div>
+<div class="credit">
+  <div class="credit-label">Citation</div>
+  <div class="credit-source">
+    Rosser S and Chalk D (2026).
+    <a href="https://doi.org/10.1080/17477778.2026.2663849">Vidigi: a Python library for interactive-animated visualisations of discrete event simulation models</a>.
+    Journal of Simulation · <a href="https://doi.org/10.1080/17477778.2026.2663849">10.1080/17477778.2026.2663849</a>
+    <br>Software: <a href="https://doi.org/10.5281/zenodo.14635602">10.5281/zenodo.14635602</a> (Zenodo)
+  </div>
+  <div class="placeholder">✍ PLACEHOLDER: how to cite vidigi, or a note about the paper.</div>
+</div>
+</div>
+<!-- ---------------------------------------------------------------- 02 -->
+<div class="ext-section" style="--accent: #15803d;">
+<div class="ext-header">
+<p><span class="ext-num">02</span></p>
+<section id="lokigi" class="level2 ext-heading">
+<h2 class="anchored" data-anchor-id="lokigi">lokigi</h2>
+<p><span class="chip">alpha</span> <span class="chip">p-median</span> <span class="chip">MCLP</span> <span class="chip">MIT</span></p>
+</section>
+<div class="ext-links">
+<p><a href="https://github.com/hsma-tools/lokigi" class="btn-ext"><i class="fa-brands fa-github" aria-label="github"></i> GitHub</a> <a href="https://hsma-tools.github.io/lokigi/lokigi_docs/" class="btn-ext"><i class="fa-solid fa-globe" aria-label="globe"></i> Docs</a> <a href="https://pypi.org/project/lokigi/" class="btn-ext"><i class="fa-brands fa-python" aria-label="python"></i> PyPI</a></p>
+</div>
+</div>
+<div class="ext-body">
+<div class="ext-text">
+<div class="placeholder">
+<p>✍ PLACEHOLDER: what lokigi does, and why a range of near-optimal solutions matters.</p>
+</div>
+<div class="alpha-note">
+  <i class="fa-solid fa-triangle-exclamation" aria-hidden="true" style="margin-top:0.2rem"></i>
+  <div>Lokigi is currently in an alpha state and not advised to be used for production. However, we would welcome feedback as we move towards a full release.<span class="src">from the README</span></div>
+</div>
+
+<div class="credit">
+  <div class="credit-label">Builds on</div>
+  <div class="credit-source">
+    <a href="https://github.com/health-data-science-OR/healthcare-logistics/tree/master/optimisation/metapy">metapy</a> · Dr Tom Monks · MIT
+  </div>
+  <div class="placeholder">✍ PLACEHOLDER: attribution to metapy and Tom Monks.</div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install lokigi</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="ext-demo">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Getting started</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="Getting started"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> lokigi.site <span class="im">import</span> SiteProblem</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>problem <span class="op">=</span> SiteProblem()</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>problem.add_travel_matrix(</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    travel_matrix_df<span class="op">=</span><span class="st">"../sample_data/brighton_travel_matrix_driving.csv"</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    source_col<span class="op">=</span><span class="st">"LSOA"</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    from_unit<span class="op">=</span><span class="st">"seconds"</span>,</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    to_unit<span class="op">=</span><span class="st">"minutes"</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>solutions <span class="op">=</span> problem.solve(p<span class="op">=</span><span class="dv">3</span>, objectives<span class="op">=</span><span class="st">"simple_p_median"</span>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>solutions.show_solutions()</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>solutions.plot_n_best_combinations_bar()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="in-out">
+  <figure class="figure">
+    <div class="io-label">What you provide</div>
+    <div class="input-card">
+      <img src="assets/lokigi-input-data.png" alt="Example input tables for lokigi: demand per region, site locations, region geometry, and a travel matrix of times from each region to each site" loading="lazy" class="figure-img">
+    </div>
+    <figcaption>Remember - only the travel matrix is completely necessary. <code>add_travel_matrix()</code> <code>add_sites()</code> <code>add_demand()</code> <code>add_region_geometry_layer()</code></figcaption>
+  </figure>
+  <div class="io-arrow"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></div>
+  <div>
+    <div class="io-label">What you get back</div>
+<div class="carousel-stage">
+<section id="splide-carousel-2" class="splide splide-carousel" aria-label="Beautiful Images" style="--splide-toggle-color: #15803d;">
+  <div class="splide__optional-button-container">
+    <button class="splide__toggle" type="button">
+      <a class="splide__toggle__play"><i class="fa-solid fa-play"></i><span style="padding-left: 10px;">Resume Slideshow</span></a>
+      <a class="splide__toggle__pause"><i class="fa-solid fa-pause"></i><span style="padding-left: 10px;">Pause Slideshow</span></a>
+    </button>
+  </div>
+  <div class="splide__track">
+    <ul class="splide__list">
+      <li class="splide__slide" style="width: 100%">
+        <img src="assets/lokigi-best-3-sites.jpg" alt="best 3 site combination · weighted average travel time" class="glightbox">
+        <div class="splide_caption">best 3 site combination · weighted average travel time</div>
+      </li>
+      <li class="splide__slide" style="width: 100%">
+        <img src="assets/lokigi-allocations.jpg" alt="site allocation for the best 3 site combination" class="glightbox">
+        <div class="splide_caption">site allocation for the best 3 site combination</div>
+      </li>
+      <li class="splide__slide" style="width: 100%">
+        <img src="assets/lokigi-4-options.jpg" alt="the 4 best combinations" class="glightbox">
+        <div class="splide_caption">the 4 best combinations</div>
+      </li>
+      <li class="splide__slide" style="width: 100%">
+        <img src="assets/lokigi-mclp.jpg" alt="maximal covering location problem" class="glightbox">
+        <div class="splide_caption">maximal covering location problem</div>
+      </li>
+      <li class="splide__slide" style="width: 100%">
+        <img src="assets/lokigi-site-closures.jpg" alt="site closures" class="glightbox">
+        <div class="splide_caption">site closures</div>
+      </li>
+      <li class="splide__slide" style="width: 100%">
+        <img src="assets/lokigi-comparing-solutions.jpg" alt="comparing solutions" class="glightbox">
+        <div class="splide_caption">comparing solutions</div>
+      </li>
+      <li class="splide__slide" style="width: 100%">
+        <img src="assets/lokigi-equity.jpg" alt="equity by deprivation" class="glightbox">
+        <div class="splide_caption">equity by deprivation</div>
+      </li>
+    </ul>
+  </div>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var splideInstance = new Splide('#splide-carousel-2', {
+    type: 'loop',
+    padding: '0',
+    autoplay: 'play',
+    interval: 5000,
+    focus: false,
+    pauseOnHover: true,
+    pauseOnFocus: false,
+    resetProgress: false
+  }).mount();
+
+  var lightboxInstance = GLightbox({
+    selector: '#splide-carousel-2 .glightbox',
+    touchNavigation: true,
+    loop: true
+  });
+
+  splideInstance.on('moved', function () {
+    lightboxInstance.reload();
+  });
+});
+</script>
+
+</div>
+  </div>
+</div>
+</div>
+<!-- ======================================================================
+     Group 2: stlitepack
+     ====================================================================== -->
+<div class="group-band">
+<p><span class="group-range">03</span></p>
+<p><span class="placeholder">✍ PLACEHOLDER: heading and one line framing stlitepack.</span></p>
+</div>
+<!-- ---------------------------------------------------------------- 03 -->
+<div class="ext-section" style="--accent: #e11d48;">
+<div class="ext-header">
+<p><span class="ext-num">03</span></p>
+<section id="stlitepack" class="level2 ext-heading">
+<h2 class="anchored" data-anchor-id="stlitepack">stlitepack</h2>
+<p><span class="chip">stlite</span> <span class="chip">pyodide</span> <span class="chip">streamlit</span> <span class="chip">Apache-2.0</span></p>
+</section>
+<div class="ext-links">
+<p><a href="https://github.com/hsma-tools/stlitepack" class="btn-ext"><i class="fa-brands fa-github" aria-label="github"></i> GitHub</a> <a href="https://hsma-tools.github.io/stlitepack/stlitepack_docs/" class="btn-ext"><i class="fa-solid fa-globe" aria-label="globe"></i> Docs</a> <a href="https://pypi.org/project/stlitepack/" class="btn-ext"><i class="fa-brands fa-python" aria-label="python"></i> PyPI</a></p>
+</div>
+</div>
+<div class="ext-body">
+<div class="ext-text">
+<div class="placeholder">
+<p>✍ PLACEHOLDER: what stlitepack does.</p>
+</div>
+<div class="credit">
+  <div class="credit-label">Built for</div>
+  <div class="credit-source">
+    <a href="https://github.com/whitphx/stlite">stlite</a> · whitphx
+  </div>
+  <div class="placeholder">✍ PLACEHOLDER: attribution to stlite and whitphx.</div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install stlitepack</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="ext-demo">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>pack_to_stlite.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="pack_to_stlite.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> stlitepack <span class="im">import</span> pack</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Pack your Streamlit app (e.g., "app.py") into a stlite bundle</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>pack(<span class="st">"app.py"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Optional: GitHub Pages</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="Optional: GitHub Pages"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> stlitepack <span class="im">import</span> setup_github_pages</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>setup_github_pages(mode<span class="op">=</span><span class="st">"gh-actions"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p><span class="sub-heading">Usage</span></p>
+<ol class="flow" aria-label="From a Streamlit app to a hosted stlite app">
+  <li class="flow-step">
+    <div class="flow-icon"><i class="fa-solid fa-file-code" aria-hidden="true"></i></div>
+    <code>app.py</code>
+    <div class="flow-what">your existing Streamlit app</div>
+  </li>
+  <li class="flow-step">
+    <div class="flow-icon"><i class="fa-solid fa-box-open" aria-hidden="true"></i></div>
+    <code>pack("app.py")</code>
+    <div class="flow-what">pack your Streamlit app into a stlite bundle</div>
+  </li>
+  <li class="flow-step">
+    <div class="flow-icon"><i class="fa-brands fa-html5" aria-hidden="true"></i></div>
+    <code>index.html</code>
+    <div class="flow-what">with all of the required stlite additions</div>
+  </li>
+  <li class="flow-step">
+    <div class="flow-icon"><i class="fa-solid fa-rocket" aria-hidden="true"></i></div>
+    <code>setup_github_pages()</code>
+    <div class="flow-what">a github workflow file, a <code>.nojekyll</code> file, a custom 404 page and <code>PAGES_SETUP.md</code></div>
+  </li>
+</ol>
+<div class="flow-out"><span><i class="fa-solid fa-globe" aria-hidden="true"></i> https://&lt;your-github-username&gt;.github.io/&lt;your-repo-name&gt;/</span></div>
+<p><span class="sub-heading">Examples of use</span></p>
+<figure class="browser figure" id="stlite-demo">
+  <div class="window-bar">
+    <span class="lights"><i></i><i></i><i></i></span>
+    <span class="address"><a id="stlite-address" href="https://sammirosser.com/stars-streamlit-example-stlitepack/" target="_blank">sammirosser.com/stars-streamlit-example-stlitepack/</a></span>
+  </div>
+  <div class="browser-screen app-screen" id="stlite-screen">
+    <div class="click-to-load" id="stlite-panel">
+      <span class="load-app" id="stlite-load-app">Treatment Centre Simulation Model</span>
+      <button type="button" id="stlite-run"><i class="fa-solid fa-play" aria-hidden="true"></i> Run in your browser</button>
+      <span class="load-note">Python in the browser with Pyodide · the first load downloads several MB</span>
+    </div>
+  </div>
+</figure>
+<div class="browser-tabs" role="group" aria-label="Choose an example app">
+  <button type="button" class="chip" aria-pressed="true" data-key="stars" data-name="Treatment Centre Simulation Model" data-url="https://sammirosser.com/stars-streamlit-example-stlitepack/">Treatment Centre</button>
+  <button type="button" class="chip" aria-pressed="false" data-key="efit" data-name="eFIT-tool" data-url="https://sammirosser.com/eFIT-tool-stlitepack/">eFIT</button>
+  <button type="button" class="chip" aria-pressed="false" data-key="nef" data-name="Non-elective Flow Simulation" data-url="https://sammirosser.com/hr_Non-Elective-Flow-Simulation/">Non-Elective Flow</button>
+</div>
+<div class="app-credits">
+  <div data-credit="stars">
+    Original app: <a href="https://github.com/TomMonks">Tom Monks</a> and <a href="https://github.com/amyheather">Amy Heather</a>
+    <span class="sep">·</span><a href="https://github.com/pythonhealthdatascience/stars-streamlit-example">original repository</a>
+    <span class="sep">·</span><a href="https://github.com/Bergam0t/stars-streamlit-example-stlitepack/blob/main/pack_to_stlite.py">packing script</a>
+  </div>
+  <div data-credit="efit" hidden="">
+    Original app: <a href="https://github.com/pete4nhs">Peter Saiu</a> and collaborators
+    <span class="sep">·</span><a href="https://github.com/pete4nhs/eFIT-tool">original repository</a>
+    <span class="sep">·</span><a href="https://github.com/Bergam0t/eFIT-tool-stlitepack/blob/main/pack_to_stlite.py">packing script</a>
+  </div>
+  <div data-credit="nef" hidden="">
+    Original app: <a href="https://github.com/helenajr">Helena Robinson</a> and collaborators
+    <span class="sep">·</span><a href="https://github.com/Countess-of-Chester-Hospital-NHS-FT/Non-Elective-Flow-Simulation">original repository</a>
+    <span class="sep">·</span><a href="https://github.com/Bergam0t/hr_Non-Elective-Flow-Simulation/blob/main/app/pack.py">packing script</a>
+  </div>
+</div>
+</div>
+<div class="showcase-footer">
+<div class="ext-links">
+<p><a href="https://github.com/hsma-tools/vidigi" class="btn-ext" style="--accent: #0e7490;"><i class="fa-brands fa-github" aria-label="github"></i> vidigi</a> <a href="https://github.com/hsma-tools/lokigi" class="btn-ext" style="--accent: #15803d;"><i class="fa-brands fa-github" aria-label="github"></i> lokigi</a> <a href="https://github.com/hsma-tools/stlitepack" class="btn-ext" style="--accent: #e11d48;"><i class="fa-brands fa-github" aria-label="github"></i> stlitepack</a></p>
+</div>
+<div class="ext-links">
+<p><a href="https://github.com/health-data-science-OR/healthcare-logistics/tree/master/optimisation/metapy" class="btn-ext" style="--accent: #5b6372;"><i class="fa-solid fa-code-branch" aria-label="code-branch"></i> metapy</a> <a href="https://github.com/whitphx/stlite" class="btn-ext" style="--accent: #5b6372;"><i class="fa-solid fa-code-branch" aria-label="code-branch"></i> stlite</a></p>
+</div>
+<p><span class="placeholder">✍ PLACEHOLDER: optional sign-off.</span></p>
+</div>
+<script>
+// stlitepack examples: nothing downloads until "Run in your browser" is
+// clicked. The tabs then switch the running app.
+(function () {
+  var screen = document.getElementById("stlite-screen");
+  var panel = document.getElementById("stlite-panel");
+  var run = document.getElementById("stlite-run");
+  var address = document.getElementById("stlite-address");
+  var appName = document.getElementById("stlite-load-app");
+  if (!screen || !run) return;
+  var buttons = document.querySelectorAll(".browser-tabs button[data-url]");
+  var credits = document.querySelectorAll(".app-credits [data-credit]");
+  var current = buttons[0];
+  var frame = null;
+
+  function show(button) {
+    current = button;
+    var url = button.getAttribute("data-url");
+    address.href = url;
+    address.textContent = url.replace("https://", "");
+    appName.textContent = button.getAttribute("data-name");
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === button ? "true" : "false"); });
+    credits.forEach(function (c) { c.hidden = c.getAttribute("data-credit") !== button.getAttribute("data-key"); });
+    if (frame) frame.src = url;
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () { show(button); });
+  });
+
+  run.addEventListener("click", function () {
+    frame = document.createElement("iframe");
+    frame.src = current.getAttribute("data-url");
+    frame.title = current.getAttribute("data-name") + ", running in the browser with stlite";
+    screen.appendChild(frame);
+    panel.remove();
+  });
+})();
+</script>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
