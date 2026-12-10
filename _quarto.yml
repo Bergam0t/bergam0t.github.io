@@ -44,6 +44,23 @@ website:
         text: eBooks
       - href: papers/index.qmd
         text: Papers
+    right:
+      - icon: github
+        aria-label: GitHub
+        menu:
+        - href: https://github.com/Bergam0t
+          text: Bergam0t (personal)
+        - href: https://github.com/hsma-programme
+          text: HSMA Programme
+        - href: https://github.com/hsma-tools
+          text: HSMA Tools
+      - icon: linkedin
+        aria-label: LinkedIn
+        menu:
+        - href: https://www.linkedin.com/in/sammijaderosser/
+          text: Sammi Rosser
+        - href: https://www.linkedin.com/company/hsma-programme
+          text: HSMA Programme
 
 format:
   html:
