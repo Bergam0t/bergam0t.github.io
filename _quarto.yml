@@ -26,7 +26,9 @@ website:
           text: SWAIH Insight Talk
         - href: talks/2310_nhsr/2310_nhsr.qmd
           text: RPySOC 2023 Plenary Talk
-      - text: "Projects"
+      - href: projects/python-packages/index.qmd
+        text: Python Packages
+      - text: "Other Projects"
         menu:
         - href: projects/des_playground.qmd
           text: The DES Playground
@@ -34,8 +36,6 @@ website:
           text: Quarto Extensions
         - href: projects/claude-code/index.qmd
           text: Claude Code Skills and Projects
-        - href: projects/python-packages/index.qmd
-          text: Python Packages
       - href: teaching/index.qmd
         text: Teaching
       - href: ebooks/index.qmd
