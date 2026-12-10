@@ -1,0 +1,61 @@
+/* Shared look for the embedded demo decks.
+   Each deck sets --accent in its own header include. */
+
+:root {
+  --accent: #2b6cb0;
+}
+
+.reveal {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.reveal .slides section h2 {
+  font-size: 1.15em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  padding-bottom: 0.35em;
+  margin-bottom: 0.8em;
+  border-bottom: 4px solid var(--accent);
+  display: inline-block;
+}
+
+/* Slide titles are mostly syntax, so give inline code a soft chip */
+.reveal .slides section h2 code {
+  font-size: 0.9em;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  padding: 0.05em 0.3em;
+  border-radius: 0.2em;
+}
+
+.reveal .progress {
+  color: var(--accent);
+}
+
+.reveal .slide-number {
+  background: transparent;
+  color: #888;
+}
+
+.reveal .controls {
+  color: var(--accent);
+}
+
+/* Workaround: with fragment-toggle's steps off there is no current fragment,
+   so focus-list's "past item" dimming would grey out the whole list.
+   Show every item at full strength instead. (Worth fixing upstream.) */
+.reveal.fragments-off .slides .focus-list .fragment.visible {
+  color: inherit !important;
+}
+
+/* Quarto's default code size (0.55em) is hard to read once a deck is
+   embedded at half size, and these demos are mostly about code */
+.reveal .slides section div.sourceCode pre {
+  font-size: 0.8em;
+}
+
+/* Big, airy lists for the list demos */
+.reveal .slides section .demo-list {
+  font-size: 1.15em;
+  line-height: 1.6;
+}

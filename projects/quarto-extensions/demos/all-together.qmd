@@ -1,0 +1,97 @@
+---
+pagetitle: "All five together"
+format:
+  revealjs:
+    width: 1280
+    height: 720
+    theme: default
+    css: demo.css
+    slide-number: true
+    controls: true
+    transition: fade
+    # These decks live in small iframes: keep them as slides on narrow screens
+    # rather than switching to Reveal's stacked scroll view
+    view: default
+    scroll-view:
+      activation-width: 0
+    include-in-header:
+      - text: "<style>:root { --accent: #e8505b; }</style>"
+filters:
+  - code-typewriter
+  - focus-list
+  - fragment-toggle
+  - value-box
+  - splide-carousel
+fragment-toggle:
+  # Keep this deck's choice separate from the other demo decks on the site
+  remember: false
+search: false
+---
+
+## `{.focus-list}`
+
+::: {.focus-list .demo-list}
+- First point
+  - Detail a
+  - Detail b
+- Second point
+- Third point
+:::
+
+## `{.value-box fragment="true"}`
+
+::: {.value-box-row columns="3" width="auto" value-font-size="2.4em" min-height="220px"}
+::: {.value-box value="60" icon="bi-calendar-week" color="bg-teal" fragment="true"}
+:::
+
+::: {.value-box value="1,204" delta="+12%" icon="bi-people-fill" color="bg-blue" fragment="true"}
+:::
+
+::: {.value-box value="18" delta="-3" icon="bi-clock-history" color="bg-amber" fragment="true"}
+:::
+:::
+
+## `code-line-numbers`
+
+```{.python code-line-numbers="1|2-3|5"}
+import pandas as pd
+df = pd.read_csv("data.csv")
+df = df.dropna()
+
+df.groupby("group").mean()
+```
+
+## `{.code-typewriter}`
+
+::: {.code-typewriter}
+```{.python}
+import pandas as pd
+
+df = pd.read_csv("data.csv")
+```
+
+```{.python}
+import pandas as pd
+
+df = pd.read_csv("data.csv")
+df = df.dropna()
+```
+
+```{.python}
+import pandas as pd
+
+df = pd.read_csv("data.csv")
+df = df.dropna()
+
+summary = df.groupby("group").mean()
+```
+:::
+
+## `{.splide-carousel}`
+
+::: {.splide-carousel interval="4000" default-width="560px" padding="8rem"}
+![](../assets/focus-list.png)
+![](../assets/fragment-toggle-off.png)
+![](../assets/value-box.png)
+![](../assets/value-box-row.png)
+:::

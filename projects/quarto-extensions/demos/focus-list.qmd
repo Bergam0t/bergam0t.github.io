@@ -1,0 +1,62 @@
+---
+pagetitle: "focus-list demo"
+format:
+  revealjs:
+    width: 1280
+    height: 720
+    theme: default
+    css: demo.css
+    slide-number: true
+    controls: true
+    transition: fade
+    # These decks live in small iframes: keep them as slides on narrow screens
+    # rather than switching to Reveal's stacked scroll view
+    view: default
+    scroll-view:
+      activation-width: 0
+    include-in-header:
+      - text: "<style>:root { --accent: #0d9488; }</style>"
+filters:
+  - focus-list
+search: false
+---
+
+## `{.incremental}`
+
+::: {.incremental .demo-list}
+- First point
+- Second point
+- Third point
+- Fourth point
+:::
+
+## `{.focus-list}`
+
+::: {.focus-list .demo-list}
+- First point
+- Second point
+- Third point
+- Fourth point
+:::
+
+## Nested `{.focus-list}`
+
+::: {.focus-list .demo-list}
+- First point
+  - Detail a
+  - Detail b
+- Second point
+  - Detail c
+- Third point
+:::
+
+## `{.focus-list .dim-parents}`
+
+::: {.focus-list .dim-parents .demo-list}
+- First point
+  - Detail a
+  - Detail b
+- Second point
+  - Detail c
+- Third point
+:::

@@ -24,6 +24,8 @@ website:
         menu:
         - href: projects/des_playground.qmd
           text: The DES Playground
+        - href: projects/quarto-extensions/index.qmd
+          text: Quarto Extensions
 
 format:
   html:

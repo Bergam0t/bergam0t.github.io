@@ -1,0 +1,512 @@
+---
+title: "Quarto Extensions"
+title-block-style: none
+page-layout: full
+toc: false
+code-overflow: wrap
+body-classes: showcase
+css: showcase.css
+filters:
+  - value-box
+  - splide-carousel
+---
+
+<!--
+  Every block marked PLACEHOLDER is text still to be written.
+  `grep -n PLACEHOLDER projects/quarto-extensions/index.qmd` lists them all.
+-->
+
+:::::: {.showcase-hero}
+[quarto add bergam0t/...]{.hero-kicker}
+
+# Quarto Extensions {.hero-title .unnumbered .unlisted}
+
+::: {.placeholder}
+✍ PLACEHOLDER: intro. One or two sentences on what these extensions are and who they are for.
+:::
+
+::::: {.value-box-row .hero-boxes columns="5" gap="1rem" min-column-width="10.5rem" width="auto" min-height="150px" padding="1.1rem" value-font-size="1.15rem"}
+::: {.value-box title="01" value="focus-list" icon="bi-list-check" icon-size="2.2em" color="#0d9488" href="#focus-list"}
+[revealjs]{.chip} [html]{.chip}
+:::
+
+::: {.value-box title="02" value="code-typewriter" icon="bi-cursor-text" icon-size="2.2em" color="#2563eb" href="#code-typewriter"}
+[revealjs]{.chip}
+:::
+
+::: {.value-box title="03" value="fragment-toggle" icon="bi-toggles" icon-size="2.2em" color="#7c3aed" href="#fragment-toggle"}
+[revealjs]{.chip}
+:::
+
+::: {.value-box title="04" value="value-box" icon="bi-card-heading" icon-size="2.2em" color="#d97706" href="#value-box"}
+[revealjs]{.chip} [html]{.chip}
+:::
+
+::: {.value-box title="05" value="splide-carousel" icon="bi-images" icon-size="2.2em" color="#e8505b" href="#splide-carousel"}
+[revealjs]{.chip} [html]{.chip}
+:::
+:::::
+::::::
+
+<!-- ======================================================================
+     Group 1: the teaching extensions
+     ====================================================================== -->
+
+::: {.group-band}
+[01 — 03]{.group-range}
+
+[✍ PLACEHOLDER: heading and one line framing the three teaching extensions: focus-list, code-typewriter and fragment-toggle.]{.placeholder}
+:::
+
+<!-- ---------------------------------------------------------------- 01 -->
+
+:::::: {.ext-section style="--accent: #0d9488;"}
+::::: {.ext-header}
+[01]{.ext-num}
+
+:::: {.ext-heading}
+## focus-list {#focus-list}
+
+[revealjs]{.chip} [html]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa brands github >}} GitHub](https://github.com/Bergam0t/quarto-focus-list){.btn-ext}
+[{{< fa globe >}} Demo site](https://sammirosser.com/quarto-focus-list/){.btn-ext}
+[{{< fa up-right-from-square >}} Open deck](demos/focus-list.html){.btn-ext target="_blank"}
+::::
+:::::
+
+::::: {.ext-body}
+:::: {.ext-text}
+::: {.placeholder}
+✍ PLACEHOLDER: what focus-list does, and the teaching idea behind it (keeping the class on the current point).
+:::
+
+```{.bash filename="Terminal"}
+quarto add bergam0t/quarto-focus-list
+```
+
+```{.markdown filename="slides.qmd"}
+---
+filters:
+  - focus-list
+---
+
+::: {.focus-list}
+- This is the first item
+- And this is the second
+:::
+```
+::::
+
+:::: {.ext-demo}
+```{=html}
+<figure class="projector">
+  <div class="projector-screen">
+    <iframe src="demos/focus-list.html" title="focus-list demo deck" loading="lazy" allowfullscreen></iframe>
+  </div>
+  <figcaption class="keys">
+    <span><kbd>→</kbd>next step</span>
+    <span><kbd>F</kbd>full screen</span>
+    <span><kbd>Esc</kbd>overview</span>
+  </figcaption>
+</figure>
+```
+::::
+:::::
+::::::
+
+<!-- ---------------------------------------------------------------- 02 -->
+
+:::::: {.ext-section .flip style="--accent: #2563eb;"}
+::::: {.ext-header}
+[02]{.ext-num}
+
+:::: {.ext-heading}
+## code-typewriter {#code-typewriter}
+
+[revealjs]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa brands github >}} GitHub](https://github.com/Bergam0t/quarto-code-typewriter){.btn-ext}
+[{{< fa globe >}} Demo site](https://sammirosser.com/quarto-code-typewriter/){.btn-ext}
+[{{< fa up-right-from-square >}} Open deck](demos/code-typewriter.html){.btn-ext target="_blank"}
+::::
+:::::
+
+::::: {.ext-body}
+:::: {.ext-text}
+::: {.placeholder}
+✍ PLACEHOLDER: what code-typewriter does, and the teaching idea behind it (making it obvious which code is new).
+:::
+
+```{.bash filename="Terminal"}
+quarto add bergam0t/quarto-code-typewriter
+```
+
+````{.markdown filename="slides.qmd"}
+---
+filters:
+  - code-typewriter
+---
+
+::: {.code-typewriter}
+```{.python}
+import streamlit as st
+st.slider("Pick a number", 0, 10)
+```
+
+```{.python}
+import streamlit as st
+chosen_value = st.slider("Pick a number", 0, 10)
+st.write(f"Chosen value: {chosen_value}")
+```
+:::
+````
+
+```{.markdown filename="Options"}
+::: {.code-typewriter autoplay="true" speed="50"}
+```
+::::
+
+:::: {.ext-demo}
+```{=html}
+<figure class="projector">
+  <div class="projector-screen">
+    <iframe src="demos/code-typewriter.html" title="code-typewriter demo deck" loading="lazy" allowfullscreen></iframe>
+  </div>
+  <figcaption class="keys">
+    <span><kbd>→</kbd>next version</span>
+    <span><code>autoplay="true"</code></span>
+    <span><code>emphasis="false"</code></span>
+  </figcaption>
+</figure>
+```
+::::
+:::::
+::::::
+
+<!-- ---------------------------------------------------------------- 03 -->
+
+:::::: {.ext-section style="--accent: #7c3aed;"}
+::::: {.ext-header}
+[03]{.ext-num}
+
+:::: {.ext-heading}
+## fragment-toggle {#fragment-toggle}
+
+[revealjs]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa brands github >}} GitHub](https://github.com/Bergam0t/quarto-fragment-toggle){.btn-ext}
+[{{< fa up-right-from-square >}} Open deck](demos/fragment-toggle.html){.btn-ext target="_blank"}
+::::
+:::::
+
+::: {.placeholder .ext-full}
+✍ PLACEHOLDER: why fragment-toggle exists. Lots of steps help while teaching, but students revisiting the slides afterwards want each slide complete.
+:::
+
+```{=html}
+<div class="twin-view">
+  <div>
+    <figure class="projector">
+      <div class="projector-bar"><span class="dot"></span>Steps on<code>?fragments=true</code></div>
+      <div class="projector-screen">
+        <iframe id="ft-on" src="demos/fragment-toggle.html?fragments=true" title="fragment-toggle demo, steps on" loading="lazy" allowfullscreen></iframe>
+      </div>
+      <figcaption class="keys">
+        <span><kbd>→</kbd>next step</span>
+        <span><kbd>A</kbd>toggle steps</span>
+      </figcaption>
+    </figure>
+    <div class="placeholder">✍ PLACEHOLDER: caption for the "steps on" view (for example, the deck as used in the lecture).</div>
+  </div>
+
+  <div class="twin-link" title="The two decks follow each other's slide"><i class="fa-solid fa-link" aria-hidden="true"></i></div>
+
+  <div>
+    <figure class="projector">
+      <div class="projector-bar"><span class="dot off"></span>Steps off<code>?fragments=false</code></div>
+      <div class="projector-screen">
+        <iframe id="ft-off" src="demos/fragment-toggle.html?fragments=false" title="fragment-toggle demo, steps off" loading="lazy" allowfullscreen></iframe>
+      </div>
+      <figcaption class="keys">
+        <span><kbd>→</kbd>next slide</span>
+        <span><kbd>A</kbd>toggle steps</span>
+      </figcaption>
+    </figure>
+    <div class="placeholder">✍ PLACEHOLDER: caption for the "steps off" view (for example, the same deck as students see it afterwards).</div>
+  </div>
+</div>
+
+<div class="keys-strip">
+  <span><kbd>A</kbd></span>
+  <span><i class="fa-solid fa-bars" aria-hidden="true"></i>&nbsp; Tools → Show all steps</span>
+  <span><code>slides.html?fragments=false</code></span>
+</div>
+```
+
+::::: {.snippet-pair}
+:::: {}
+```{.bash filename="Terminal"}
+quarto add bergam0t/quarto-fragment-toggle
+```
+
+```{.markdown filename="Link straight to the complete version"}
+[Slides with all steps shown](slides.html?fragments=false)
+```
+::::
+
+:::: {}
+```{.yaml filename="slides.qmd"}
+filters:
+  - fragment-toggle
+
+# optional
+fragment-toggle:
+  key: "a"
+  remember: true
+  menu: true
+```
+::::
+:::::
+::::::
+
+<!-- ======================================================================
+     Group 2: works anywhere
+     ====================================================================== -->
+
+::: {.group-band}
+[04 — 05]{.group-range}
+
+[✍ PLACEHOLDER: heading and one line framing value-box and splide-carousel (slides, and any other HTML page).]{.placeholder}
+:::
+
+<!-- ---------------------------------------------------------------- 04 -->
+
+:::::: {.ext-section style="--accent: #d97706;"}
+::::: {.ext-header}
+[04]{.ext-num}
+
+:::: {.ext-heading}
+## value-box {#value-box}
+
+[revealjs]{.chip} [html]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa brands github >}} GitHub](https://github.com/Bergam0t/quarto-value-box){.btn-ext}
+[{{< fa globe >}} Demo deck](https://sammirosser.com/quarto-value-box/){.btn-ext}
+[{{< fa up-right-from-square >}} Open deck](demos/value-box.html){.btn-ext target="_blank"}
+::::
+:::::
+
+::: {.placeholder .ext-full}
+✍ PLACEHOLDER: what value-box does.
+:::
+
+<!-- Live boxes, rendered on this page by the extension itself -->
+
+::::: {.value-box-row .vb-gallery columns="3" gap="1rem" width="auto" min-height="150px" value-font-size="2.2rem"}
+::: {.value-box value="60" color="bg-teal"}
+`value`
+:::
+
+::: {.value-box value="1,204" delta="+12%" icon="bi-people-fill" color="bg-blue"}
+`icon` `delta`
+:::
+
+::: {.value-box value="18" delta="-3" delta-direction="down" icon="bi-clock-history" color="bg-red"}
+`delta-direction="down"`
+:::
+
+::: {.value-box value="42" icon="bi-palette-fill" color="#7c3aed"}
+`color="#7c3aed"`
+:::
+
+::: {.value-box value="88%" icon="bi-speedometer2" icon-position="left" color="bg-navy"}
+`icon-position="left"`
+:::
+
+::: {.value-box title="Title" value="5" icon="fa-solid fa-graduation-cap" color="bg-pink"}
+`title` `fa-solid`
+:::
+:::::
+
+::::: {.ext-body}
+:::: {.ext-text}
+```{.bash filename="Terminal"}
+quarto add bergam0t/quarto-value-box
+```
+
+```{.markdown filename="slides.qmd"}
+---
+filters:
+  - value-box
+---
+
+::: {.value-box value=60}
+Number of bibbles bobbled this week
+:::
+
+::: {.value-box icon="bi-arrow-down-up" color="bg-amber" width="60%" align="center"}
+Here's a more advanced type of box with an icon and some formatting, but no value
+:::
+```
+::::
+
+:::: {.ext-demo}
+```{=html}
+<figure class="projector">
+  <div class="projector-screen">
+    <iframe src="demos/value-box.html" title="value-box demo deck" loading="lazy" allowfullscreen></iframe>
+  </div>
+  <figcaption class="keys">
+    <span><kbd>→</kbd>next step</span>
+    <span><code>fragment="true"</code></span>
+    <span><code>auto-animate</code></span>
+  </figcaption>
+</figure>
+```
+::::
+:::::
+::::::
+
+<!-- ---------------------------------------------------------------- 05 -->
+
+:::::: {.ext-section style="--accent: #e8505b;"}
+::::: {.ext-header}
+[05]{.ext-num}
+
+:::: {.ext-heading}
+## splide-carousel {#splide-carousel}
+
+[revealjs]{.chip} [html]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa brands github >}} GitHub](https://github.com/Bergam0t/quarto-splide-carousel){.btn-ext}
+[{{< fa globe >}} Demo site](https://sammirosser.com/quarto-splide-carousel/){.btn-ext}
+::::
+:::::
+
+::: {.placeholder .ext-full}
+✍ PLACEHOLDER: what splide-carousel does.
+:::
+
+<!-- A live carousel, rendered on this page by the extension itself.
+     The images are screenshots of the demo decks on this page. -->
+
+:::: {.carousel-stage}
+::: {.splide-carousel interval="4500" padding="22%" toggle-text-color="#e8505b"}
+![focus-list](assets/focus-list.png)
+![code-typewriter · typing](assets/code-typewriter.png)
+![fragment-toggle · steps off](assets/fragment-toggle-off.png)
+![fragment-toggle · code-line-numbers](assets/fragment-toggle-code.png)
+![value-box · fragment=true](assets/value-box.png)
+![value-box-row](assets/value-box-row.png)
+:::
+::::
+
+::::: {.snippet-pair}
+:::: {}
+```{.bash filename="Terminal"}
+quarto add bergam0t/quarto-splide-carousel
+```
+::::
+
+:::: {}
+```{.markdown filename="slides.qmd"}
+---
+filters:
+  - splide-carousel
+---
+
+::: {.splide-carousel}
+![Outpatient non-attendance](impact_posters/Outpatient non attendance.png)
+![Stroke care simulation](impact_posters/Using Simulation to Improve Stroke Care and Reduce Costs.png)
+:::
+```
+::::
+:::::
+::::::
+
+<!-- ======================================================================
+     Finale: one deck using all four
+     ====================================================================== -->
+
+:::: {.finale}
+::: {.placeholder}
+✍ PLACEHOLDER: heading and short framing for a deck that uses all five together.
+:::
+
+```{=html}
+<figure class="projector">
+  <div class="projector-screen">
+    <iframe src="demos/all-together.html" title="A deck using all five extensions" loading="lazy" allowfullscreen></iframe>
+  </div>
+  <figcaption class="keys">
+    <span><kbd>→</kbd>next step</span>
+    <span><kbd>A</kbd>toggle steps</span>
+    <span><kbd>F</kbd>full screen</span>
+    <span style="margin-left:auto"><a href="demos/all-together.html" target="_blank" style="color:inherit">Open deck <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i></a></span>
+  </figcaption>
+</figure>
+```
+::::
+
+::::: {.showcase-footer}
+:::: {.ext-links}
+[{{< fa brands github >}} focus-list](https://github.com/Bergam0t/quarto-focus-list){.btn-ext style="--accent: #0d9488;"}
+[{{< fa brands github >}} code-typewriter](https://github.com/Bergam0t/quarto-code-typewriter){.btn-ext style="--accent: #2563eb;"}
+[{{< fa brands github >}} fragment-toggle](https://github.com/Bergam0t/quarto-fragment-toggle){.btn-ext style="--accent: #7c3aed;"}
+[{{< fa brands github >}} value-box](https://github.com/Bergam0t/quarto-value-box){.btn-ext style="--accent: #d97706;"}
+[{{< fa brands github >}} splide-carousel](https://github.com/Bergam0t/quarto-splide-carousel){.btn-ext style="--accent: #e8505b;"}
+::::
+
+[✍ PLACEHOLDER: optional sign-off, such as an invitation to open issues or contribute.]{.placeholder}
+:::::
+
+```{=html}
+<script>
+// Keep the two fragment-toggle decks on the same slide: move one and the
+// other follows, so the "steps on" and "steps off" views stay comparable.
+(function () {
+  var on = document.getElementById("ft-on");
+  var off = document.getElementById("ft-off");
+  if (!on || !off) return;
+
+  function whenReady(frame) {
+    return new Promise(function (resolve) {
+      (function check() {
+        try {
+          var deck = frame.contentWindow && frame.contentWindow.Reveal;
+          if (deck && deck.isReady && deck.isReady()) return resolve(deck);
+        } catch (err) {
+          return; // not same-origin: give up quietly
+        }
+        setTimeout(check, 200);
+      })();
+    });
+  }
+
+  Promise.all([whenReady(on), whenReady(off)]).then(function (decks) {
+    var syncing = false;
+    function follow(from, to) {
+      from.on("slidechanged", function (event) {
+        if (syncing) return;
+        syncing = true;
+        to.slide(event.indexh, event.indexv);
+        syncing = false;
+      });
+    }
+    follow(decks[0], decks[1]);
+    follow(decks[1], decks[0]);
+  });
+})();
+</script>
+```

@@ -1,0 +1,581 @@
+/* ==========================================================================
+   Quarto extensions showcase: page-only styles
+   Each extension section sets --accent inline; everything keys off it.
+   ========================================================================== */
+
+:root {
+  --qx-teal: #0d9488;
+  --qx-violet: #7c3aed;
+  --qx-amber: #d97706;
+  --qx-coral: #e8505b;
+  --qx-ink: #1f2430;
+  --qx-muted: #5b6372;
+  --qx-line: #e6e8ee;
+}
+
+/* The hero carries the page title, so hide Quarto's own title block */
+body.showcase #title-block-header {
+  display: none;
+}
+
+/* Full-width layout, capped so lines stay readable on very wide screens */
+body.showcase main.content {
+  min-width: 0;
+  width: 100%;
+  max-width: 1250px;
+  justify-self: center;
+}
+
+/* --------------------------------------------------------------------------
+   Placeholders: text still to be written. Deliberately loud.
+   -------------------------------------------------------------------------- */
+
+.placeholder {
+  border: 2px dashed #d9a600;
+  background: #fff8db;
+  color: #6b5200;
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  font-style: italic;
+  margin: 0 0 1.25rem;
+}
+
+.placeholder p:last-child {
+  margin-bottom: 0;
+}
+
+span.placeholder {
+  display: inline;
+  padding: 0.1rem 0.45rem;
+  border-width: 1.5px;
+  border-radius: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+
+.showcase-hero {
+  position: relative;
+  margin: 1rem 0 3rem;
+  padding: 3rem 2.5rem 2.25rem;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 8% 12%, color-mix(in srgb, var(--qx-teal) 16%, transparent) 0, transparent 38%),
+    radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--qx-violet) 14%, transparent) 0, transparent 40%),
+    radial-gradient(circle at 85% 95%, color-mix(in srgb, var(--qx-coral) 12%, transparent) 0, transparent 40%),
+    radial-gradient(circle at 15% 100%, color-mix(in srgb, var(--qx-amber) 12%, transparent) 0, transparent 40%),
+    radial-gradient(circle, #d7dbe4 1px, transparent 1.2px) 0 0 / 22px 22px,
+    #fbfbfd;
+  border: 1px solid var(--qx-line);
+}
+
+.hero-kicker {
+  display: inline-block;
+  font-family: var(--bs-font-monospace, monospace);
+  font-size: 0.85rem;
+  color: var(--qx-muted);
+  background: #fff;
+  border: 1px solid var(--qx-line);
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.showcase-hero h1.hero-title {
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  margin: 0 0 1.25rem;
+  border: none;
+  display: inline-block;
+  padding-bottom: 0.08em;
+  background: linear-gradient(90deg, var(--qx-teal), var(--qx-violet) 40%, var(--qx-amber) 70%, var(--qx-coral));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.showcase-hero .placeholder {
+  max-width: 46rem;
+  background: #fff8dbee;
+}
+
+.hero-boxes {
+  margin-top: 2rem;
+}
+
+/* Keep hyphenated names like fragment-toggle on one line */
+.hero-boxes .value-box .value {
+  white-space: nowrap;
+}
+
+/* Value-box text on the page: no underline, chips readable on colour */
+.showcase a.value-box,
+.showcase a.value-box:hover {
+  text-decoration: none;
+}
+
+.showcase .value-box .title {
+  font-family: var(--bs-font-monospace, monospace);
+  opacity: 0.8;
+}
+
+.showcase .value-box .details p {
+  margin: 0.35rem 0 0;
+}
+
+.showcase .value-box .chip,
+.showcase .value-box code {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   Chips and buttons
+   -------------------------------------------------------------------------- */
+
+.chip {
+  display: inline-block;
+  font-family: var(--bs-font-monospace, monospace);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  color: var(--accent, var(--qx-muted));
+  background: color-mix(in srgb, var(--accent, #888) 10%, white);
+  border: 1px solid color-mix(in srgb, var(--accent, #888) 30%, white);
+  margin-right: 0.25rem;
+}
+
+.btn-ext {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent, var(--qx-ink));
+  color: var(--accent, var(--qx-ink));
+  background: #fff;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-ext:hover,
+.btn-ext:focus-visible {
+  background: var(--accent, var(--qx-ink));
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Group bands: "for slides" / "for any page"
+   -------------------------------------------------------------------------- */
+
+.group-band {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin: 4.5rem 0 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--qx-line);
+}
+
+.group-band .group-range {
+  font-family: var(--bs-font-monospace, monospace);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--qx-muted);
+  white-space: nowrap;
+}
+
+.group-band .placeholder {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Extension sections
+   -------------------------------------------------------------------------- */
+
+.ext-section {
+  margin: 3rem 0 4.5rem;
+}
+
+.ext-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.ext-num {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 3.6rem;
+  font-weight: 900;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--accent);
+}
+
+.ext-heading {
+  flex: 1 1 auto;
+}
+
+.ext-heading h2 {
+  font-family: var(--bs-font-monospace, monospace);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  border: none;
+  color: var(--qx-ink);
+  scroll-margin-top: 90px;
+}
+
+.ext-heading h2::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+  margin-top: 0.4rem;
+}
+
+.ext-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ext-links p {
+  display: contents;
+}
+
+.ext-body {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.ext-section.flip .ext-body {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.ext-section.flip .ext-body > .ext-text {
+  order: 2;
+}
+
+.ext-text div.sourceCode,
+.ext-text .code-with-filename {
+  margin-bottom: 1rem;
+}
+
+.ext-full {
+  margin: 0 0 2rem;
+}
+
+/* --------------------------------------------------------------------------
+   Projector frame around a live deck
+   -------------------------------------------------------------------------- */
+
+.projector {
+  margin: 0;
+  background: #16181d;
+  border-radius: 14px;
+  padding: 10px 10px 0;
+  box-shadow:
+    0 24px 48px -22px color-mix(in srgb, var(--accent, #000) 70%, transparent),
+    0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.projector-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.1rem 0.3rem 0.6rem;
+  color: #e6e8ee;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.projector-bar code {
+  color: #aeb5c2;
+  background: transparent;
+  font-size: 0.78rem;
+  font-weight: 400;
+  margin-left: auto;
+}
+
+.projector-bar .dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.projector-bar .dot.off {
+  background: transparent;
+  border: 2px solid var(--accent);
+  box-shadow: none;
+}
+
+.projector-screen {
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.projector-screen iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.projector .keys,
+.keys-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  padding: 0.6rem 0.35rem 0.7rem;
+  color: #c9ced6;
+  font-size: 0.8rem;
+}
+
+.projector .keys code {
+  color: #aeb5c2;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.75rem;
+}
+
+.keys-strip {
+  justify-content: center;
+  color: var(--qx-muted);
+  margin-top: 1rem;
+}
+
+.projector kbd,
+.keys-strip kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  text-align: center;
+  padding: 0.05rem 0.4rem;
+  margin-right: 0.3rem;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  font-family: var(--bs-font-monospace, monospace);
+  box-shadow: none;
+}
+
+.projector kbd {
+  background: #2a2e36;
+  border: 1px solid #424855;
+  border-bottom-width: 2px;
+  color: #fff;
+}
+
+.keys-strip kbd {
+  background: #fff;
+  border: 1px solid #cfd4dd;
+  border-bottom-width: 2px;
+  color: var(--qx-ink);
+}
+
+.keys-strip code {
+  font-size: 0.78rem;
+}
+
+/* --------------------------------------------------------------------------
+   fragment-toggle: the same deck twice, side by side
+   -------------------------------------------------------------------------- */
+
+.twin-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.twin-link {
+  align-self: center;
+  margin-top: -2.5rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, white);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, white);
+}
+
+.twin-view .placeholder {
+  margin-top: 1rem;
+  font-size: 0.92rem;
+}
+
+/* --------------------------------------------------------------------------
+   value-box gallery and carousel
+   -------------------------------------------------------------------------- */
+
+.vb-gallery {
+  margin-bottom: 2rem;
+}
+
+.vb-gallery .value-box .details code {
+  font-size: 0.78rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+}
+
+.carousel-stage {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  background: #f5f6f9;
+  border: 1px solid var(--qx-line);
+  border-radius: 18px;
+  padding: 0.5rem 0 1rem;
+  margin-bottom: 2rem;
+}
+
+.carousel-stage .splide {
+  min-width: 0;
+  max-width: 100%;
+  padding-bottom: 2rem;
+}
+
+.carousel-stage .splide__pagination {
+  bottom: 0.25rem;
+}
+
+.carousel-stage .splide__slide img {
+  border-radius: 10px;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.12));
+}
+
+.carousel-stage .splide_caption {
+  font-family: var(--bs-font-monospace, monospace);
+  font-size: 0.8rem;
+  color: var(--qx-muted);
+}
+
+.carousel-stage .splide__optional-button-container {
+  padding-right: 1.25rem;
+}
+
+.snippet-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Finale and footer
+   -------------------------------------------------------------------------- */
+
+.finale {
+  --accent: var(--qx-coral);
+  margin: 5rem auto 3rem;
+  max-width: 1000px;
+}
+
+.finale .projector {
+  box-shadow:
+    -24px 24px 60px -30px color-mix(in srgb, var(--qx-teal) 80%, transparent),
+    24px 24px 60px -30px color-mix(in srgb, var(--qx-violet) 80%, transparent),
+    0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.finale h2 {
+  border: none;
+  text-align: center;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.showcase-footer {
+  margin: 4rem 0 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--qx-line);
+  text-align: center;
+}
+
+.showcase-footer .ext-links {
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   Motion and small screens
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-ext {
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase a.value-box:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .ext-body,
+  .snippet-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ext-section.flip .ext-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ext-section.flip .ext-body > .ext-text {
+    order: 0;
+  }
+}
+
+@media (max-width: 899.98px) {
+  .twin-view {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .twin-link {
+    margin: 0 auto;
+    transform: rotate(90deg);
+  }
+}
+
+@media (max-width: 575.98px) {
+  /* The carousel's desktop side padding leaves tiny slides on a phone */
+  .carousel-stage .splide__track {
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+  }
+
+  .showcase-hero {
+    padding: 2rem 1.25rem 1.5rem;
+  }
+
+  .group-band {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .ext-num {
+    font-size: 2.6rem;
+  }
+}
