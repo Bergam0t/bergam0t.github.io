@@ -44,6 +44,8 @@ website:
         text: eBooks
       - href: papers/index.qmd
         text: Papers
+      - href: community/index.qmd
+        text: Community
     right:
       - icon: github
         aria-label: GitHub

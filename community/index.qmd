@@ -1,0 +1,326 @@
+---
+title: "Community"
+title-block-style: none
+page-layout: full
+toc: false
+body-classes: showcase
+css:
+  - ../projects/showcase-common.css
+  - community.css
+filters:
+  - value-box
+---
+
+<!--
+  Every block marked PLACEHOLDER is text still to be written.
+
+  Adding a photo: put the file in community/assets/, then replace the whole
+  PLACEHOLDER block inside that event's photo-slot with an image, e.g.
+    ![](assets/sw25.jpg){fig-alt="Describe the photo"}
+
+  Adding a conference: copy an event block (newest first), then update the
+  in-person or online count in the hero boxes.
+-->
+
+:::::: {.showcase-hero .deco-panel}
+[Community]{.hero-kicker}
+
+# Community {.hero-title .unnumbered .unlisted}
+
+::: {.placeholder}
+✍ PLACEHOLDER: intro. One or two sentences on your community involvement.
+:::
+
+::::: {.value-box-row .hero-boxes columns="2" gap="1rem" min-column-width="14rem" width="auto" min-height="130px" padding="1.1rem" value-font-size="1.25rem"}
+::: {.value-box title="In-person conferences" value="8" icon="bi-people" icon-size="2.2em" color="var(--ds-verdigris-deep)" href="#conferences"}
+:::
+
+::: {.value-box title="Online conferences" value="3" icon="bi-laptop" icon-size="2.2em" color="var(--ds-heather-deep)" href="#conferences"}
+:::
+:::::
+::::::
+
+<!-- --------------------------------------------------------------- NHS-OA -->
+
+:::::: {.ext-section style="--accent: var(--ds-verdigris);"}
+::::: {.ext-header}
+:::: {.ext-heading}
+## NHS-OA committee {#nhs-oa}
+
+[Committee member]{.chip} [since December 2025]{.chip}
+::::
+:::::
+
+::: {.placeholder}
+✍ PLACEHOLDER: what the committee does and your part in it.
+:::
+::::::
+
+<!-- --------------------------------------------------------- ReModel Club -->
+
+:::::: {.ext-section style="--accent: var(--ds-heather);"}
+::::: {.ext-header}
+:::: {.ext-heading}
+## ReModel Club {#remodel-club}
+
+[Supporter]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa brands github >}} ReModel-Club](https://github.com/ReModel-Club){.btn-ext}
+::::
+:::::
+
+::: {.placeholder}
+✍ PLACEHOLDER: what ReModel Club is and how you help to support it.
+:::
+::::::
+
+<!-- ---------------------------------------------------------------- Atlas -->
+
+:::::: {.ext-section style="--accent: var(--ds-gold);"}
+::::: {.ext-header}
+:::: {.ext-heading}
+## The Atlas {#atlas}
+
+[Creator]{.chip} [Ongoing maintainer]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa globe >}} atlas.hsma.co.uk](https://atlas.hsma.co.uk/){.btn-ext}
+::::
+:::::
+
+::: {.placeholder}
+✍ PLACEHOLDER: what the Atlas is and why you made it.
+:::
+::::::
+
+<!-- ---------------------------------------------------------- Conferences -->
+
+:::::: {.ext-section style="--accent: var(--ds-verdigris);"}
+::::: {.ext-header}
+:::: {.ext-heading}
+## Conferences {#conferences}
+::::
+:::::
+
+<!-- 2026 -->
+
+:::: {.event style="--accent: var(--ds-verdigris);"}
+::: {.event-text}
+### NHS-OA Unconference 2026
+
+[November 2026]{.chip} [Online]{.chip} [Session proposer and lead: barriers to code reuse]{.chip}
+
+::: {.placeholder}
+✍ PLACEHOLDER: notes on the NHS-OA Unconference 2026.
+:::
+:::
+
+::: {.photo-slot}
+::: {.placeholder}
+✍ PLACEHOLDER: photo<br>`community/assets/nhsoa-unconf-2026.jpg`
+:::
+:::
+::::
+
+<!-- 2025 -->
+
+:::: {.event style="--accent: var(--ds-heather);"}
+::: {.event-text}
+### NHS-R/PySOC 2025
+
+[November 2025]{.chip} [London]{.chip} [Speaker: keynote]{.chip}
+
+::: {.placeholder}
+✍ PLACEHOLDER: notes on NHS-R/PySOC 2025.
+:::
+
+::: {.ext-links}
+[{{< fa person-chalkboard >}} Keynote](../talks/2511_nhsrpycom/2511_nhsrpycom.qmd){.btn-ext}
+:::
+:::
+
+::: {.photo-slot}
+::: {.placeholder}
+✍ PLACEHOLDER: photo<br>`community/assets/nhsr-pysoc-2025.jpg`
+:::
+:::
+::::
+
+:::: {.event style="--accent: var(--ds-gold);"}
+::: {.event-text}
+### South West Analytics and Infrastructure in Healthcare (SWAIH) 2025
+
+[July 2025]{.chip} [Exeter]{.chip} [Workshop co-presenter]{.chip}
+
+::: {.placeholder}
+✍ PLACEHOLDER: notes on SWAIH 2025.
+:::
+:::
+
+::: {.photo-slot}
+::: {.placeholder}
+✍ PLACEHOLDER: photo<br>`community/assets/swaih-2025.jpg`
+:::
+:::
+::::
+
+:::: {.event style="--accent: var(--ds-rose);"}
+::: {.event-text}
+### 12th Simulation Workshop (SW25)
+
+[March/April 2025]{.chip} [Exeter]{.chip} [Poster]{.chip}
+
+::: {.placeholder}
+✍ PLACEHOLDER: notes on SW25.
+:::
+
+::: {.ext-links}
+[{{< fa image >}} Poster](../talks/sw25_vidigi/sw25.qmd){.btn-ext}
+[{{< fa globe >}} Workshop page](https://www.theorsociety.com/ORS/ORS/Events/2025/Simulation-Workshop/SW25-Main.aspx){.btn-ext}
+:::
+:::
+
+::: {.photo-slot}
+::: {.placeholder}
+✍ PLACEHOLDER: photo<br>`community/assets/sw25.jpg`
+:::
+:::
+::::
+
+:::: {.event .no-photo style="--accent: var(--ds-gold);"}
+::: {.event-text}
+### Edinburgh Winter School 2025: teaching programming to non-programmers
+
+[January 2025]{.chip} [Online]{.chip} [Attendee]{.chip}
+
+::: {.placeholder}
+✍ PLACEHOLDER: notes on the Edinburgh Winter School 2025.
+:::
+:::
+
+::::
+
+<!-- 2024 -->
+
+:::: {.event style="--accent: var(--ds-verdigris);"}
+::: {.event-text}
+### NHS-R/PySOC 2024
+
+[November 2024]{.chip} [Birmingham]{.chip} [Speaker: lightning talk]{.chip}
+
+::: {.placeholder}
+✍ PLACEHOLDER: notes on NHS-R/PySOC 2024.
+:::
+
+::: {.ext-links}
+[{{< fa person-chalkboard >}} Lightning talk](../talks/2411_nhsr/2411_nhsr.qmd){.btn-ext}
+:::
+:::
+
+::: {.photo-slot}
+::: {.placeholder}
+✍ PLACEHOLDER: photo<br>`community/assets/nhsr-pysoc-2024.jpg`
+:::
+:::
+::::
+
+<!-- No photo for this one: add a photo-slot and drop .no-photo if one turns up -->
+
+:::: {.event .no-photo style="--accent: var(--ds-heather);"}
+::: {.event-text}
+### HDRUK 2024
+
+[March 2024]{.chip} [Leeds]{.chip}
+
+::: {.placeholder}
+✍ PLACEHOLDER: notes on HDRUK 2024.
+:::
+:::
+::::
+
+:::: {.event .no-photo style="--accent: var(--ds-rose);"}
+::: {.event-text}
+### Edinburgh Winter School 2024: teaching programming to non-programmers
+
+[January 2024]{.chip} [Online]{.chip} [Attendee]{.chip}
+
+::: {.placeholder}
+✍ PLACEHOLDER: notes on the Edinburgh Winter School 2024.
+:::
+:::
+
+::::
+
+<!-- 2023 -->
+
+:::: {.event style="--accent: var(--ds-gold);"}
+::: {.event-text}
+### NHS-R/PySOC 2023
+
+[October 2023]{.chip} [Birmingham]{.chip} [Speaker: online pre-conference, the week before]{.chip}
+
+::: {.placeholder}
+✍ PLACEHOLDER: notes on NHS-R/PySOC 2023.
+:::
+
+::: {.ext-links}
+[{{< fa person-chalkboard >}} Talk](../talks/2310_nhsr/2310_nhsr.qmd){.btn-ext}
+:::
+:::
+
+::: {.photo-slot}
+::: {.placeholder}
+✍ PLACEHOLDER: photo<br>`community/assets/nhsr-pysoc-2023.jpg`
+:::
+:::
+::::
+
+:::: {.event style="--accent: var(--ds-rose);"}
+::: {.event-text}
+### South West Analytics and Infrastructure in Healthcare (SWAIH) 2023
+
+[July 2023]{.chip} [Exeter]{.chip}
+
+::: {.placeholder}
+✍ PLACEHOLDER: notes on SWAIH 2023.
+:::
+:::
+
+::: {.photo-slot}
+::: {.placeholder}
+✍ PLACEHOLDER: photo<br>`community/assets/swaih-2023.jpg`
+:::
+:::
+::::
+
+<!-- 2022 -->
+
+:::: {.event style="--accent: var(--ds-verdigris);"}
+::: {.event-text}
+### NHS-R 2022
+
+[November 2022]{.chip} [Birmingham]{.chip}
+
+::: {.placeholder}
+✍ PLACEHOLDER: notes on NHS-R 2022.
+:::
+:::
+
+::: {.photo-slot}
+::: {.placeholder}
+✍ PLACEHOLDER: photo<br>`community/assets/nhsr-2022.jpg`
+:::
+:::
+::::
+::::::
+
+:::::: {.showcase-footer}
+:::: {.ext-links}
+[{{< fa brands github >}} ReModel Club](https://github.com/ReModel-Club){.btn-ext style="--accent: var(--ds-heather);"}
+[{{< fa globe >}} The Atlas](https://atlas.hsma.co.uk/){.btn-ext style="--accent: var(--ds-gold);"}
+[{{< fa computer >}} HSMA](https://hsma.co.uk/){.btn-ext style="--accent: var(--ds-verdigris);"}
+::::
+::::::
