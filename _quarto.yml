@@ -22,16 +22,16 @@ website:
         menu:
         - href: projects/python-packages/index.qmd
           text: Python Packages
-        - href: projects/playgrounds/index.qmd
-          text: Playgrounds
-        - href: projects/games/index.qmd
-          text: Games
         - href: projects/quarto-extensions/index.qmd
           text: Quarto Extensions
         - href: projects/claude-code/index.qmd
-          text: Claude Code Skills and Projects
+          text: Claude Code Skills, Mods and Projects
+        - href: projects/playgrounds/index.qmd
+          text: Playgrounds
         - href: projects/web-design/index.qmd
           text: Web Design
+        - href: projects/games/index.qmd
+          text: Games
       - href: teaching/index.qmd
         text: Teaching
       - text: "Writing"

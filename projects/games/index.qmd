@@ -33,7 +33,7 @@ Games that help people get to grips with a technique by playing with it. There's
 ::::
 :::::
 
-Originally built for introducing people to reinforcement learning as part of the HSMA programme. Made in [Godot](https://godotengine.org/).
+Game concept by Dr Dan Chalk, game code by me.
 
 ```{=html}
 <figure class="browser">

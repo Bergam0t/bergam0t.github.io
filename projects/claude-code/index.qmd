@@ -1,5 +1,5 @@
 ---
-title: "Claude Code Skills and Projects"
+title: "Claude Code Skills, Mods and Projects"
 title-block-style: none
 page-layout: full
 toc: false
@@ -22,7 +22,7 @@ filters:
 :::::: {.showcase-hero .deco-panel}
 [/plugin marketplace add Bergam0t/...]{.hero-kicker}
 
-# Claude Code Skills and Projects {.hero-title .unnumbered .unlisted}
+# Claude Code Skills, Mods and Projects {.hero-title .unnumbered .unlisted}
 
 ::: {.placeholder}
 ✍ PLACEHOLDER: intro. One or two sentences on what these are and who they are for.
