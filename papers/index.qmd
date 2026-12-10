@@ -46,7 +46,7 @@ filters:
 
 <!-- ---------------------------------------------------------------- 01 -->
 
-:::::: {.ext-section .paper style="--accent: #0e7490;"}
+:::::: {.ext-section .paper style="--accent: var(--ds-verdigris);"}
 ::::: {.ext-header}
 [01]{.ext-num}
 
@@ -130,7 +130,7 @@ Animated visualisations of discrete event simulation (DES) models, which show en
 
 <!--
 :::: {.carousel-stage}
-::: {.splide-carousel interval="6000" preview="false" toggle-text-color="#0e7490"}
+::: {.splide-carousel interval="6000" preview="false" toggle-text-color="var(--ds-verdigris)"}
 ![Figure 1 · Rosser and Chalk (2026) · CC BY 4.0](assets/vidigi-fig-1.png){width="100%"}
 ![Figure 2 · Rosser and Chalk (2026) · CC BY 4.0](assets/vidigi-fig-2.png){width="100%"}
 ![Figure 3 · Rosser and Chalk (2026) · CC BY 4.0](assets/vidigi-fig-3.png){width="100%"}
@@ -194,8 +194,8 @@ Animated visualisations of discrete event simulation (DES) models, which show en
 
 :::::: {.showcase-footer}
 :::: {.ext-links}
-[{{< fa brands orcid >}} ORCID](https://orcid.org/0000-0002-9552-8988){.btn-ext style="--accent: #5b6372;"}
-[{{< fa brands github >}} vidigi](https://github.com/hsma-tools/vidigi){.btn-ext style="--accent: #0e7490;"}
+[{{< fa brands orcid >}} ORCID](https://orcid.org/0000-0002-9552-8988){.btn-ext style="--accent: var(--ds-text-muted);"}
+[{{< fa brands github >}} vidigi](https://github.com/hsma-tools/vidigi){.btn-ext style="--accent: var(--ds-verdigris);"}
 ::::
 
 [✍ PLACEHOLDER: optional sign-off.]{.placeholder}

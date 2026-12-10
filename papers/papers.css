@@ -5,10 +5,10 @@
    ========================================================================== */
 
 body.showcase {
-  --hero-1: #0e7490;
-  --hero-2: #4f46e5;
-  --hero-3: #d97706;
-  --hero-4: #e11d48;
+  --hero-1: var(--ds-verdigris);
+  --hero-2: var(--ds-heather);
+  --hero-3: var(--ds-copper);
+  --hero-4: var(--ds-rose);
 }
 
 /* --------------------------------------------------------------------------
@@ -63,7 +63,7 @@ body.showcase {
 }
 
 .authors a {
-  color: #4e7d0e; /* ORCID green, darkened for contrast */
+  color: #a6ce39; /* ORCID green, 8.6:1 on the page background */
   margin-left: 0.15rem;
 }
 
@@ -78,7 +78,7 @@ body.showcase {
 
 .abstract {
   border-left: 4px solid var(--accent);
-  background: #f7f8fa;
+  background: color-mix(in srgb, var(--accent) 8%, var(--ds-surface));
   border-radius: 0 12px 12px 0;
   padding: 1rem 1.25rem;
   line-height: 1.65;
@@ -137,9 +137,9 @@ body.showcase {
   display: grid;
   place-items: center;
   padding: 1rem;
-  border: 2px dashed #d9dde5;
+  border: 2px dashed var(--sc-line);
   border-radius: 12px;
-  background: repeating-linear-gradient(-45deg, #fafbfc 0 14px, #f3f4f7 14px 28px);
+  background: repeating-linear-gradient(-45deg, var(--ds-surface) 0 14px, var(--ds-bg) 14px 28px);
 }
 
 .figure-slots .placeholder {
@@ -187,7 +187,7 @@ body.showcase {
 
 .related a:hover,
 .related a:focus-visible {
-  background: color-mix(in srgb, var(--accent) 6%, white);
+  background: color-mix(in srgb, var(--accent) 8%, var(--ds-surface));
 }
 
 .related-title {
