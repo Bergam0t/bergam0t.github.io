@@ -18,7 +18,7 @@ filters:
   Adding a session: copy an <li>, then update the counts in the hero boxes.
 -->
 
-:::::: {.showcase-hero}
+:::::: {.showcase-hero .deco-panel}
 [HSMA Programme]{.hero-kicker}
 
 # Teaching {.hero-title .unnumbered .unlisted}

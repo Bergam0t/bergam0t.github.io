@@ -23,7 +23,7 @@ filters:
   ...), give the heading a new id, and add a hero box linking to it.
 -->
 
-:::::: {.showcase-hero}
+:::::: {.showcase-hero .deco-panel}
 [ORCID [0000-0002-9552-8988](https://orcid.org/0000-0002-9552-8988)]{.hero-kicker}
 
 # Papers {.hero-title .unnumbered .unlisted}

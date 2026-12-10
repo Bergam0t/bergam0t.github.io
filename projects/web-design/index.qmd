@@ -16,7 +16,7 @@ filters:
   `grep -n PLACEHOLDER projects/web-design/index.qmd` lists them all.
 -->
 
-:::::: {.showcase-hero}
+:::::: {.showcase-hero .deco-panel}
 [hsma.co.uk · atlas.hsma.co.uk]{.hero-kicker}
 
 # Web Design {.hero-title .unnumbered .unlisted}

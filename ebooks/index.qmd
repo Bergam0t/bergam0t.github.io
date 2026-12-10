@@ -15,7 +15,7 @@ css:
   Cover images are from https://hsma.co.uk/books, resized to 720px.
 -->
 
-:::::: {.showcase-hero}
+:::::: {.showcase-hero .deco-panel}
 [Free HSMA eBooks]{.hero-kicker}
 
 # eBooks {.hero-title .unnumbered .unlisted}

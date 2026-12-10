@@ -18,7 +18,7 @@ filters:
   `grep -n PLACEHOLDER projects/quarto-extensions/index.qmd` lists them all.
 -->
 
-:::::: {.showcase-hero}
+:::::: {.showcase-hero .deco-panel}
 [quarto add bergam0t/...]{.hero-kicker}
 
 # Quarto Extensions {.hero-title .unnumbered .unlisted}

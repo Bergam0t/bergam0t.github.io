@@ -79,54 +79,36 @@ span.placeholder {
 }
 
 /* --------------------------------------------------------------------------
-   Hero
+   Hero. The box itself (fill, frame, ornaments, title divider) is .deco-panel
+   in _theme/components.scss; this is the layout and the hero-only pieces.
    -------------------------------------------------------------------------- */
 
 .showcase-hero {
-  position: relative;
   margin: 1rem 0 3rem;
-  padding: 3rem 2.5rem 2.25rem;
-  border-radius: 22px;
-  background:
-    radial-gradient(circle at 8% 12%, color-mix(in srgb, var(--hero-1) 16%, transparent) 0, transparent 38%),
-    radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--hero-2) 14%, transparent) 0, transparent 40%),
-    radial-gradient(circle at 85% 95%, color-mix(in srgb, var(--hero-4) 12%, transparent) 0, transparent 40%),
-    radial-gradient(circle at 15% 100%, color-mix(in srgb, var(--hero-3) 12%, transparent) 0, transparent 40%),
-    radial-gradient(circle, var(--sc-dots) 1px, transparent 1.2px) 0 0 / 22px 22px,
-    var(--ds-surface);
-  border: 1px solid var(--sc-line);
 }
 
 .hero-kicker {
   display: inline-block;
   font-family: var(--bs-font-monospace, monospace);
   font-size: 0.85rem;
-  color: var(--sc-muted);
-  background: var(--ds-chrome);
-  border: 1px solid var(--sc-line);
-  border-radius: 999px;
+  color: var(--ds-gold);
+  background: var(--ds-on-accent);
   padding: 0.25rem 0.8rem;
   margin-bottom: 1rem;
 }
 
 .showcase-hero h1.hero-title {
-  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.05;
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  line-height: 1.1;
   margin: 0 0 1.25rem;
   border: none;
   display: inline-block;
-  padding-bottom: 0.08em;
-  background: linear-gradient(90deg, var(--hero-1), var(--hero-2) 40%, var(--hero-3) 70%, var(--hero-4));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 .showcase-hero .placeholder {
   max-width: 46rem;
-  background: #fff8dbee;
+  border-color: var(--ds-on-accent);
+  border-radius: 0;
 }
 
 .hero-boxes {
@@ -772,10 +754,6 @@ span.placeholder {
   .carousel-stage .splide__track {
     padding-left: 1.5rem !important;
     padding-right: 1.5rem !important;
-  }
-
-  .showcase-hero {
-    padding: 2rem 1.25rem 1.5rem;
   }
 
   .group-band {

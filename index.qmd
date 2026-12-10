@@ -43,9 +43,9 @@ about:
 
 ---
 
-:::{#hero-heading}
+:::{#hero-heading .deco-panel}
 
-Hi there - I'm Sammi! 🚵 🏸 🎷 👩‍💻
+[Hi there - I'm Sammi! [🚵 🏸 🎷 👩‍💻]{.deco-emoji}]{.deco-lede}
 
 I'm currently a trainer on the Health Service Modelling Associates (HSMA) Programme, teaching public sector analysts, clinicians and managers how to use and apply data science and operational research techniques. I was previously a data analyst, and later data scientist, in a mental health trust in the NHS.
 

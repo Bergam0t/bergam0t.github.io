@@ -292,6 +292,161 @@ pre.sourceCode {
 }
 
 // --------------------------------------------------------------------------
+// Deco panel: the standout box used by the home page intro and every showcase
+// page header. Gold fill, ink (--ds-on-accent) type and ornament, square
+// edges. ::before draws the double frame and stepped corners, ::after the
+// sunburst. Ornaments are masks, so their colour still comes from a token.
+// --------------------------------------------------------------------------
+
+// A stepped corner bracket, drawn top-left and mirrored by $matrix
+@function deco-corner($matrix) {
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg transform='matrix(#{$matrix})' fill='none' stroke='black'%3E%3Cpath stroke-width='2' d='M1 44V15H8V8H15V1H44'/%3E%3Cpath d='M6 44V20H13V13H20V6H44'/%3E%3Cpath fill='black' stroke='none' d='M5 1L9 5L5 9L1 5Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+$deco-line: linear-gradient(#000 0 0);
+
+// Outer line, inner line 4px in, then the four corners
+$deco-frame:
+  $deco-line left top / 100% 1px no-repeat,
+  $deco-line left bottom / 100% 1px no-repeat,
+  $deco-line left top / 1px 100% no-repeat,
+  $deco-line right top / 1px 100% no-repeat,
+  $deco-line left 4px top 4px / calc(100% - 8px) 1px no-repeat,
+  $deco-line left 4px bottom 4px / calc(100% - 8px) 1px no-repeat,
+  $deco-line left 4px top 4px / 1px calc(100% - 8px) no-repeat,
+  $deco-line right 4px top 4px / 1px calc(100% - 8px) no-repeat,
+  deco-corner("1 0 0 1 0 0") left 9px top 9px / 44px 44px no-repeat,
+  deco-corner("-1 0 0 1 44 0") right 9px top 9px / 44px 44px no-repeat,
+  deco-corner("1 0 0 -1 0 44") left 9px bottom 9px / 44px 44px no-repeat,
+  deco-corner("-1 0 0 -1 44 44") right 9px bottom 9px / 44px 44px no-repeat;
+
+.deco-panel {
+  position: relative;
+  isolation: isolate;
+  padding: 3rem 2.75rem 2.75rem;
+  border-radius: 0;
+  color: var(--ds-on-accent);
+  // The sheen only ever lightens, so the ink never loses contrast
+  background: linear-gradient(160deg,
+    color-mix(in srgb, var(--ds-gold) 78%, white),
+    var(--ds-gold) 55%);
+  box-shadow:
+    0 0 0 1px var(--ds-gold),
+    0 0 0 6px var(--ds-bg),
+    0 0 0 7px var(--ds-rule),
+    var(--ds-shadow);
+
+  // Showcase page tokens, re-pointed at ink
+  --sc-ink: var(--ds-on-accent);
+  --sc-muted: var(--ds-on-accent);
+  --sc-line: var(--ds-on-accent);
+}
+
+.deco-panel::before,
+.deco-panel::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.deco-panel::before {
+  inset: 8px;
+  background: var(--ds-on-accent);
+  -webkit-mask: $deco-frame;
+  mask: $deco-frame;
+}
+
+// Sunburst falling from the top centre
+.deco-panel::after {
+  inset: 13px;
+  background: repeating-conic-gradient(from 90deg at 50% 0,
+    var(--ds-on-accent) 0 3deg, transparent 3deg 11.25deg);
+  -webkit-mask: radial-gradient(ellipse 26rem 14rem at 50% 0, #000 15%, transparent 100%);
+  mask: radial-gradient(ellipse 26rem 14rem at 50% 0, #000 15%, transparent 100%);
+  opacity: 0.09;
+}
+
+// Content sits above both ornaments
+.deco-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+// Quarto wraps everything after a page's "# Title" in a <section> that copies
+// the heading's classes, so title rules below name h1.hero-title explicitly
+.deco-panel > :last-child,
+.deco-panel > section > :last-child {
+  margin-bottom: 0;
+}
+
+.deco-panel :is(h1.hero-title, .deco-lede) {
+  font-family: var(--ds-font-display);
+  color: var(--ds-on-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-shadow: none;
+}
+
+// Divider under the title: line, diamond, line
+$deco-divider:
+  $deco-line left center / calc(50% - 10px) 1px no-repeat,
+  $deco-line right center / calc(50% - 10px) 1px no-repeat,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z'/%3E%3C/svg%3E") center / 9px 9px no-repeat;
+
+.deco-panel :is(h1.hero-title, .deco-lede)::after {
+  content: "";
+  display: block;
+  width: 11rem;
+  max-width: 100%;
+  height: 9px;
+  margin-top: 0.6rem;
+  background: var(--ds-on-accent);
+  -webkit-mask: $deco-divider;
+  mask: $deco-divider;
+}
+
+.deco-panel a:not(.value-box) {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+
+.deco-panel a:not(.value-box):hover {
+  color: inherit;
+  text-decoration-color: currentColor;
+}
+
+// The site's pale gold focus ring would vanish on gold
+.deco-panel :focus-visible {
+  outline-color: var(--ds-on-accent);
+}
+
+.deco-panel li::marker {
+  content: "◆  ";
+  font-size: 0.7em;
+}
+
+.deco-panel code {
+  color: var(--ds-on-accent);
+  background-color: color-mix(in srgb, var(--ds-on-accent) 10%, transparent);
+}
+
+.deco-panel ::selection {
+  background: var(--ds-on-accent);
+  color: var(--ds-gold);
+}
+
+.deco-panel .value-box {
+  border-radius: 0;
+}
+
+@media (max-width: 575.98px) {
+  .deco-panel {
+    padding: 2.5rem 1.75rem 2.25rem;
+  }
+}
+
+// --------------------------------------------------------------------------
 // Home page (about: trestles)
 // --------------------------------------------------------------------------
 
@@ -308,6 +463,23 @@ pre.sourceCode {
 
 .quarto-about-trestles .about-image {
   box-shadow: 0 0 0 1px var(--ds-gold), 0 0 0 6px var(--ds-bg), 0 0 0 7px var(--ds-rule);
+}
+
+// Room for the panel's 7px outer ring
+.quarto-about-trestles .deco-panel {
+  margin: 0.5rem 7px 2rem;
+}
+
+.deco-panel .deco-lede {
+  display: block;
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  line-height: 1.4;
+}
+
+// The emoji wrap as one group, never one at a time
+.deco-lede .deco-emoji {
+  display: inline-block;
+  white-space: nowrap;
 }
 
 // --------------------------------------------------------------------------

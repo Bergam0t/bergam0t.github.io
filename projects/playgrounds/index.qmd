@@ -13,7 +13,7 @@ filters:
   - value-box
 ---
 
-:::::: {.showcase-hero}
+:::::: {.showcase-hero .deco-panel}
 [runs in your browser]{.hero-kicker}
 
 # Playgrounds {.hero-title .unnumbered .unlisted}

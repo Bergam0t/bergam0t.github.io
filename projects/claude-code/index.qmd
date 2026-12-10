@@ -19,7 +19,7 @@ filters:
   each repository's README.
 -->
 
-:::::: {.showcase-hero}
+:::::: {.showcase-hero .deco-panel}
 [/plugin marketplace add Bergam0t/...]{.hero-kicker}
 
 # Claude Code Skills and Projects {.hero-title .unnumbered .unlisted}

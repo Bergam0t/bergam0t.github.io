@@ -21,7 +21,7 @@ filters:
   runs when the site renders).
 -->
 
-:::::: {.showcase-hero}
+:::::: {.showcase-hero .deco-panel}
 [pip install vidigi lokigi stlitepack]{.hero-kicker}
 
 # Python Packages {.hero-title .unnumbered .unlisted}
