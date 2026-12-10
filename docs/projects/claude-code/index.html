@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.0">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Claude Code Skills and Projects – Sammi Rosser</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-1f6b49074e5d0829091baadfd4d4b39d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-8d6a1ea628226cb82a0294fff85f72f2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/value-box-styles-1.0.0/value-box.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/fontawesome6-1.2.0/latex-fontsize.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../showcase-common.css">
+<link rel="stylesheet" href="claude-code.css">
+</head>
+
+<body class="nav-fixed showcase quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Sammi Rosser</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-talks-and-posters" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Talks and Posters</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-talks-and-posters">    
+        <li>
+    <a class="dropdown-item" href="../../talks/2511_nhsrpycom/2511_nhsrpycom.html">
+ <span class="dropdown-text">RPySOC 2025 Keynote</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../talks/sw25_vidigi/sw25.html">
+ <span class="dropdown-text">OR Society Simulation Workshop 2025 Poster</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../talks/2411_nhsr/2411_nhsr.html">
+ <span class="dropdown-text">RPySOC 2024 Lightning Talk</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../talks/2402_dsnhs/2402_dsnhs.html">
+ <span class="dropdown-text">SWAIH Insight Talk</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../talks/2310_nhsr/2310_nhsr.html">
+ <span class="dropdown-text">RPySOC 2023 Plenary Talk</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Projects</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-projects">    
+        <li>
+    <a class="dropdown-item" href="../../projects/des_playground.html">
+ <span class="dropdown-text">The DES Playground</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/quarto-extensions/index.html">
+ <span class="dropdown-text">Quarto Extensions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/claude-code/index.html">
+ <span class="dropdown-text">Claude Code Skills and Projects</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Claude Code Skills and Projects</h1></header>
+
+<header id="title-block-header">
+
+
+</header>
+
+
+<!--
+  Every block marked PLACEHOLDER is text still to be written.
+  `grep -n PLACEHOLDER projects/claude-code/index.qmd` lists them all.
+  Command descriptions, section labels and stage notes are quoted from
+  each repository's README.
+-->
+<div class="showcase-hero">
+<p><span class="hero-kicker">/plugin marketplace add Bergam0t/…</span></p>
+<section id="claude-code-skills-and-projects" class="level1 hero-title unnumbered unlisted">
+<h1 class="hero-title unnumbered unlisted">Claude Code Skills and Projects</h1>
+<div class="placeholder">
+<p>✍ PLACEHOLDER: intro. One or two sentences on what these are and who they are for.</p>
+</div>
+<div class="value-box-row vb-row-grid hero-boxes" style="--vb-row-columns:3; --vb-row-gap:1rem; --vb-row-min-col:14rem; ">
+<a href="#kompreni" class="value-box " style="--vb-width:auto; --vb-min-height:150px; --vb-padding:1.1rem; --vb-bg:#4f46e5; "><i class="icon vb-bearing-left bi bi-chat-square-text" style="font-size:2.2em; "></i><div class="vb-content" style=""><div class="title" style="">01</div><div class="value" style="font-size:1.25rem; ">kompreni</div><div class="details" style="">
+<p><span class="chip">plugin</span> <span class="chip">mod</span></p>
+</div></div></a>
+<a href="#codebase-tutorial" class="value-box " style="--vb-width:auto; --vb-min-height:150px; --vb-padding:1.1rem; --vb-bg:#059669; "><i class="icon vb-bearing-left bi bi-journal-code" style="font-size:2.2em; "></i><div class="vb-content" style=""><div class="title" style="">02</div><div class="value" style="font-size:1.25rem; ">codebase-tutorial</div><div class="details" style="">
+<p><span class="chip">plugin</span> <span class="chip">quarto</span></p>
+</div></div></a>
+<a href="#animation-template" class="value-box " style="--vb-width:auto; --vb-min-height:150px; --vb-padding:1.1rem; --vb-bg:#ea580c; "><i class="icon vb-bearing-left bi bi-camera-reels" style="font-size:2.2em; "></i><div class="vb-content" style=""><div class="title" style="">03</div><div class="value" style="font-size:1.25rem; ">animation-template</div><div class="details" style="">
+<p><span class="chip">template</span> <span class="chip">skills</span></p>
+</div></div></a>
+</div>
+</section>
+</div>
+<!-- ======================================================================
+     Group 1: plugins
+     ====================================================================== -->
+<div class="group-band">
+<p><span class="group-range">01 — 02</span></p>
+<p><span class="placeholder">✍ PLACEHOLDER: heading and one line framing the two plugins: kompreni and codebase-tutorial.</span></p>
+</div>
+<!-- ---------------------------------------------------------------- 01 -->
+<div class="ext-section" style="--accent: #4f46e5;">
+<div class="ext-header">
+<p><span class="ext-num">01</span></p>
+<section id="kompreni" class="level2 ext-heading">
+<h2 class="anchored" data-anchor-id="kompreni">kompreni</h2>
+<p><span class="chip">plugin</span> <span class="chip">mod</span> <span class="chip">MIT</span></p>
+</section>
+<div class="ext-links">
+<p><a href="https://github.com/Bergam0t/kompreni-claude-code-skill" class="btn-ext"><i class="fa-brands fa-github" aria-label="github"></i> GitHub</a> <a href="https://sammirosser.com/kompreni-claude-code-skill/" class="btn-ext"><i class="fa-solid fa-globe" aria-label="globe"></i> Docs site</a> <a href="https://sammirosser.com/kompreni-claude-code-skill/compare.html" class="btn-ext" target="_blank"><i class="fa-solid fa-up-right-from-square" aria-label="up-right-from-square"></i> Examples</a></p>
+</div>
+</div>
+<div class="ext-body">
+<div class="ext-text">
+<div class="placeholder">
+<p>✍ PLACEHOLDER: what kompreni does and why. Understanding what an AI coding agent changed, rather than only reading its summary.</p>
+</div>
+<div class="terminal">
+  <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span>Claude Code</div>
+<pre><span class="p">› </span>/plugin marketplace add Bergam0t/kompreni-claude-code-skill
+<span class="p">› </span>/plugin install kompreni@kompreni
+
+<span class="c"># optional: buttons above the prompt box (a mod)</span>
+<span class="p">› </span>/plugin install kompreni-offer@kompreni</pre>
+</div>
+</div>
+<div class="ext-demo">
+<figure class="browser figure">
+  <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span><span class="address">github.com/Bergam0t/kompreni-claude-code-skill · examples/demo.gif</span></div>
+  <div class="browser-screen">
+    <img src="assets/demo.gif" alt="A tour of the three outputs for one real change: an explanation in the chat with evidence labels, a walkthrough document, its Before/After tabs with changed lines marked, and a code tour annotating every changed line" loading="lazy" class="figure-img">
+  </div>
+</figure>
+</div>
+</div>
+<p><span class="sub-heading">Quick start</span></p>
+<div class="cmd-grid">
+  <div class="cmd-card"><code>/kompreni:explain</code><div class="what">explain the changes in the chat</div></div>
+  <div class="cmd-card"><code>/kompreni:walkthrough</code><div class="what">write them up as a document to keep</div></div>
+  <div class="cmd-card"><code>/kompreni:walkthrough code=all</code><div class="what">a code tour: every changed line, annotated</div></div>
+  <div class="cmd-card"><code>/kompreni:recall file=src/app.py</code><div class="what">what earlier walkthroughs say about a file</div></div>
+  <div class="cmd-card"><code>/kompreni:seal</code><div class="what">after committing: point walkthroughs at the commit, add GitHub links</div></div>
+  <div class="cmd-card"><code>/kompreni:checkpoint</code><div class="what">skip what's changed so far: the next explanation starts here</div></div>
+</div>
+<p><span class="sub-heading">Compare the three outputs</span></p>
+<figure class="browser figure">
+  <div class="window-bar">
+    <span class="lights"><i></i><i></i><i></i></span>
+    <span class="address"><a id="kompreni-address" href="https://sammirosser.com/kompreni-claude-code-skill/compare.html" target="_blank">sammirosser.com/kompreni-claude-code-skill/compare.html</a></span>
+  </div>
+  <div class="browser-screen">
+    <iframe id="kompreni-frame" src="https://sammirosser.com/kompreni-claude-code-skill/compare.html" title="kompreni: the three outputs side by side, on one real change" loading="lazy"></iframe>
+  </div>
+</figure>
+<div class="browser-tabs" role="group" aria-label="Show one output">
+  <button type="button" class="chip" data-anchor="" aria-pressed="true">compare.html</button>
+  <button type="button" class="chip" data-anchor="explain" aria-pressed="false">#explain</button>
+  <button type="button" class="chip" data-anchor="walkthrough" aria-pressed="false">#walkthrough</button>
+  <button type="button" class="chip" data-anchor="code-tour" aria-pressed="false">#code-tour</button>
+</div>
+<div class="mod-card">
+  <img src="assets/row.png" alt="The kompreni-offer buttons above the Claude Code prompt box: depth and level pickers, and Explain, Walkthrough, Code tour and Dismiss buttons" loading="lazy">
+  <div>
+    <div class="mod-label">/plugin install kompreni-offer@kompreni</div>
+    <div class="placeholder">✍ PLACEHOLDER: what the kompreni-offer mod adds.</div>
+    <a class="btn-ext" href="https://sammirosser.com/kompreni-claude-code-skill/mod.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i> The mod</a>
+  </div>
+</div>
+</div>
+<!-- ---------------------------------------------------------------- 02 -->
+<div class="ext-section" style="--accent: #059669;">
+<div class="ext-header">
+<p><span class="ext-num">02</span></p>
+<section id="codebase-tutorial" class="level2 ext-heading">
+<h2 class="anchored" data-anchor-id="codebase-tutorial">codebase-tutorial</h2>
+<p><span class="chip">plugin</span> <span class="chip">3 skills</span> <span class="chip">10 agents</span> <span class="chip">MIT</span></p>
+</section>
+<div class="ext-links">
+<p><a href="https://github.com/Bergam0t/tutorial-codebase-knowledge-claude-code-skill" class="btn-ext"><i class="fa-brands fa-github" aria-label="github"></i> GitHub</a> <a href="https://github.com/The-Pocket/PocketFlow-Tutorial-Codebase-Knowledge" class="btn-ext"><i class="fa-solid fa-code-branch" aria-label="code-branch"></i> Original project</a></p>
+</div>
+</div>
+<div class="ext-body">
+<div class="ext-text">
+<div class="placeholder">
+<p>✍ PLACEHOLDER: what codebase-tutorial does and who it’s for.</p>
+</div>
+<div class="credit">
+  <div class="credit-label">Based on</div>
+  <div class="credit-source">
+    <a href="https://github.com/The-Pocket/PocketFlow-Tutorial-Codebase-Knowledge">AI Codebase Knowledge Builder</a>
+    (PocketFlow Tutorial-Codebase-Knowledge) · Zachary Huang / The Pocket · MIT
+  </div>
+  <div class="placeholder">✍ PLACEHOLDER: attribution to the original author, and what this version changes.</div>
+</div>
+
+<div class="terminal">
+  <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span>Claude Code</div>
+<pre><span class="p">› </span>/plugin marketplace add Bergam0t/tutorial-codebase-knowledge-claude-code-skill
+<span class="p">› </span>/plugin install codebase-tutorial@bergam0t
+
+<span class="p">› </span>/codebase-tutorial:write .
+
+<span class="c"># A website for experienced developers, with a 1980s theme</span>
+<span class="p">› </span>/codebase-tutorial:write . format=website audience=intermediate theme=1980s
+
+<span class="c"># Document a GitHub repository without cloning it yourself</span>
+<span class="p">› </span>/codebase-tutorial:write https://github.com/owner/repo</pre>
+</div>
+</div>
+<div class="ext-demo">
+<div class="pipeline" role="img" aria-label="The codebase-tutorial agent pipeline: tutorial-analyst writes the outline; evidence-gatherer and plain-planner run for advanced and stakeholder audiences; chapter writers and plain writers run in parallel; three read-only critics check the result; tutorial-reviewer applies fixes and renders a Quarto book or website.">
+  <div class="pl-caption">
+    <span>orchestrator</span><code>/codebase-tutorial:write</code>
+    <span style="margin-left:auto">skills</span>
+    <span class="chip">write</span><span class="chip">add-audience</span><span class="chip">update</span>
+  </div>
+
+  <div class="pl-row">
+    <div class="pl-node optional"><span class="name">tutorial-site-surveyor</span><span class="out">site-profile.yaml</span><span class="when">integration mode</span></div>
+    <div class="pl-node main"><span class="name">tutorial-analyst</span><span class="out">outline.yaml</span></div>
+  </div>
+  <div class="pl-arrow"></div>
+
+  <div class="pl-row">
+    <div class="pl-node optional"><span class="name">tutorial-evidence-gatherer</span><span class="out">evidence.yaml</span><span class="when">advanced / stakeholder only</span></div>
+    <div class="pl-node optional"><span class="name">tutorial-plain-planner</span><span class="out">plain-outline.yaml</span><span class="when">stakeholder only</span></div>
+  </div>
+  <div class="pl-arrow"></div>
+
+  <div class="pl-row">
+    <div class="pl-node main fan"><span class="times">× N</span><span class="name">tutorial-chapter-writer</span><span class="out">01_*.qmd … NN_*.qmd</span><span class="when">parallel</span></div>
+    <div class="pl-node optional fan"><span class="times">× pages</span><span class="name">tutorial-plain-writer</span><span class="out">question-led, zero-code pages</span></div>
+  </div>
+  <div class="pl-arrow"></div>
+
+  <div class="pl-row pl-group">
+    <span class="group-label">parallel, read-only</span>
+    <div class="pl-node"><span class="name">critic-clarity</span></div>
+    <div class="pl-node"><span class="name">critic-code</span></div>
+    <div class="pl-node"><span class="name">critic-accuracy</span></div>
+  </div>
+  <div class="pl-arrow"></div>
+
+  <div class="pl-row">
+    <div class="pl-node main"><span class="name">tutorial-reviewer</span><span class="out">applies fixes, runs the checkers, quarto render</span></div>
+  </div>
+  <div class="pl-arrow"></div>
+
+  <div class="pl-row">
+    <span class="pl-output"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Quarto book / website</span>
+  </div>
+</div>
+</div>
+</div>
+<p><span class="sub-heading">Audience presets</span></p>
+<div class="ext-body">
+<div class="ext-text">
+<div class="audiences">
+  <div class="audience-family">
+    <div class="family-name">Reading levels</div>
+    <span class="chip">beginner</span><span class="chip">intermediate</span>
+  </div>
+  <div class="audience-family">
+    <div class="family-name">Advanced presets</div>
+    <span class="chip">advanced-contributor</span><span class="chip">advanced-architect</span><span class="chip">advanced-user</span>
+  </div>
+  <div class="audience-family">
+    <div class="family-name">Stakeholder presets (no code)</div>
+    <span class="chip">stakeholder-decision-maker</span><span class="chip">stakeholder-domain-expert</span><span class="chip">stakeholder-product-owner</span><span class="chip">stakeholder-public</span>
+  </div>
+  <div class="audience-family">
+    <div class="family-name">or free text describing the reader</div>
+    <span class="chip">audience="data scientists new to async Python"</span>
+  </div>
+</div>
+</div>
+<div class="ext-demo">
+<figure class="browser is-empty figure">
+  <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span><span class="address">example tutorial</span></div>
+  <div class="browser-screen">
+    <div class="placeholder">✍ PLACEHOLDER: link to or embed an example generated tutorial.</div>
+  </div>
+</figure>
+</div>
+</div>
+</div>
+<!-- ======================================================================
+     Group 2: project templates
+     ====================================================================== -->
+<div class="group-band">
+<p><span class="group-range">03</span></p>
+<p><span class="placeholder">✍ PLACEHOLDER: heading and one line framing project templates that ship with Claude Code skills.</span></p>
+</div>
+<!-- ---------------------------------------------------------------- 03 -->
+<div class="ext-section flip" style="--accent: #ea580c;">
+<div class="ext-header">
+<p><span class="ext-num">03</span></p>
+<section id="animation-template" class="level2 ext-heading">
+<h2 class="anchored" data-anchor-id="animation-template">animation-template</h2>
+<p><span class="chip">template</span> <span class="chip">Claude Code skills</span> <span class="chip">MIT</span></p>
+</section>
+<div class="ext-links">
+<p><a href="https://github.com/hsma-tools/animation-template" class="btn-ext"><i class="fa-brands fa-github" aria-label="github"></i> GitHub</a> <a href="https://hsma-tools.github.io/animation-template/" class="btn-ext"><i class="fa-solid fa-globe" aria-label="globe"></i> Docs site</a> <a href="https://codespaces.new/hsma-tools/animation-template?quickstart=1" class="btn-ext" target="_blank"><i class="fa-solid fa-laptop-code" aria-label="laptop-code"></i> Open in Codespaces</a></p>
+</div>
+</div>
+<div class="ext-body">
+<div class="ext-text">
+<div class="placeholder">
+<p>✍ PLACEHOLDER: what animation-template is for.</p>
+</div>
+<div class="credit">
+  <div class="credit-label">Based on</div>
+  <div class="credit-source">
+    <a href="https://substack.hadley.nz/p/what-is-slop">What is slop?</a> · Hadley Wickham
+  </div>
+  <div class="placeholder">✍ PLACEHOLDER: attribution to the blog post this workflow is based on.</div>
+</div>
+
+<div class="terminal">
+  <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span>Terminal</div>
+<pre><span class="c"># once</span>
+<span class="p">$ </span>npm install
+<span class="c"># once: word timing (a local Whisper)</span>
+<span class="p">$ </span>npm run setup:align
+<span class="c"># the preview at http://localhost:5173, and /record.html</span>
+<span class="p">$ </span>npm run dev
+<span class="c"># the video and its subtitles, in out/</span>
+<span class="p">$ </span>npm run render</pre>
+</div>
+</div>
+<div class="ext-demo">
+<figure class="video-frame figure">
+  <div class="video-screen">
+    <span class="play"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+    <div class="placeholder">✍ PLACEHOLDER: rendered example video (an MP4, or a YouTube link for the video shortcode).</div>
+  </div>
+  <figcaption class="video-bar">
+    <span>0:00</span><span class="track"></span><span>16:9 · 9:16 · subtitles</span>
+  </figcaption>
+</figure>
+</div>
+</div>
+<p><span class="sub-heading">How it works, in short</span></p>
+<ol class="stages" aria-label="The five stages, with a human review between each">
+  <li class="stage">
+    <div class="stage-icon"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></div>
+    <div class="stage-name">Script</div>
+    <code>/script</code>
+    <div class="stage-what">split into clips, one recorded take each, with <code>[[cue]]</code> markers</div>
+  </li>
+  <li class="stage">
+    <div class="stage-icon"><i class="fa-solid fa-table-cells" aria-hidden="true"></i></div>
+    <div class="stage-name">Storyboard</div>
+    <code>/storyboard</code>
+    <div class="stage-what">what appears at each cue, played as an animatic</div>
+  </li>
+  <li class="stage">
+    <div class="stage-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+    <div class="stage-name">Scenes</div>
+    <code>/build-scenes</code>
+    <div class="stage-what">checked in every brand</div>
+  </li>
+  <li class="stage">
+    <div class="stage-icon"><i class="fa-solid fa-microphone" aria-hidden="true"></i></div>
+    <div class="stage-name">Recording</div>
+    <code>/record.html</code>
+    <div class="stage-what">each take is timed word by word</div>
+  </li>
+  <li class="stage">
+    <div class="stage-icon"><i class="fa-solid fa-clapperboard" aria-hidden="true"></i></div>
+    <div class="stage-name">Render</div>
+    <code>npm run render</code>
+    <div class="stage-what">an MP4 with subtitles</div>
+  </li>
+</ol>
+<div class="stages-legend">
+  <span><span class="review-dot"><i class="fa-solid fa-user-check" aria-hidden="true"></i></span>a human review at each stage</span>
+  <span><span class="chip">/ai-credit</span> before sharing</span>
+</div>
+</div>
+<div class="showcase-footer">
+<div class="ext-links">
+<p><a href="https://github.com/Bergam0t/kompreni-claude-code-skill" class="btn-ext" style="--accent: #4f46e5;"><i class="fa-brands fa-github" aria-label="github"></i> kompreni</a> <a href="https://github.com/Bergam0t/tutorial-codebase-knowledge-claude-code-skill" class="btn-ext" style="--accent: #059669;"><i class="fa-brands fa-github" aria-label="github"></i> codebase-tutorial</a> <a href="https://github.com/hsma-tools/animation-template" class="btn-ext" style="--accent: #ea580c;"><i class="fa-brands fa-github" aria-label="github"></i> animation-template</a></p>
+</div>
+<div class="ext-links">
+<p><a href="https://github.com/The-Pocket/PocketFlow-Tutorial-Codebase-Knowledge" class="btn-ext" style="--accent: #5b6372;"><i class="fa-solid fa-code-branch" aria-label="code-branch"></i> PocketFlow Tutorial-Codebase-Knowledge</a> <a href="https://substack.hadley.nz/p/what-is-slop" class="btn-ext" style="--accent: #5b6372;"><i class="fa-solid fa-newspaper" aria-label="newspaper"></i> What is slop?</a></p>
+</div>
+<p><span class="placeholder">✍ PLACEHOLDER: optional sign-off.</span></p>
+</div>
+<script>
+// Point the kompreni compare frame at one output. A query string forces a
+// full load, so the page opens the matching tab itself.
+(function () {
+  var frame = document.getElementById("kompreni-frame");
+  var address = document.getElementById("kompreni-address");
+  if (!frame) return;
+  var base = "https://sammirosser.com/kompreni-claude-code-skill/compare.html";
+  var buttons = document.querySelectorAll(".browser-tabs button[data-anchor]");
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var anchor = button.getAttribute("data-anchor");
+      var url = anchor ? base + "?show=" + anchor + "#" + anchor : base;
+      frame.src = url;
+      address.href = anchor ? base + "#" + anchor : base;
+      address.textContent = address.href.replace("https://", "");
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === button ? "true" : "false"); });
+    });
+  });
+})();
+</script>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

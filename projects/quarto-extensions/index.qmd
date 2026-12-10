@@ -5,7 +5,9 @@ page-layout: full
 toc: false
 code-overflow: wrap
 body-classes: showcase
-css: showcase.css
+css:
+  - ../showcase-common.css
+  - showcase.css
 filters:
   - value-box
   - splide-carousel

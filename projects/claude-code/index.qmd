@@ -1,0 +1,439 @@
+---
+title: "Claude Code Skills and Projects"
+title-block-style: none
+page-layout: full
+toc: false
+code-overflow: wrap
+body-classes: showcase
+css:
+  - ../showcase-common.css
+  - claude-code.css
+filters:
+  - value-box
+---
+
+<!--
+  Every block marked PLACEHOLDER is text still to be written.
+  `grep -n PLACEHOLDER projects/claude-code/index.qmd` lists them all.
+  Command descriptions, section labels and stage notes are quoted from
+  each repository's README.
+-->
+
+:::::: {.showcase-hero}
+[/plugin marketplace add Bergam0t/...]{.hero-kicker}
+
+# Claude Code Skills and Projects {.hero-title .unnumbered .unlisted}
+
+::: {.placeholder}
+✍ PLACEHOLDER: intro. One or two sentences on what these are and who they are for.
+:::
+
+::::: {.value-box-row .hero-boxes columns="3" gap="1rem" min-column-width="14rem" width="auto" min-height="150px" padding="1.1rem" value-font-size="1.25rem"}
+::: {.value-box title="01" value="kompreni" icon="bi-chat-square-text" icon-size="2.2em" color="#4f46e5" href="#kompreni"}
+[plugin]{.chip} [mod]{.chip}
+:::
+
+::: {.value-box title="02" value="codebase-tutorial" icon="bi-journal-code" icon-size="2.2em" color="#059669" href="#codebase-tutorial"}
+[plugin]{.chip} [quarto]{.chip}
+:::
+
+::: {.value-box title="03" value="animation-template" icon="bi-camera-reels" icon-size="2.2em" color="#ea580c" href="#animation-template"}
+[template]{.chip} [skills]{.chip}
+:::
+:::::
+::::::
+
+<!-- ======================================================================
+     Group 1: plugins
+     ====================================================================== -->
+
+::: {.group-band}
+[01 — 02]{.group-range}
+
+[✍ PLACEHOLDER: heading and one line framing the two plugins: kompreni and codebase-tutorial.]{.placeholder}
+:::
+
+<!-- ---------------------------------------------------------------- 01 -->
+
+:::::: {.ext-section style="--accent: #4f46e5;"}
+::::: {.ext-header}
+[01]{.ext-num}
+
+:::: {.ext-heading}
+## kompreni {#kompreni}
+
+[plugin]{.chip} [mod]{.chip} [MIT]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa brands github >}} GitHub](https://github.com/Bergam0t/kompreni-claude-code-skill){.btn-ext}
+[{{< fa globe >}} Docs site](https://sammirosser.com/kompreni-claude-code-skill/){.btn-ext}
+[{{< fa up-right-from-square >}} Examples](https://sammirosser.com/kompreni-claude-code-skill/compare.html){.btn-ext target="_blank"}
+::::
+:::::
+
+::::: {.ext-body}
+:::: {.ext-text}
+::: {.placeholder}
+✍ PLACEHOLDER: what kompreni does and why. Understanding what an AI coding agent changed, rather than only reading its summary.
+:::
+
+```{=html}
+<div class="terminal">
+  <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span>Claude Code</div>
+<pre><span class="p">› </span>/plugin marketplace add Bergam0t/kompreni-claude-code-skill
+<span class="p">› </span>/plugin install kompreni@kompreni
+
+<span class="c"># optional: buttons above the prompt box (a mod)</span>
+<span class="p">› </span>/plugin install kompreni-offer@kompreni</pre>
+</div>
+```
+::::
+
+:::: {.ext-demo}
+```{=html}
+<figure class="browser">
+  <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span><span class="address">github.com/Bergam0t/kompreni-claude-code-skill · examples/demo.gif</span></div>
+  <div class="browser-screen">
+    <img src="assets/demo.gif" alt="A tour of the three outputs for one real change: an explanation in the chat with evidence labels, a walkthrough document, its Before/After tabs with changed lines marked, and a code tour annotating every changed line" loading="lazy">
+  </div>
+</figure>
+```
+::::
+:::::
+
+[Quick start]{.sub-heading}
+
+```{=html}
+<div class="cmd-grid">
+  <div class="cmd-card"><code>/kompreni:explain</code><div class="what">explain the changes in the chat</div></div>
+  <div class="cmd-card"><code>/kompreni:walkthrough</code><div class="what">write them up as a document to keep</div></div>
+  <div class="cmd-card"><code>/kompreni:walkthrough code=all</code><div class="what">a code tour: every changed line, annotated</div></div>
+  <div class="cmd-card"><code>/kompreni:recall file=src/app.py</code><div class="what">what earlier walkthroughs say about a file</div></div>
+  <div class="cmd-card"><code>/kompreni:seal</code><div class="what">after committing: point walkthroughs at the commit, add GitHub links</div></div>
+  <div class="cmd-card"><code>/kompreni:checkpoint</code><div class="what">skip what's changed so far: the next explanation starts here</div></div>
+</div>
+```
+
+[Compare the three outputs]{.sub-heading}
+
+```{=html}
+<figure class="browser">
+  <div class="window-bar">
+    <span class="lights"><i></i><i></i><i></i></span>
+    <span class="address"><a id="kompreni-address" href="https://sammirosser.com/kompreni-claude-code-skill/compare.html" target="_blank">sammirosser.com/kompreni-claude-code-skill/compare.html</a></span>
+  </div>
+  <div class="browser-screen">
+    <iframe id="kompreni-frame" src="https://sammirosser.com/kompreni-claude-code-skill/compare.html" title="kompreni: the three outputs side by side, on one real change" loading="lazy"></iframe>
+  </div>
+</figure>
+<div class="browser-tabs" role="group" aria-label="Show one output">
+  <button type="button" class="chip" data-anchor="" aria-pressed="true">compare.html</button>
+  <button type="button" class="chip" data-anchor="explain" aria-pressed="false">#explain</button>
+  <button type="button" class="chip" data-anchor="walkthrough" aria-pressed="false">#walkthrough</button>
+  <button type="button" class="chip" data-anchor="code-tour" aria-pressed="false">#code-tour</button>
+</div>
+```
+
+```{=html}
+<div class="mod-card">
+  <img src="assets/row.png" alt="The kompreni-offer buttons above the Claude Code prompt box: depth and level pickers, and Explain, Walkthrough, Code tour and Dismiss buttons" loading="lazy">
+  <div>
+    <div class="mod-label">/plugin install kompreni-offer@kompreni</div>
+    <div class="placeholder">✍ PLACEHOLDER: what the kompreni-offer mod adds.</div>
+    <a class="btn-ext" href="https://sammirosser.com/kompreni-claude-code-skill/mod.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i> The mod</a>
+  </div>
+</div>
+```
+::::::
+
+<!-- ---------------------------------------------------------------- 02 -->
+
+:::::: {.ext-section style="--accent: #059669;"}
+::::: {.ext-header}
+[02]{.ext-num}
+
+:::: {.ext-heading}
+## codebase-tutorial {#codebase-tutorial}
+
+[plugin]{.chip} [3 skills]{.chip} [10 agents]{.chip} [MIT]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa brands github >}} GitHub](https://github.com/Bergam0t/tutorial-codebase-knowledge-claude-code-skill){.btn-ext}
+[{{< fa code-branch >}} Original project](https://github.com/The-Pocket/PocketFlow-Tutorial-Codebase-Knowledge){.btn-ext}
+::::
+:::::
+
+::::: {.ext-body}
+:::: {.ext-text}
+::: {.placeholder}
+✍ PLACEHOLDER: what codebase-tutorial does and who it's for.
+:::
+
+```{=html}
+<div class="credit">
+  <div class="credit-label">Based on</div>
+  <div class="credit-source">
+    <a href="https://github.com/The-Pocket/PocketFlow-Tutorial-Codebase-Knowledge">AI Codebase Knowledge Builder</a>
+    (PocketFlow Tutorial-Codebase-Knowledge) · Zachary Huang / The Pocket · MIT
+  </div>
+  <div class="placeholder">✍ PLACEHOLDER: attribution to the original author, and what this version changes.</div>
+</div>
+
+<div class="terminal">
+  <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span>Claude Code</div>
+<pre><span class="p">› </span>/plugin marketplace add Bergam0t/tutorial-codebase-knowledge-claude-code-skill
+<span class="p">› </span>/plugin install codebase-tutorial@bergam0t
+
+<span class="p">› </span>/codebase-tutorial:write .
+
+<span class="c"># A website for experienced developers, with a 1980s theme</span>
+<span class="p">› </span>/codebase-tutorial:write . format=website audience=intermediate theme=1980s
+
+<span class="c"># Document a GitHub repository without cloning it yourself</span>
+<span class="p">› </span>/codebase-tutorial:write https://github.com/owner/repo</pre>
+</div>
+```
+::::
+
+:::: {.ext-demo}
+```{=html}
+<div class="pipeline" role="img" aria-label="The codebase-tutorial agent pipeline: tutorial-analyst writes the outline; evidence-gatherer and plain-planner run for advanced and stakeholder audiences; chapter writers and plain writers run in parallel; three read-only critics check the result; tutorial-reviewer applies fixes and renders a Quarto book or website.">
+  <div class="pl-caption">
+    <span>orchestrator</span><code>/codebase-tutorial:write</code>
+    <span style="margin-left:auto">skills</span>
+    <span class="chip">write</span><span class="chip">add-audience</span><span class="chip">update</span>
+  </div>
+
+  <div class="pl-row">
+    <div class="pl-node optional"><span class="name">tutorial-site-surveyor</span><span class="out">site-profile.yaml</span><span class="when">integration mode</span></div>
+    <div class="pl-node main"><span class="name">tutorial-analyst</span><span class="out">outline.yaml</span></div>
+  </div>
+  <div class="pl-arrow"></div>
+
+  <div class="pl-row">
+    <div class="pl-node optional"><span class="name">tutorial-evidence-gatherer</span><span class="out">evidence.yaml</span><span class="when">advanced / stakeholder only</span></div>
+    <div class="pl-node optional"><span class="name">tutorial-plain-planner</span><span class="out">plain-outline.yaml</span><span class="when">stakeholder only</span></div>
+  </div>
+  <div class="pl-arrow"></div>
+
+  <div class="pl-row">
+    <div class="pl-node main fan"><span class="times">× N</span><span class="name">tutorial-chapter-writer</span><span class="out">01_*.qmd … NN_*.qmd</span><span class="when">parallel</span></div>
+    <div class="pl-node optional fan"><span class="times">× pages</span><span class="name">tutorial-plain-writer</span><span class="out">question-led, zero-code pages</span></div>
+  </div>
+  <div class="pl-arrow"></div>
+
+  <div class="pl-row pl-group">
+    <span class="group-label">parallel, read-only</span>
+    <div class="pl-node"><span class="name">critic-clarity</span></div>
+    <div class="pl-node"><span class="name">critic-code</span></div>
+    <div class="pl-node"><span class="name">critic-accuracy</span></div>
+  </div>
+  <div class="pl-arrow"></div>
+
+  <div class="pl-row">
+    <div class="pl-node main"><span class="name">tutorial-reviewer</span><span class="out">applies fixes, runs the checkers, quarto render</span></div>
+  </div>
+  <div class="pl-arrow"></div>
+
+  <div class="pl-row">
+    <span class="pl-output"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Quarto book / website</span>
+  </div>
+</div>
+```
+::::
+:::::
+
+[Audience presets]{.sub-heading}
+
+::::: {.ext-body}
+:::: {.ext-text}
+```{=html}
+<div class="audiences">
+  <div class="audience-family">
+    <div class="family-name">Reading levels</div>
+    <span class="chip">beginner</span><span class="chip">intermediate</span>
+  </div>
+  <div class="audience-family">
+    <div class="family-name">Advanced presets</div>
+    <span class="chip">advanced-contributor</span><span class="chip">advanced-architect</span><span class="chip">advanced-user</span>
+  </div>
+  <div class="audience-family">
+    <div class="family-name">Stakeholder presets (no code)</div>
+    <span class="chip">stakeholder-decision-maker</span><span class="chip">stakeholder-domain-expert</span><span class="chip">stakeholder-product-owner</span><span class="chip">stakeholder-public</span>
+  </div>
+  <div class="audience-family">
+    <div class="family-name">or free text describing the reader</div>
+    <span class="chip">audience="data scientists new to async Python"</span>
+  </div>
+</div>
+```
+::::
+
+:::: {.ext-demo}
+```{=html}
+<figure class="browser is-empty">
+  <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span><span class="address">example tutorial</span></div>
+  <div class="browser-screen">
+    <div class="placeholder">✍ PLACEHOLDER: link to or embed an example generated tutorial.</div>
+  </div>
+</figure>
+```
+::::
+:::::
+::::::
+
+<!-- ======================================================================
+     Group 2: project templates
+     ====================================================================== -->
+
+::: {.group-band}
+[03]{.group-range}
+
+[✍ PLACEHOLDER: heading and one line framing project templates that ship with Claude Code skills.]{.placeholder}
+:::
+
+<!-- ---------------------------------------------------------------- 03 -->
+
+:::::: {.ext-section .flip style="--accent: #ea580c;"}
+::::: {.ext-header}
+[03]{.ext-num}
+
+:::: {.ext-heading}
+## animation-template {#animation-template}
+
+[template]{.chip} [Claude Code skills]{.chip} [MIT]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa brands github >}} GitHub](https://github.com/hsma-tools/animation-template){.btn-ext}
+[{{< fa globe >}} Docs site](https://hsma-tools.github.io/animation-template/){.btn-ext}
+[{{< fa laptop-code >}} Open in Codespaces](https://codespaces.new/hsma-tools/animation-template?quickstart=1){.btn-ext target="_blank"}
+::::
+:::::
+
+::::: {.ext-body}
+:::: {.ext-text}
+::: {.placeholder}
+✍ PLACEHOLDER: what animation-template is for.
+:::
+
+```{=html}
+<div class="credit">
+  <div class="credit-label">Based on</div>
+  <div class="credit-source">
+    <a href="https://substack.hadley.nz/p/what-is-slop">What is slop?</a> · Hadley Wickham
+  </div>
+  <div class="placeholder">✍ PLACEHOLDER: attribution to the blog post this workflow is based on.</div>
+</div>
+
+<div class="terminal">
+  <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span>Terminal</div>
+<pre><span class="c"># once</span>
+<span class="p">$ </span>npm install
+<span class="c"># once: word timing (a local Whisper)</span>
+<span class="p">$ </span>npm run setup:align
+<span class="c"># the preview at http://localhost:5173, and /record.html</span>
+<span class="p">$ </span>npm run dev
+<span class="c"># the video and its subtitles, in out/</span>
+<span class="p">$ </span>npm run render</pre>
+</div>
+```
+::::
+
+:::: {.ext-demo}
+```{=html}
+<figure class="video-frame">
+  <div class="video-screen">
+    <span class="play"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+    <div class="placeholder">✍ PLACEHOLDER: rendered example video (an MP4, or a YouTube link for the video shortcode).</div>
+  </div>
+  <figcaption class="video-bar">
+    <span>0:00</span><span class="track"></span><span>16:9 · 9:16 · subtitles</span>
+  </figcaption>
+</figure>
+```
+::::
+:::::
+
+[How it works, in short]{.sub-heading}
+
+```{=html}
+<ol class="stages" aria-label="The five stages, with a human review between each">
+  <li class="stage">
+    <div class="stage-icon"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></div>
+    <div class="stage-name">Script</div>
+    <code>/script</code>
+    <div class="stage-what">split into clips, one recorded take each, with <code>[[cue]]</code> markers</div>
+  </li>
+  <li class="stage">
+    <div class="stage-icon"><i class="fa-solid fa-table-cells" aria-hidden="true"></i></div>
+    <div class="stage-name">Storyboard</div>
+    <code>/storyboard</code>
+    <div class="stage-what">what appears at each cue, played as an animatic</div>
+  </li>
+  <li class="stage">
+    <div class="stage-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+    <div class="stage-name">Scenes</div>
+    <code>/build-scenes</code>
+    <div class="stage-what">checked in every brand</div>
+  </li>
+  <li class="stage">
+    <div class="stage-icon"><i class="fa-solid fa-microphone" aria-hidden="true"></i></div>
+    <div class="stage-name">Recording</div>
+    <code>/record.html</code>
+    <div class="stage-what">each take is timed word by word</div>
+  </li>
+  <li class="stage">
+    <div class="stage-icon"><i class="fa-solid fa-clapperboard" aria-hidden="true"></i></div>
+    <div class="stage-name">Render</div>
+    <code>npm run render</code>
+    <div class="stage-what">an MP4 with subtitles</div>
+  </li>
+</ol>
+<div class="stages-legend">
+  <span><span class="review-dot"><i class="fa-solid fa-user-check" aria-hidden="true"></i></span>a human review at each stage</span>
+  <span><span class="chip">/ai-credit</span> before sharing</span>
+</div>
+```
+::::::
+
+::::: {.showcase-footer}
+:::: {.ext-links}
+[{{< fa brands github >}} kompreni](https://github.com/Bergam0t/kompreni-claude-code-skill){.btn-ext style="--accent: #4f46e5;"}
+[{{< fa brands github >}} codebase-tutorial](https://github.com/Bergam0t/tutorial-codebase-knowledge-claude-code-skill){.btn-ext style="--accent: #059669;"}
+[{{< fa brands github >}} animation-template](https://github.com/hsma-tools/animation-template){.btn-ext style="--accent: #ea580c;"}
+::::
+
+:::: {.ext-links}
+[{{< fa code-branch >}} PocketFlow Tutorial-Codebase-Knowledge](https://github.com/The-Pocket/PocketFlow-Tutorial-Codebase-Knowledge){.btn-ext style="--accent: #5b6372;"}
+[{{< fa newspaper >}} What is slop?](https://substack.hadley.nz/p/what-is-slop){.btn-ext style="--accent: #5b6372;"}
+::::
+
+[✍ PLACEHOLDER: optional sign-off.]{.placeholder}
+:::::
+
+```{=html}
+<script>
+// Point the kompreni compare frame at one output. A query string forces a
+// full load, so the page opens the matching tab itself.
+(function () {
+  var frame = document.getElementById("kompreni-frame");
+  var address = document.getElementById("kompreni-address");
+  if (!frame) return;
+  var base = "https://sammirosser.com/kompreni-claude-code-skill/compare.html";
+  var buttons = document.querySelectorAll(".browser-tabs button[data-anchor]");
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var anchor = button.getAttribute("data-anchor");
+      var url = anchor ? base + "?show=" + anchor + "#" + anchor : base;
+      frame.src = url;
+      address.href = anchor ? base + "#" + anchor : base;
+      address.textContent = address.href.replace("https://", "");
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === button ? "true" : "false"); });
+    });
+  });
+})();
+</script>
+```

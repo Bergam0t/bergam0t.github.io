@@ -26,6 +26,8 @@ website:
           text: The DES Playground
         - href: projects/quarto-extensions/index.qmd
           text: Quarto Extensions
+        - href: projects/claude-code/index.qmd
+          text: Claude Code Skills and Projects
 
 format:
   html:
