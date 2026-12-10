@@ -73,7 +73,7 @@ I have also turned our course content into openly-available eBooks, with free eB
 
 I'm passionate about making the outputs of the techniques we teach easier for stakeholders to understand. To that end, I'm currently working on the [vidigi](https://github.com/Bergam0t/vidigi) package for visualising patient flow in simulation models or real-world data.
 
-You can find out more about vidigi via my [SW25 poster here](sw25.qmd). Here's an example of it in action with a simulated emergency department![^1]
+You can find out more about vidigi via my [SW25 poster here](talks/sw25_vidigi/sw25.qmd). Here's an example of it in action with a simulated emergency department![^1]
 
 ![](vidigi.gif)
 
