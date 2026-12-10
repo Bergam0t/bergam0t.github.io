@@ -14,6 +14,8 @@ website:
         text: Home
       - text: "Talks and Posters"
         menu:
+        - href: talks/2612_pythontheywrote/2612_pythontheywrote.qmd
+          text: Python They Wrote Podcast (2026)
         - href: talks/2511_nhsrpycom/2511_nhsrpycom.qmd
           text: RPySOC 2025 Keynote
         - href: talks/sw25_vidigi/sw25.qmd

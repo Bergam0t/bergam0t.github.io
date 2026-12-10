@@ -1,0 +1,38 @@
+---
+title: "Python They Wrote Podcast: The Case of the Highway to the Data Science Zone"
+image: podcast_3_thumb_sammi.jpg
+format:
+    html:
+        toc: false
+        page-layout: full
+---
+
+### Wednesday 2nd December 2026
+
+::: {.columns}
+
+::: {.column width="35%"}
+![](podcast_3_thumb_sammi.jpg){width="100%" fig-alt="Episode 3 artwork for the Python They Wrote podcast"}
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column width="60%"}
+I was the guest on episode 3, the 2026 Christmas Special, of [Python They Wrote](https://podcast.hsma.co.uk), the podcast of the [HSMA Programme](https://hsma.co.uk).
+
+We talked about my early computer memories, my career, my route into health data science, and my open source packages vidigi and lokigi. There are also puns, and a festive murder mystery set in Cabot Cove.
+:::
+
+:::
+
+## Listen
+
+```{=html}
+<iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/4TOxOrbNmaeiJtg1HdSIUo?utm_source=generator&theme=0" width="100%" height="232" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Python They Wrote episode 3 on Spotify"></iframe>
+```
+
+- [Listen on Spotify](https://open.spotify.com/episode/4TOxOrbNmaeiJtg1HdSIUo)
+- [Listen on Apple Podcasts](https://podcasts.apple.com/gb/podcast/3-the-case-of-the-highway-to-the-data/id6783287179?i=1000805313649)
+- [Listen on Amazon Music](https://music.amazon.co.uk/podcasts/9e4dcd5b-036d-4ab1-a44b-12fd5a128507/episodes/3252352e-12c7-4415-b3aa-c341bc29ea3a/python-they-wrote--the-hsma-podcast-3-the-case-of-the-highway-to-the-data-science-zone-2026-christmas-special)
+- [Episode page](https://podcast.hsma.co.uk/episodes/ep_3/index.html)
