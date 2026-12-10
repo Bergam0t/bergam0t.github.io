@@ -120,23 +120,24 @@ span.placeholder {
   white-space: nowrap;
 }
 
-/* Value-box text on the page: no underline, chips readable on colour */
+/* Value-box text on the page: no underline, chips readable on colour.
+   :where() keeps these weak, so a box in a .deco-panel can restyle them. */
 .showcase a.value-box,
 .showcase a.value-box:hover {
   text-decoration: none;
 }
 
-.showcase .value-box .title {
+:where(.showcase) .value-box .title {
   font-family: var(--bs-font-monospace, monospace);
   opacity: 0.8;
 }
 
-.showcase .value-box .details p {
+:where(.showcase) .value-box .details p {
   margin: 0.35rem 0 0;
 }
 
-.showcase .value-box .chip,
-.showcase .value-box code {
+:where(.showcase) .value-box .chip,
+:where(.showcase) .value-box code {
   background: rgba(255, 255, 255, 0.18);
   color: #fff;
   border-color: rgba(255, 255, 255, 0.35);

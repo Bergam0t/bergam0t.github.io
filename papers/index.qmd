@@ -33,13 +33,13 @@ filters:
 :::
 
 ::::: {.value-box-row .hero-boxes columns="3" gap="1rem" min-column-width="14rem" width="auto" min-height="130px" padding="1.1rem" value-font-size="1.25rem"}
-::: {.value-box title="Journal of Simulation" value="2026" icon="bi-journal-text" icon-size="2.2em" color="#0e7490" href="#vidigi-paper"}
+::: {.value-box title="Journal of Simulation" value="2026" icon="bi-journal-text" icon-size="2.2em" color="var(--ds-verdigris-deep)" href="#vidigi-paper"}
 :::
 
-::: {.value-box title="CC BY 4.0" value="Open access" icon="bi-unlock" icon-size="2.2em" color="#4f46e5" href="#vidigi-paper"}
+::: {.value-box title="CC BY 4.0" value="Open access" icon="bi-unlock" icon-size="2.2em" color="var(--ds-heather-deep)" href="#vidigi-paper"}
 :::
 
-::: {.value-box title="Python library" value="vidigi" icon="bi-play-circle" icon-size="2.2em" color="#b45309" href="#vidigi-paper"}
+::: {.value-box title="Python library" value="vidigi" icon="bi-play-circle" icon-size="2.2em" color="var(--ds-copper-deep)" href="#vidigi-paper"}
 :::
 :::::
 ::::::

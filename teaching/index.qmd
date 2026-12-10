@@ -28,13 +28,13 @@ filters:
 :::
 
 ::::: {.value-box-row .hero-boxes columns="3" gap="1rem" min-column-width="14rem" width="auto" min-height="130px" padding="1.1rem" value-font-size="1.25rem"}
-::: {.value-box title="HSMA sessions led" value="12" icon="bi-easel" icon-size="2.2em" color="#0e7490" href="#module-3"}
+::: {.value-box title="HSMA sessions led" value="12" icon="bi-easel" icon-size="2.2em" color="var(--ds-verdigris-deep)" href="#module-3"}
 :::
 
-::: {.value-box title="HSMA modules" value="4" icon="bi-collection" icon-size="2.2em" color="#4f46e5" href="#module-3"}
+::: {.value-box title="HSMA modules" value="4" icon="bi-collection" icon-size="2.2em" color="var(--ds-heather-deep)" href="#module-3"}
 :::
 
-::: {.value-box title="LTHE, Exeter" value="Parts 1 and 2" icon="bi-mortarboard" icon-size="2.2em" color="#b45309" href="#teaching-qualifications"}
+::: {.value-box title="LTHE, Exeter" value="Parts 1 and 2" icon="bi-mortarboard" icon-size="2.2em" color="var(--ds-copper-deep)" href="#teaching-qualifications"}
 :::
 :::::
 ::::::

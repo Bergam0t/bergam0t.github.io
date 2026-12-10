@@ -11,10 +11,6 @@ body.showcase {
   --hero-4: var(--ds-rose);
 }
 
-.hero-boxes .value-box .value {
-  font-family: var(--bs-font-monospace, monospace);
-}
-
 /* --------------------------------------------------------------------------
    vidigi: the live Plotly animation
    -------------------------------------------------------------------------- */

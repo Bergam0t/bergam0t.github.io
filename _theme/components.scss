@@ -440,6 +440,89 @@ $deco-divider:
   border-radius: 0;
 }
 
+// Value-boxes in a panel: jewel tiles inlaid in the gold. An ink outline sets
+// them into the panel, and a champagne hairline frame with stepped corners
+// echoes its border.
+
+// A stepped corner cut, drawn top-left and mirrored by $matrix
+@function deco-notch($matrix) {
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath transform='matrix(#{$matrix})' fill='none' stroke='black' d='M.5 16V8.5H4.5V4.5H8.5V.5H16'/%3E%3C/svg%3E");
+}
+
+$deco-tile-frame:
+  $deco-line left 16px top / calc(100% - 32px) 1px no-repeat,
+  $deco-line left 16px bottom / calc(100% - 32px) 1px no-repeat,
+  $deco-line left top 16px / 1px calc(100% - 32px) no-repeat,
+  $deco-line right top 16px / 1px calc(100% - 32px) no-repeat,
+  deco-notch("1 0 0 1 0 0") left top / 16px 16px no-repeat,
+  deco-notch("-1 0 0 1 16 0") right top / 16px 16px no-repeat,
+  deco-notch("1 0 0 -1 0 16") left bottom / 16px 16px no-repeat,
+  deco-notch("-1 0 0 -1 16 16") right bottom / 16px 16px no-repeat;
+
+.deco-panel .value-box {
+  --deco-champagne: color-mix(in srgb, var(--ds-gold) 45%, white);
+  --vb-icon-color: var(--deco-champagne);
+  position: relative;
+  box-shadow:
+    0 0 0 1px var(--ds-on-accent),
+    0 12px 22px -14px rgba(0, 0, 0, 0.75);
+}
+
+.deco-panel a.value-box:hover {
+  box-shadow:
+    0 0 0 1px var(--ds-on-accent),
+    0 16px 26px -14px rgba(0, 0, 0, 0.8);
+}
+
+.deco-panel .value-box::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--deco-champagne) 75%, transparent);
+  -webkit-mask: $deco-tile-frame;
+  mask: $deco-tile-frame;
+}
+
+// Label: spaced capitals with a short rule after
+.deco-panel .value-box .title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--ds-font-ui);
+  font-size: 0.74rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--deco-champagne);
+  opacity: 1;
+}
+
+.deco-panel .value-box .title::after {
+  content: "";
+  flex: 0 0 1.75rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.deco-panel .value-box .value {
+  font-family: var(--ds-font-display);
+  font-weight: 400;
+  font-synthesis-weight: none;
+  letter-spacing: 0.03em;
+}
+
+.deco-panel .value-box .chip {
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 0;
+  background: transparent;
+  color: var(--deco-champagne);
+  border-color: color-mix(in srgb, var(--deco-champagne) 60%, transparent);
+}
+
 @media (max-width: 575.98px) {
   .deco-panel {
     padding: 2.5rem 1.75rem 2.25rem;
