@@ -36,6 +36,8 @@ website:
           text: Quarto Extensions
         - href: projects/claude-code/index.qmd
           text: Claude Code Skills and Projects
+        - href: projects/web-design/index.qmd
+          text: Web Design
       - href: teaching/index.qmd
         text: Teaching
       - href: ebooks/index.qmd

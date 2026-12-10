@@ -1,0 +1,101 @@
+---
+title: "Web Design"
+title-block-style: none
+page-layout: full
+toc: false
+body-classes: showcase
+css:
+  - ../showcase-common.css
+  - web-design.css
+filters:
+  - value-box
+---
+
+<!--
+  Every block marked PLACEHOLDER is text still to be written.
+  `grep -n PLACEHOLDER projects/web-design/index.qmd` lists them all.
+-->
+
+:::::: {.showcase-hero}
+[hsma.co.uk · atlas.hsma.co.uk]{.hero-kicker}
+
+# Web Design {.hero-title .unnumbered .unlisted}
+
+::: {.placeholder}
+✍ PLACEHOLDER: intro. One or two sentences on the web design work shown here.
+:::
+
+::::: {.value-box-row .hero-boxes columns="2" gap="1rem" min-column-width="16rem" width="auto" min-height="150px" padding="1.1rem" value-font-size="1.25rem"}
+::: {.value-box title="01" value="HSMA website" icon="bi-mortarboard" icon-size="2.2em" color="var(--ds-verdigris-deep)" href="#hsma-site"}
+[website]{.chip} [quarto]{.chip}
+:::
+
+::: {.value-box title="02" value="HSMA Atlas" icon="bi-map" icon-size="2.2em" color="var(--ds-heather-deep)" href="#atlas"}
+[directory]{.chip} [quarto]{.chip}
+:::
+:::::
+::::::
+
+<!-- ---------------------------------------------------------------- 01 -->
+
+:::::: {.ext-section style="--accent: var(--ds-verdigris);"}
+::::: {.ext-header}
+[01]{.ext-num}
+
+:::: {.ext-heading}
+## HSMA website {#hsma-site}
+
+[website]{.chip} [Quarto]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa globe >}} Visit site](https://hsma.co.uk/){.btn-ext target="_blank"}
+[{{< fa brands github >}} GitHub](https://github.com/hsma-programme/hsma_site){.btn-ext}
+::::
+:::::
+
+::: {.placeholder}
+✍ PLACEHOLDER: what the site is for, your role in it, and the design decisions worth pointing out.
+:::
+
+```{=html}
+<figure class="browser">
+  <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span><span class="address"><a href="https://hsma.co.uk/" target="_blank">hsma.co.uk</a></span></div>
+  <div class="browser-screen">
+    <iframe src="https://hsma.co.uk/" title="The HSMA Programme website" loading="lazy"></iframe>
+  </div>
+</figure>
+```
+::::::
+
+<!-- ---------------------------------------------------------------- 02 -->
+
+:::::: {.ext-section style="--accent: var(--ds-heather);"}
+::::: {.ext-header}
+[02]{.ext-num}
+
+:::: {.ext-heading}
+## HSMA Atlas {#atlas}
+
+[directory]{.chip} [Quarto]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa globe >}} Visit site](https://atlas.hsma.co.uk/){.btn-ext target="_blank"}
+[{{< fa brands github >}} GitHub](https://github.com/hsma-programme/decision_intelligence_atlas){.btn-ext}
+::::
+:::::
+
+::: {.placeholder}
+✍ PLACEHOLDER: what the Atlas is, why you started it, and the design decisions worth pointing out.
+:::
+
+```{=html}
+<figure class="browser">
+  <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span><span class="address"><a href="https://atlas.hsma.co.uk/" target="_blank">atlas.hsma.co.uk</a></span></div>
+  <div class="browser-screen">
+    <iframe src="https://atlas.hsma.co.uk/" title="The HSMA Atlas: a directory of open-source analytics tools and projects in healthcare" loading="lazy"></iframe>
+  </div>
+</figure>
+```
+::::::
