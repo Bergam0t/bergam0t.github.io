@@ -191,6 +191,19 @@ html[data-theme="geocities"] main hr {
   background: linear-gradient(90deg, #f00, #f90, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
 }
 
+/* The joke languages line sits above the real one, which drops its rule */
+.gc-kidding {
+  margin: 0.5rem 0 0;
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
+  font-weight: 700;
+}
+
+html[data-theme="geocities"] .deco-panel .gc-kidding ~ .languages {
+  margin-top: 0.25rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
 /* Footer furniture */
 .gc-footer {
   text-align: center;

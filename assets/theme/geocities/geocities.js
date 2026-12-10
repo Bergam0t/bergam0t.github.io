@@ -124,6 +124,29 @@ function addFlankers(main) {
   title.append(gif("furby-flank", "", "gc-flank gc-mirror"));
 }
 
+// The home page's languages line, as it might have bragged at the time. The
+// real line stays underneath.
+function addRetroLanguages(main) {
+  const real = main.querySelector("p.languages");
+  if (!real) return;
+  const joke = el(
+    "p",
+    { class: "languages gc-languages" },
+    '<span class="lang-group">Mostly <span class="lang">Perl</span></span> ' +
+      '<span class="lang-group">· also <span class="lang">Visual Basic</span></span>'
+  );
+  real.before(joke, el("p", { class: "gc-kidding" }, "...just kidding!!!"));
+}
+
+// The home page portrait, swapped for the skin's own and put back by exit()
+function swapPortrait(main) {
+  const img = main.querySelector("img.about-image");
+  if (!img) return;
+  const original = img.getAttribute("src");
+  img.src = `${BASE}profile.jpg`;
+  cleanups.push(() => img.setAttribute("src", original));
+}
+
 function browserName() {
   const ua = navigator.userAgent;
   // order matters: most browsers also claim to be Chrome or Safari
@@ -309,6 +332,8 @@ export function enter() {
   if (main) {
     addBanner(main);
     addFlankers(main);
+    addRetroLanguages(main);
+    swapPortrait(main);
     addFooter(main);
   }
   addCornerFurby();

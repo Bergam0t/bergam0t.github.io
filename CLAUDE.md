@@ -61,6 +61,8 @@ art, so the sizes below are a guide (badges are the exception: fixed 88×31).
 
 - Each GIF has a `-still.png` for reduced motion. Remake it with the GIF:
   `magick "name.gif[0]" name-still.png`
+- `profile.jpg` replaces the home page portrait. To prepare a camera photo:
+  `magick camera.jpg -auto-orient -resize 640x640 -strip profile.jpg`
 - `cursor.png` (hotspot 0,0) and `cursor-link.png` (hotspot 9,1): 32×32 at most.
 - Music goes in `audio/furby_theme.mp3`, rendered from a MIDI. Until it is
   there the player says "MIDI not found". Public-domain or self-written tunes only.
