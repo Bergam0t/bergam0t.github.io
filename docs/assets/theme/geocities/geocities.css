@@ -1,7 +1,6 @@
 /* ==========================================================================
-   GeoCities skin. STUB: token overrides plus a few signature touches, to
-   prove the switch end to end. The full skin comes later (see the roadmap
-   in geocities.js).
+   GeoCities skin: a 1998 Furby fan homepage. Token overrides, then styling for
+   the pieces geocities.js injects.
 
    Loaded only when <html data-theme="geocities">, after the professional
    stylesheet. Everything is scoped to that attribute, so even if this file
@@ -39,12 +38,14 @@ html[data-theme="geocities"] {
   --ds-heather: #ff99ff;
   --ds-rose: #ff6666;
   --ds-copper: #ff9900;
+  --ds-lapis: #6699ff;
 
   --ds-gold-deep: #808000;
   --ds-verdigris-deep: #008080;
   --ds-heather-deep: #800080;
   --ds-rose-deep: #800000;
   --ds-copper-deep: #804000;
+  --ds-lapis-deep: #000080;
 
   --ds-font-prose: "Times New Roman", Times, serif;
   --ds-font-ui: "MS Sans Serif", Tahoma, Verdana, sans-serif;
@@ -61,7 +62,7 @@ html[data-theme="geocities"] {
   navigation: none;
 }
 
-/* A starfield drawn in CSS: no image to download for the stub */
+/* A starfield drawn in CSS: no image to download */
 html[data-theme="geocities"] body {
   background-color: #000;
   background-image:
@@ -118,11 +119,282 @@ html[data-theme="geocities"] .ds-theme-toggle:active {
   font-size: 1.1rem;
   text-align: center;
   overflow: hidden;
-  white-space: nowrap;
 }
 
 .gc-banner .gc-banner-text {
   display: inline-block;
+}
+
+/* GIF slots. Height is fixed and width follows the art, so replacements of any
+   proportion keep their shape. */
+.gc-gif img {
+  display: inline-block;
+  width: auto;
+  vertical-align: middle;
+  image-rendering: pixelated;
+}
+
+.gc-gif[hidden] {
+  display: none;
+}
+
+.gc-mirror img {
+  scale: -1 1;
+}
+
+.gc-gif-under-construction img { height: 64px; }
+.gc-gif-furby-dance img { height: 80px; }
+.gc-gif-furby-flank img { height: 1.6em; }
+.gc-gif-furby-idle img,
+.gc-gif-furby-talk img { height: 112px; }
+.gc-gif-email img { height: 40px; }
+
+.gc-badge img {
+  width: 88px;
+  height: 31px;
+}
+
+/* Under-construction banner between two diggers and barrier tape */
+.gc-construction {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  padding: 14px 0;
+  background:
+    repeating-linear-gradient(45deg, #ffff00 0 12px, #000 12px 24px) top / 100% 10px no-repeat,
+    repeating-linear-gradient(45deg, #ffff00 0 12px, #000 12px 24px) bottom / 100% 10px no-repeat;
+}
+
+.gc-construction .gc-banner {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.gc-dancers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+  padding-top: 10px; /* room to bounce */
+}
+
+.gc-flank img {
+  margin: 0 0.35em;
+}
+
+html[data-theme="geocities"] main hr {
+  height: 6px;
+  margin: 2rem 0;
+  border: 0;
+  opacity: 1;
+  background: linear-gradient(90deg, #f00, #f90, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+
+/* The joke languages line sits above the real one, which drops its rule */
+.gc-kidding {
+  margin: 0.5rem 0 0;
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
+  font-weight: 700;
+}
+
+html[data-theme="geocities"] .deco-panel .gc-kidding ~ .languages {
+  margin-top: 0.25rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Footer furniture */
+.gc-footer {
+  text-align: center;
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
+}
+
+.gc-odometer {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: 0.5rem;
+  padding: 3px;
+  border: 3px inset #c0c0c0;
+  background: #222;
+  vertical-align: middle;
+}
+
+.gc-odometer span {
+  padding: 0 0.25rem;
+  background: linear-gradient(#000, #444 50%, #000);
+  color: #fff;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 700;
+}
+
+.gc-guestbook a {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.gc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.gc-updated {
+  font-size: 0.9rem;
+}
+
+/* Custom cursor */
+html[data-theme="geocities"],
+html[data-theme="geocities"] body {
+  cursor: url("cursor.png") 0 0, auto;
+}
+
+html[data-theme="geocities"] :is(a[href], button, summary, label, select, [role="button"]) {
+  cursor: url("cursor-link.png") 9 1, pointer;
+}
+
+html[data-theme="geocities"] :is(input:not([type="button"], [type="submit"]), textarea) {
+  cursor: text;
+}
+
+.gc-sparkles {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gc-sparkle {
+  position: absolute;
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* Fixed corners: the player bottom left, the Furby bottom right */
+.gc-corner,
+.gc-player {
+  position: fixed;
+  bottom: 0.5rem;
+  z-index: 1010;
+}
+
+.gc-corner {
+  right: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.gc-furby {
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+}
+
+.gc-bubble {
+  max-width: 14rem;
+  margin: 0 0 0.4rem;
+  padding: 0.5rem 0.75rem;
+  border: 3px solid #000;
+  border-radius: 14px;
+  background: #fff;
+  color: #000;
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
+  text-align: center;
+}
+
+.gc-bubble strong,
+.gc-bubble span {
+  display: block;
+}
+
+.gc-bubble span {
+  font-size: 0.85rem;
+}
+
+/* not display: none, so screen readers keep watching it */
+.gc-bubble:empty {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.gc-player {
+  left: 0.5rem;
+  width: 15rem;
+  padding: 3px;
+  border: 2px outset #fff;
+  background: #c0c0c0;
+  color: #000;
+  font-family: "MS Sans Serif", Tahoma, Verdana, sans-serif;
+  font-size: 0.8rem;
+}
+
+.gc-player-bar {
+  padding: 1px 4px;
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #fff;
+  font-weight: 700;
+}
+
+.gc-player-controls {
+  display: flex;
+  gap: 3px;
+  margin-top: 3px;
+}
+
+.gc-player button {
+  width: 1.9rem;
+  border: 2px outset #fff;
+  background: #c0c0c0;
+  color: #000;
+}
+
+.gc-player button:active,
+.gc-player button[aria-pressed="true"] {
+  border-style: inset;
+}
+
+.gc-player-screen {
+  flex: 1;
+  overflow: hidden;
+  padding: 0 4px;
+  border: 2px inset #fff;
+  background: #000;
+  color: #0f0;
+  font-family: "Courier New", Courier, monospace;
+  white-space: nowrap;
+}
+
+.gc-player-track {
+  display: inline-block;
+}
+
+.gc-furby:focus-visible,
+.gc-player button:focus-visible {
+  outline: 3px solid var(--ds-focus);
+  outline-offset: 2px;
+}
+
+/* leave room so the fixed corners never hide the end of the page */
+html[data-theme="geocities"] body {
+  padding-bottom: 8rem;
+}
+
+@media (max-width: 575.98px) {
+  .gc-gif-under-construction img { height: 40px; }
+  .gc-gif-furby-dance img { height: 56px; }
+  .gc-gif-furby-idle img,
+  .gc-gif-furby-talk img { height: 72px; }
+  .gc-player { width: 11rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -130,9 +402,39 @@ html[data-theme="geocities"] .ds-theme-toggle:active {
     animation: gc-blink 1.6s steps(1, end) infinite;
   }
 
+  /* one line only while it scrolls; standing still it has to wrap */
   .gc-banner .gc-banner-text {
+    white-space: nowrap;
     padding-left: 100%;
     animation: gc-marquee 14s linear infinite;
+  }
+
+  /* each dancer bobs a little behind the one before */
+  .gc-dancers .gc-gif {
+    animation: gc-bob 0.8s steps(2, jump-none) calc(var(--gc-i) * -0.27s) infinite alternate;
+  }
+
+  .gc-playing .gc-player-track {
+    padding-left: 100%;
+    animation: gc-marquee 9s linear infinite;
+  }
+
+  .gc-sparkle {
+    animation: gc-sparkle 0.8s linear forwards;
+  }
+}
+
+@keyframes gc-bob {
+  to {
+    translate: 0 -10px;
+  }
+}
+
+@keyframes gc-sparkle {
+  to {
+    translate: 0 30px;
+    scale: 0.4;
+    opacity: 0;
   }
 }
 
