@@ -1,0 +1,64 @@
+---
+pagetitle: "show-code demo"
+format:
+  revealjs:
+    width: 1280
+    height: 720
+    theme: default
+    css: demo.css
+    slide-number: true
+    controls: true
+    transition: fade
+    # These decks live in small iframes: keep them as slides on narrow screens
+    # rather than switching to Reveal's stacked scroll view
+    view: default
+    scroll-view:
+      activation-width: 0
+    include-in-header:
+      - text: "<style>:root { --accent: #2b5fa8; }</style>"
+filters:
+  - show-code
+search: false
+---
+
+## A whole slide {.show-code}
+
+::: {.demo-list}
+- The button shows everything on this slide
+- Including the heading
+- But not the `.show-code` marker itself
+:::
+
+## Part of a slide
+
+This explanation isn't shared: only the columns below are.
+
+:::: {.show-code}
+::: {.columns}
+::: {.column width="50%"}
+**Left column**
+
+Some text on the left
+:::
+
+::: {.column width="50%"}
+**Right column**
+
+Some text on the right
+:::
+:::
+::::
+
+## Markup kept as written {.show-code}
+
+::: {.callout-tip}
+## A callout
+
+The code shown is the original `.qmd` text, not rebuilt from the slide.
+:::
+
+::: {.incremental .demo-list}
+- Fragments
+- And classes
+- All kept
+:::

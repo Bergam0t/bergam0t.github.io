@@ -27,24 +27,40 @@ filters:
 ✍ PLACEHOLDER: intro. One or two sentences on what these extensions are and who they are for.
 :::
 
-::::: {.value-box-row .hero-boxes columns="5" gap="1rem" min-column-width="10.5rem" width="auto" min-height="150px" padding="1.1rem" value-font-size="1.15rem"}
+::::: {.value-box-row .hero-boxes columns="3" gap="1rem" min-column-width="10.5rem" width="auto" min-height="150px" padding="1.1rem" value-font-size="1.15rem"}
 ::: {.value-box title="01" value="focus-list" icon="bi-list-check" icon-size="2.2em" color="var(--ds-verdigris-deep)" href="#focus-list"}
+[✍ PLACEHOLDER: a few words on what focus-list does.]{.placeholder}
+
 [revealjs]{.chip} [html]{.chip}
 :::
 
 ::: {.value-box title="02" value="code-typewriter" icon="bi-cursor-text" icon-size="2.2em" color="var(--ds-heather-deep)" href="#code-typewriter"}
+[✍ PLACEHOLDER: a few words on what code-typewriter does.]{.placeholder}
+
 [revealjs]{.chip}
 :::
 
 ::: {.value-box title="03" value="fragment-toggle" icon="bi-toggles" icon-size="2.2em" color="var(--ds-rose-deep)" href="#fragment-toggle"}
+[✍ PLACEHOLDER: a few words on what fragment-toggle does.]{.placeholder}
+
 [revealjs]{.chip}
 :::
 
-::: {.value-box title="04" value="value-box" icon="bi-card-heading" icon-size="2.2em" color="var(--ds-gold-deep)" href="#value-box"}
+::: {.value-box title="04" value="show-code" icon="bi-code-slash" icon-size="2.2em" color="var(--ds-lapis-deep)" href="#show-code"}
+[✍ PLACEHOLDER: a few words on what show-code does.]{.placeholder}
+
+[revealjs]{.chip}
+:::
+
+::: {.value-box title="05" value="value-box" icon="bi-card-heading" icon-size="2.2em" color="var(--ds-gold-deep)" href="#value-box"}
+[✍ PLACEHOLDER: a few words on what value-box does.]{.placeholder}
+
 [revealjs]{.chip} [html]{.chip}
 :::
 
-::: {.value-box title="05" value="splide-carousel" icon="bi-images" icon-size="2.2em" color="var(--ds-copper-deep)" href="#splide-carousel"}
+::: {.value-box title="06" value="splide-carousel" icon="bi-images" icon-size="2.2em" color="var(--ds-copper-deep)" href="#splide-carousel"}
+[✍ PLACEHOLDER: a few words on what splide-carousel does.]{.placeholder}
+
 [revealjs]{.chip} [html]{.chip}
 :::
 :::::
@@ -55,9 +71,9 @@ filters:
      ====================================================================== -->
 
 ::: {.group-band}
-[01 — 03]{.group-range}
+[01 — 04]{.group-range}
 
-[✍ PLACEHOLDER: heading and one line framing the three teaching extensions: focus-list, code-typewriter and fragment-toggle.]{.placeholder}
+[✍ PLACEHOLDER: heading and one line framing the four teaching extensions: focus-list, code-typewriter, fragment-toggle and show-code.]{.placeholder}
 :::
 
 <!-- ---------------------------------------------------------------- 01 -->
@@ -278,21 +294,89 @@ fragment-toggle:
 :::::
 ::::::
 
+<!-- ---------------------------------------------------------------- 04 -->
+
+:::::: {.ext-section .flip style="--accent: var(--ds-lapis);"}
+::::: {.ext-header}
+[04]{.ext-num}
+
+:::: {.ext-heading}
+## show-code {#show-code}
+
+[revealjs]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa brands github >}} GitHub](https://github.com/Bergam0t/quarto-show-code){.btn-ext}
+[{{< fa globe >}} Demo site](https://sammirosser.com/quarto-show-code/){.btn-ext}
+[{{< fa up-right-from-square >}} Open deck](demos/show-code.html){.btn-ext target="_blank"}
+::::
+:::::
+
+::::: {.ext-body}
+:::: {.ext-text}
+::: {.placeholder}
+✍ PLACEHOLDER: what show-code does, and the teaching idea behind it (letting the audience see and copy how each slide was made).
+:::
+
+```{.bash filename="Terminal"}
+quarto add bergam0t/quarto-show-code
+```
+
+````{.markdown filename="slides.qmd"}
+---
+filters:
+  - show-code
+---
+
+## My slide {.show-code}
+
+Everything on this slide is shown.
+
+## Two columns
+
+This explanation isn't shown.
+
+:::: {.show-code}
+::: {.columns}
+...
+:::
+::::
+````
+::::
+
+:::: {.ext-demo}
+```{=html}
+<figure class="projector">
+  <div class="projector-screen">
+    <iframe src="demos/show-code.html" title="show-code demo deck" loading="lazy" allowfullscreen></iframe>
+  </div>
+  <figcaption class="keys">
+    <span><kbd>View code</kbd>open the source</span>
+    <span><kbd>Esc</kbd>close</span>
+    <span><kbd>Ctrl</kbd>+<kbd>A</kbd>select the code</span>
+  </figcaption>
+</figure>
+```
+::::
+:::::
+::::::
+
 <!-- ======================================================================
      Group 2: works anywhere
      ====================================================================== -->
 
 ::: {.group-band}
-[04 — 05]{.group-range}
+[05 — 06]{.group-range}
 
 [✍ PLACEHOLDER: heading and one line framing value-box and splide-carousel (slides, and any other HTML page).]{.placeholder}
 :::
 
-<!-- ---------------------------------------------------------------- 04 -->
+<!-- ---------------------------------------------------------------- 05 -->
 
 :::::: {.ext-section style="--accent: var(--ds-gold);"}
 ::::: {.ext-header}
-[04]{.ext-num}
+[05]{.ext-num}
 
 :::: {.ext-heading}
 ## value-box {#value-box}
@@ -378,11 +462,11 @@ Here's a more advanced type of box with an icon and some formatting, but no valu
 :::::
 ::::::
 
-<!-- ---------------------------------------------------------------- 05 -->
+<!-- ---------------------------------------------------------------- 06 -->
 
 :::::: {.ext-section style="--accent: var(--ds-copper);"}
 ::::: {.ext-header}
-[05]{.ext-num}
+[06]{.ext-num}
 
 :::: {.ext-heading}
 ## splide-carousel {#splide-carousel}
@@ -438,18 +522,18 @@ filters:
 ::::::
 
 <!-- ======================================================================
-     Finale: one deck using all four
+     Finale: one deck using all six
      ====================================================================== -->
 
 :::: {.finale}
 ::: {.placeholder}
-✍ PLACEHOLDER: heading and short framing for a deck that uses all five together.
+✍ PLACEHOLDER: heading and short framing for a deck that uses all six together.
 :::
 
 ```{=html}
 <figure class="projector">
   <div class="projector-screen">
-    <iframe src="demos/all-together.html" title="A deck using all five extensions" loading="lazy" allowfullscreen></iframe>
+    <iframe src="demos/all-together.html" title="A deck using all six extensions" loading="lazy" allowfullscreen></iframe>
   </div>
   <figcaption class="keys">
     <span><kbd>→</kbd>next step</span>
@@ -466,6 +550,7 @@ filters:
 [{{< fa brands github >}} focus-list](https://github.com/Bergam0t/quarto-focus-list){.btn-ext style="--accent: var(--ds-verdigris);"}
 [{{< fa brands github >}} code-typewriter](https://github.com/Bergam0t/quarto-code-typewriter){.btn-ext style="--accent: var(--ds-heather);"}
 [{{< fa brands github >}} fragment-toggle](https://github.com/Bergam0t/quarto-fragment-toggle){.btn-ext style="--accent: var(--ds-rose);"}
+[{{< fa brands github >}} show-code](https://github.com/Bergam0t/quarto-show-code){.btn-ext style="--accent: var(--ds-lapis);"}
 [{{< fa brands github >}} value-box](https://github.com/Bergam0t/quarto-value-box){.btn-ext style="--accent: var(--ds-gold);"}
 [{{< fa brands github >}} splide-carousel](https://github.com/Bergam0t/quarto-splide-carousel){.btn-ext style="--accent: var(--ds-copper);"}
 ::::

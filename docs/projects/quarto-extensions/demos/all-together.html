@@ -8,6 +8,8 @@
 <link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-1f6b49074e5d0829091baadfd4d4b39d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/quarto-contrib/show-code-1.0.0/show-code.js"></script>
+<link href="../../../site_libs/quarto-contrib/show-code-1.0.0/show-code.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-contrib/code-typewriter-0.2.0/code-typewriter.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-contrib/focus-list-styles-1.1.0/focus-list.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-contrib/fragment-toggle-0.1.0/fragment-toggle.css" rel="stylesheet">
@@ -16,7 +18,7 @@
 <link href="../../../site_libs/quarto-contrib/splide-carousel-styles-1.0.0/splide-carousel.css" rel="stylesheet"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.0">
 
-  <title>Sammi Rosser – All five together</title>
+  <title>Sammi Rosser – All six together</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -206,9 +208,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/js/glightbox.min.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/css/glightbox.css">
-<meta property="og:title" content="All five together">
+<meta property="og:title" content="All six together">
 <meta property="og:site_name" content="Sammi Rosser">
-<meta name="twitter:title" content="All five together">
+<meta name="twitter:title" content="All six together">
 <meta name="twitter:card" content="summary">
 </head>
 <body class="quarto-light">
@@ -218,6 +220,15 @@
 
 <section id="focus-list" class="slide level2">
 <h2><code>{.focus-list}</code></h2>
+<button type="button" class="show-code-btn" data-code="## `{.focus-list}`
+
+::: {.focus-list .demo-list}
+- First point
+  - Detail a
+  - Detail b
+- Second point
+- Third point
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
 <div class="focus-list demo-list">
 <ul>
 <li><div class="fragment">
@@ -242,6 +253,18 @@ Third point
 </section>
 <section id="value-box-fragmenttrue" class="slide level2">
 <h2><code>{.value-box fragment="true"}</code></h2>
+<button type="button" class="show-code-btn" data-code="## `{.value-box fragment=&quot;true&quot;}`
+
+::: {.value-box-row columns=&quot;3&quot; width=&quot;auto&quot; value-font-size=&quot;2.4em&quot; min-height=&quot;220px&quot;}
+::: {.value-box value=&quot;60&quot; icon=&quot;bi-calendar-week&quot; color=&quot;bg-teal&quot; fragment=&quot;true&quot;}
+:::
+
+::: {.value-box value=&quot;1,204&quot; delta=&quot;+12%&quot; icon=&quot;bi-people-fill&quot; color=&quot;bg-blue&quot; fragment=&quot;true&quot;}
+:::
+
+::: {.value-box value=&quot;18&quot; delta=&quot;-3&quot; icon=&quot;bi-clock-history&quot; color=&quot;bg-amber&quot; fragment=&quot;true&quot;}
+:::
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
 <div class="value-box-row vb-row-grid" style="--vb-row-columns:3; ">
 <div class="value-box bg-teal fragment fade-in-then-semi-out" style="--vb-width:auto; --vb-min-height:220px; "><i class="icon vb-bearing-left bi bi-calendar-week" style=""></i><div class="vb-content" style=""><div class="value" style="font-size:2.4em; ">60</div><div class="details" style="">
 </div></div></div>
@@ -253,6 +276,15 @@ Third point
 </section>
 <section id="code-line-numbers" class="slide level2">
 <h2><code>code-line-numbers</code></h2>
+<button type="button" class="show-code-btn" data-code="## `code-line-numbers`
+
+```{.python code-line-numbers=&quot;1|2-3|5&quot;}
+import pandas as pd
+df = pd.read_csv(&quot;data.csv&quot;)
+df = df.dropna()
+
+df.groupby(&quot;group&quot;).mean()
+```" title="View and copy the code for this slide">&lt;/&gt; View code</button>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-code-line-numbers="1|2-3|5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a aria-label="2"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data.csv"</span>)</span>
 <span id="cb1-3"><a aria-label="3"></a>df <span class="op">=</span> df.dropna()</span>
@@ -261,6 +293,31 @@ Third point
 </section>
 <section id="code-typewriter" class="slide level2">
 <h2><code>{.code-typewriter}</code></h2>
+<button type="button" class="show-code-btn" data-code="## `{.code-typewriter}`
+
+::: {.code-typewriter}
+```{.python}
+import pandas as pd
+
+df = pd.read_csv(&quot;data.csv&quot;)
+```
+
+```{.python}
+import pandas as pd
+
+df = pd.read_csv(&quot;data.csv&quot;)
+df = df.dropna()
+```
+
+```{.python}
+import pandas as pd
+
+df = pd.read_csv(&quot;data.csv&quot;)
+df = df.dropna()
+
+summary = df.groupby(&quot;group&quot;).mean()
+```
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
 <div class="code-typewriter" data-ct-autoplay="false" data-ct-emphasis="true" data-ct-speed="35" data-ct-pause="1500">
 <div class="ct-version">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -291,6 +348,14 @@ Third point
 </section>
 <section id="splide-carousel" class="slide level2">
 <h2><code>{.splide-carousel}</code></h2>
+<button type="button" class="show-code-btn" data-code="## `{.splide-carousel}`
+
+::: {.splide-carousel interval=&quot;4000&quot; default-width=&quot;560px&quot; padding=&quot;8rem&quot;}
+![](../assets/focus-list.png)
+![](../assets/fragment-toggle-off.png)
+![](../assets/value-box.png)
+![](../assets/value-box-row.png)
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
 <section id="splide-carousel-1" class="splide splide-carousel" aria-label="Beautiful Images">
   <div class="splide__optional-button-container">
     <button class="splide__toggle" type="button">

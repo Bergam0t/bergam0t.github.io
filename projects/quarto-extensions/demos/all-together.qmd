@@ -1,5 +1,5 @@
 ---
-pagetitle: "All five together"
+pagetitle: "All six together"
 format:
   revealjs:
     width: 1280
@@ -17,6 +17,7 @@ format:
     include-in-header:
       - text: "<style>:root { --accent: #e8505b; }</style>"
 filters:
+  - show-code
   - code-typewriter
   - focus-list
   - fragment-toggle
@@ -28,7 +29,7 @@ fragment-toggle:
 search: false
 ---
 
-## `{.focus-list}`
+## `{.focus-list}` {.show-code}
 
 ::: {.focus-list .demo-list}
 - First point
@@ -38,7 +39,7 @@ search: false
 - Third point
 :::
 
-## `{.value-box fragment="true"}`
+## `{.value-box fragment="true"}` {.show-code}
 
 ::: {.value-box-row columns="3" width="auto" value-font-size="2.4em" min-height="220px"}
 ::: {.value-box value="60" icon="bi-calendar-week" color="bg-teal" fragment="true"}
@@ -51,7 +52,7 @@ search: false
 :::
 :::
 
-## `code-line-numbers`
+## `code-line-numbers` {.show-code}
 
 ```{.python code-line-numbers="1|2-3|5"}
 import pandas as pd
@@ -61,7 +62,7 @@ df = df.dropna()
 df.groupby("group").mean()
 ```
 
-## `{.code-typewriter}`
+## `{.code-typewriter}` {.show-code}
 
 ::: {.code-typewriter}
 ```{.python}
@@ -87,7 +88,7 @@ summary = df.groupby("group").mean()
 ```
 :::
 
-## `{.splide-carousel}`
+## `{.splide-carousel}` {.show-code}
 
 ::: {.splide-carousel interval="4000" default-width="560px" padding="8rem"}
 ![](../assets/focus-list.png)

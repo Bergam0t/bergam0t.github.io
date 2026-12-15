@@ -130,6 +130,15 @@ span.placeholder {
   white-space: nowrap;
 }
 
+/* A short description in each box: keep a wrapped placeholder boxed on
+   every line */
+.hero-boxes .value-box .placeholder {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 /* Value-box text on the page: no underline, chips readable on colour.
    :where() keeps these weak, so a box in a .deco-panel can restyle them. */
 .showcase a.value-box,
