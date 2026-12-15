@@ -14,7 +14,8 @@
                                  exactly as the professional skin expects.
 
    Art and music live beside this file (gifs/, cursor*.png, audio/). The slots
-   and their sizes are listed in CLAUDE.md.
+   and their sizes are listed in CLAUDE.md. A slot whose file is missing hides
+   itself, so art can be added later just by saving it under the slot's name.
 
    Rules
    - Self-made, public-domain or clearly licensed art and tunes only.
@@ -83,7 +84,8 @@ function write(key, value) {
 }
 
 // An animated GIF, swapped for its still frame under reduced motion.
-// Sizes come from CSS, so replacement art can be any proportion.
+// Sizes come from CSS, so replacement art can be any proportion. If the file
+// isn't there (yet), the slot is marked gc-empty and CSS hides it.
 function gif(name, alt = "", extraClass = "") {
   const slot = name.split("/").pop();
   const picture = el("picture", { class: `gc-gif gc-gif-${slot} ${extraClass}`.trim() });
@@ -91,7 +93,10 @@ function gif(name, alt = "", extraClass = "") {
     media: "(prefers-reduced-motion: reduce)",
     srcset: `${BASE}gifs/${name}-still.png`,
   });
-  const img = el("img", { src: `${BASE}gifs/${name}.gif`, alt });
+  const img = el("img", { alt });
+  // listen before src is set, so an early failure is never missed
+  img.addEventListener("error", () => picture.classList.add("gc-empty"), { once: true });
+  img.src = `${BASE}gifs/${name}.gif`;
   picture.append(still, img);
   return picture;
 }
@@ -261,7 +266,8 @@ function addCornerFurby() {
     previous = pick;
     const [furbish, english] = FURBISH[pick];
     bubble.innerHTML = `<strong>${furbish}</strong> <span>${english}</span>`;
-    idle.hidden = true;
+    // with no talking art, the idle art stays up while the bubble shows
+    idle.hidden = !talk.classList.contains("gc-empty");
     talk.hidden = false;
     clearTimeout(timer);
     timer = setTimeout(settle, 2500);

@@ -45,22 +45,28 @@ re-render. Keep the unused patterns unless asked to remove them.
 A 1998 Furby fan homepage, all in `assets/theme/geocities/`. Everything
 `enter()` in `geocities.js` adds, `exit()` has to remove.
 
-The art is placeholder pixel art. To replace a piece, save over the same
-filename in `gifs/`. Heights are set in `geocities.css` and widths follow the
-art, so the sizes below are a guide (badges are the exception: fixed 88×31).
+The four `furby-*` slots are empty: no file ships for them, and a slot whose
+file is missing hides itself (no gap, and no corner button until
+`furby-idle.gif` exists). To fill one, save a file with that name in `gifs/`.
+The other pieces are placeholder pixel art; replace them by saving over the
+same filename. Heights are set in `geocities.css` and widths follow the art, so
+the sizes below are a guide (badges are the exception: fixed 88×31).
 
-| File | Native size | Shown at height | Where |
+| File | Suggested size | Shown at height | Where |
 |------|-------------|-----------------|-------|
-| `furby-dance.gif` | 32×40 | 80px | row of six under the banner |
-| `furby-flank.gif` | 32×40 | 1.6em | either side of the page title |
-| `furby-idle.gif` | 48×56 | 112px | bottom-right corner, blinking |
-| `furby-talk.gif` | 48×56 | 112px | corner Furby when clicked |
+| `furby-dance.gif` (empty) | 32×40 | 80px | row of six under the banner |
+| `furby-flank.gif` (empty) | 32×40 | 1.6em | either side of the page title |
+| `furby-idle.gif` (empty) | 48×56 | 112px | bottom-right corner, clickable |
+| `furby-talk.gif` (empty) | 48×56 | 112px | corner figure when clicked; optional, idle stays up without it |
 | `under-construction.gif` | 40×32 | 64px | either side of the banner |
 | `email.gif` | 24×20 | 40px | guestbook link |
 | `badges/*.gif` | 88×31 | 31px | footer badge wall |
 
 - Each GIF has a `-still.png` for reduced motion. Remake it with the GIF:
-  `magick "name.gif[0]" name-still.png`
+  `magick "name.gif[0]" name-still.png`. Without one, the slot stays hidden
+  for visitors who ask for reduced motion.
+- New art lands in the live site only once it is also in `docs/assets/theme/geocities/`
+  (a render copies it there).
 - `profile.jpg` replaces the home page portrait. To prepare a camera photo:
   `magick camera.jpg -auto-orient -resize 640x640 -strip profile.jpg`
 - `cursor.png` (hotspot 0,0) and `cursor-link.png` (hotspot 9,1): 32×32 at most.

@@ -134,7 +134,15 @@ html[data-theme="geocities"] .ds-theme-toggle:active {
   image-rendering: pixelated;
 }
 
-.gc-gif[hidden] {
+.gc-gif[hidden],
+.gc-gif.gc-empty {
+  display: none;
+}
+
+/* Slots with no art yet (geocities.js marks them gc-empty) take no space:
+   no gap where the dancer row would be, no invisible corner button. */
+.gc-dancers:not(:has(.gc-gif:not(.gc-empty))),
+.gc-corner:has(.gc-gif-furby-idle.gc-empty) {
   display: none;
 }
 
