@@ -133,6 +133,13 @@
     "text": "fragment-toggle\nrevealjs"
   },
   {
+    "objectID": "projects/quarto-extensions/index.html#show-code",
+    "href": "projects/quarto-extensions/index.html#show-code",
+    "title": "Quarto Extensions",
+    "section": "show-code",
+    "text": "show-code\nrevealjs"
+  },
+  {
     "objectID": "projects/quarto-extensions/index.html#value-box",
     "href": "projects/quarto-extensions/index.html#value-box",
     "title": "Quarto Extensions",
@@ -147,116 +154,32 @@
     "text": "splide-carousel\nrevealjs html"
   },
   {
-    "objectID": "projects/python-packages/index.html#vidigi",
-    "href": "projects/python-packages/index.html#vidigi",
-    "title": "Python Packages",
-    "section": "vidigi",
-    "text": "vidigi\nsimpy ciw plotly MIT"
+    "objectID": "projects/claude-code/index.html#kompreni",
+    "href": "projects/claude-code/index.html#kompreni",
+    "title": "Claude Code Skills, Mods and Projects",
+    "section": "kompreni",
+    "text": "kompreni\nplugin mod MIT"
   },
   {
-    "objectID": "projects/python-packages/index.html#lokigi",
-    "href": "projects/python-packages/index.html#lokigi",
-    "title": "Python Packages",
-    "section": "lokigi",
-    "text": "lokigi\nalpha p-median MCLP MIT"
+    "objectID": "projects/claude-code/index.html#codebase-tutorial",
+    "href": "projects/claude-code/index.html#codebase-tutorial",
+    "title": "Claude Code Skills, Mods and Projects",
+    "section": "codebase-tutorial",
+    "text": "codebase-tutorial\nplugin 3 skills 10 agents MIT"
   },
   {
-    "objectID": "projects/python-packages/index.html#stlitepack",
-    "href": "projects/python-packages/index.html#stlitepack",
-    "title": "Python Packages",
-    "section": "stlitepack",
-    "text": "stlitepack\nstlite pyodide streamlit Apache-2.0"
+    "objectID": "projects/claude-code/index.html#animation-template",
+    "href": "projects/claude-code/index.html#animation-template",
+    "title": "Claude Code Skills, Mods and Projects",
+    "section": "animation-template",
+    "text": "animation-template\ntemplate Claude Code skills MIT"
   },
   {
-    "objectID": "projects/playgrounds/index.html#des",
-    "href": "projects/playgrounds/index.html#des",
-    "title": "Playgrounds",
-    "section": "Discrete Event Simulation",
-    "text": "Discrete Event Simulation\ntaster DES"
-  },
-  {
-    "objectID": "projects/playgrounds/index.html#des-concepts",
-    "href": "projects/playgrounds/index.html#des-concepts",
-    "title": "Playgrounds",
-    "section": "DES Concepts",
-    "text": "DES Concepts\nin depth DES stlite"
-  },
-  {
-    "objectID": "projects/playgrounds/index.html#geographic",
-    "href": "projects/playgrounds/index.html#geographic",
-    "title": "Playgrounds",
-    "section": "Geographic Modelling",
-    "text": "Geographic Modelling\ntaster location optimisation"
-  },
-  {
-    "objectID": "projects/playgrounds/index.html#machine-learning",
-    "href": "projects/playgrounds/index.html#machine-learning",
-    "title": "Playgrounds",
-    "section": "Machine Learning",
-    "text": "Machine Learning\ntaster prediction"
-  },
-  {
-    "objectID": "projects/games/index.html#treasure-hunt",
-    "href": "projects/games/index.html#treasure-hunt",
-    "title": "Games",
-    "section": "Dan Chalk’s Treasure Hunt",
-    "text": "Dan Chalk’s Treasure Hunt\nreinforcement learning Godot"
-  },
-  {
-    "objectID": "papers/index.html#vidigi-paper",
-    "href": "papers/index.html#vidigi-paper",
-    "title": "Papers",
-    "section": "Vidigi: a Python library for interactive-animated visualisations of discrete event simulation models",
-    "text": "Vidigi: a Python library for interactive-animated visualisations of discrete event simulation models\nJournal of Simulation 2026 open access CC BY 4.0 peer reviewed"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
+    "objectID": "LICENCE.html",
+    "href": "LICENCE.html",
     "title": "Sammi Rosser",
     "section": "",
-    "text": "GitHub\n  \n  \n    \n     University Profile\n  \n  \n      HSMA Programme Website\n  \n  \n    \n     Our Free HSMA eBooks\n  \n  \n    \n     Email\n  \n  \n    \n     LinkedIn\n  \n  \n    \n     YouTube\n  \n  \n      ORCID\n  \n\n  \n  \n\nHi there - I’m Sammi!\nI’m currently a trainer on the Health Service Modelling Associates (HSMA) Programme, teaching public sector analysts, clinicians and managers how to use and apply data science and operational research techniques. I was previously a data analyst, and later data scientist, in a mental health trust in the NHS.\n\nMostly Python · also R\n\n\nI work with and teach a range of technologies to students on the HSMA programme, specialising in\n\ndiscrete event simulation (DES)\ncreating and deploying web applications\ngeographic visualisation\nlocation and boundary optimization problems\ntree-based machine learning models\nexplainable AI\nreproducible reporting with Quarto\nWe teach exclusively free and open source software on HSMA - primarily using the Python programming language - and all HSMA training material is released under a non-commercial open source licence, so check out hsma.co.uk/learn if you’d like to work through our teaching sessions, which include all lecture recordings and coding exercises from the full programme, at your own pace. No prior Python experience is necessary - we start from the very beginning!\nI have also turned our course content into openly-available eBooks, with free eBooks available so far on\nI’m passionate about making the outputs of the techniques we teach easier for stakeholders to understand. To that end, I’m currently working on the vidigi package for visualising patient flow in simulation models or real-world data.\nYou can find out more about vidigi via my SW25 poster here. Here’s an example of it in action with a simulated emergency department!1"
-  },
-  {
-    "objectID": "index.html#outside-work",
-    "href": "index.html#outside-work",
-    "title": "Sammi Rosser",
-    "section": "Outside work",
-    "text": "Outside work\n\n  \n    \n    Music\n    Flute · saxophone · violin · piano · guitar · bass · drums\n  \n  \n    \n    Sport\n    Squash · badminton · mountain biking\n  \n  \n    \n    Dabbling\n    Sewing · art · baking · photography · photo editing · gaming"
-  },
-  {
-    "objectID": "index.html#footnotes",
-    "href": "index.html#footnotes",
-    "title": "Sammi Rosser",
-    "section": "Footnotes",
-    "text": "Footnotes\n\n\nOriginal Model from Thomas Monks. (2022), which is itself a free and open implementation of the Treatment Centre Model from Nelson (2013). TomMonks/treatment-centre-sim: v0.1.0 (v0.1.0). Zenodo. https://doi.org/10.5281/zenodo.6497477 Animation created by Sammi Rosser as part of vidigi testing.↩︎"
-  },
-  {
-    "objectID": "community/index.html#nhs-oa",
-    "href": "community/index.html#nhs-oa",
-    "title": "Community",
-    "section": "NHS-OA committee",
-    "text": "NHS-OA committee\nCommittee member since December 2025"
-  },
-  {
-    "objectID": "community/index.html#remodel-club",
-    "href": "community/index.html#remodel-club",
-    "title": "Community",
-    "section": "ReModel Club",
-    "text": "ReModel Club\nSupporter"
-  },
-  {
-    "objectID": "community/index.html#atlas",
-    "href": "community/index.html#atlas",
-    "title": "Community",
-    "section": "The Atlas",
-    "text": "The Atlas\nCreator Ongoing maintainer"
-  },
-  {
-    "objectID": "community/index.html#conferences",
-    "href": "community/index.html#conferences",
-    "title": "Community",
-    "section": "Conferences",
-    "text": "Conferences"
+    "text": "CC0 1.0 Universal\nBy marking the work with a CC0 public domain dedication, the creator is giving up their copyright and allowing reusers to distribute, remix, adapt, and build upon the material in any medium or format, even for commercial purposes.\nCC0\nThis work has been marked as dedicated to the public domain.\nhttps://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
     "objectID": "ebooks/index.html#python",
@@ -287,32 +210,116 @@
     "text": "The HSMA Book of Streamlit\nSammi Rosser and Amy Heather\n\n✍ PLACEHOLDER: description of the Streamlit book.\n\n\n Read free"
   },
   {
-    "objectID": "LICENCE.html",
-    "href": "LICENCE.html",
+    "objectID": "community/index.html#nhs-oa",
+    "href": "community/index.html#nhs-oa",
+    "title": "Community",
+    "section": "NHS-OA committee",
+    "text": "NHS-OA committee\nCommittee member since December 2025"
+  },
+  {
+    "objectID": "community/index.html#remodel-club",
+    "href": "community/index.html#remodel-club",
+    "title": "Community",
+    "section": "ReModel Club",
+    "text": "ReModel Club\nSupporter"
+  },
+  {
+    "objectID": "community/index.html#atlas",
+    "href": "community/index.html#atlas",
+    "title": "Community",
+    "section": "The Atlas",
+    "text": "The Atlas\nCreator Ongoing maintainer"
+  },
+  {
+    "objectID": "community/index.html#conferences",
+    "href": "community/index.html#conferences",
+    "title": "Community",
+    "section": "Conferences",
+    "text": "Conferences"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
     "title": "Sammi Rosser",
     "section": "",
-    "text": "CC0 1.0 Universal\nBy marking the work with a CC0 public domain dedication, the creator is giving up their copyright and allowing reusers to distribute, remix, adapt, and build upon the material in any medium or format, even for commercial purposes.\nCC0\nThis work has been marked as dedicated to the public domain.\nhttps://creativecommons.org/publicdomain/zero/1.0/"
+    "text": "GitHub\n  \n  \n    \n     University Profile\n  \n  \n      HSMA Programme Website\n  \n  \n    \n     Our Free HSMA eBooks\n  \n  \n    \n     Email\n  \n  \n    \n     LinkedIn\n  \n  \n    \n     YouTube\n  \n  \n      ORCID\n  \n\n  \n  \n\nHi there - I’m Sammi!\nI’m currently a trainer on the Health Service Modelling Associates (HSMA) Programme, teaching public sector analysts, clinicians and managers how to use and apply data science and operational research techniques. I was previously a data analyst, and later data scientist, in a mental health trust in the NHS.\n\nMostly Python · also R\n\n\nI work with and teach a range of technologies to students on the HSMA programme, specialising in\n\ndiscrete event simulation (DES)\ncreating and deploying web applications\ngeographic visualisation\nlocation and boundary optimization problems\ntree-based machine learning models\nexplainable AI\nreproducible reporting with Quarto\nWe teach exclusively free and open source software on HSMA - primarily using the Python programming language - and all HSMA training material is released under a non-commercial open source licence, so check out hsma.co.uk/learn if you’d like to work through our teaching sessions, which include all lecture recordings and coding exercises from the full programme, at your own pace. No prior Python experience is necessary - we start from the very beginning!\nI have also turned our course content into openly-available eBooks, with free eBooks available so far on\nI’m passionate about making the outputs of the techniques we teach easier for stakeholders to understand. To that end, I’m currently working on the vidigi package for visualising patient flow in simulation models or real-world data.\nYou can find out more about vidigi via my SW25 poster here. Here’s an example of it in action with a simulated emergency department!1"
   },
   {
-    "objectID": "projects/claude-code/index.html#kompreni",
-    "href": "projects/claude-code/index.html#kompreni",
-    "title": "Claude Code Skills and Projects",
-    "section": "kompreni",
-    "text": "kompreni\nplugin mod MIT"
+    "objectID": "index.html#outside-work",
+    "href": "index.html#outside-work",
+    "title": "Sammi Rosser",
+    "section": "Outside work",
+    "text": "Outside work\n\n  \n    \n    Music\n    Flute · saxophone · violin · piano · guitar · bass · drums\n  \n  \n    \n    Sport\n    Squash · badminton · mountain biking\n  \n  \n    \n    Dabbling\n    Sewing · art · baking · photography · photo editing · gaming"
   },
   {
-    "objectID": "projects/claude-code/index.html#codebase-tutorial",
-    "href": "projects/claude-code/index.html#codebase-tutorial",
-    "title": "Claude Code Skills and Projects",
-    "section": "codebase-tutorial",
-    "text": "codebase-tutorial\nplugin 3 skills 10 agents MIT"
+    "objectID": "index.html#footnotes",
+    "href": "index.html#footnotes",
+    "title": "Sammi Rosser",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nOriginal Model from Thomas Monks. (2022), which is itself a free and open implementation of the Treatment Centre Model from Nelson (2013). TomMonks/treatment-centre-sim: v0.1.0 (v0.1.0). Zenodo. https://doi.org/10.5281/zenodo.6497477 Animation created by Sammi Rosser as part of vidigi testing.↩︎"
   },
   {
-    "objectID": "projects/claude-code/index.html#animation-template",
-    "href": "projects/claude-code/index.html#animation-template",
-    "title": "Claude Code Skills and Projects",
-    "section": "animation-template",
-    "text": "animation-template\ntemplate Claude Code skills MIT"
+    "objectID": "papers/index.html#vidigi-paper",
+    "href": "papers/index.html#vidigi-paper",
+    "title": "Papers",
+    "section": "Vidigi: a Python library for interactive-animated visualisations of discrete event simulation models",
+    "text": "Vidigi: a Python library for interactive-animated visualisations of discrete event simulation models\nJournal of Simulation 2026 open access CC BY 4.0 peer reviewed"
+  },
+  {
+    "objectID": "projects/games/index.html#treasure-hunt",
+    "href": "projects/games/index.html#treasure-hunt",
+    "title": "Games",
+    "section": "Dan Chalk’s Treasure Hunt",
+    "text": "Dan Chalk’s Treasure Hunt\nreinforcement learning Godot"
+  },
+  {
+    "objectID": "projects/playgrounds/index.html#des",
+    "href": "projects/playgrounds/index.html#des",
+    "title": "Playgrounds",
+    "section": "Discrete Event Simulation",
+    "text": "Discrete Event Simulation\ntaster DES"
+  },
+  {
+    "objectID": "projects/playgrounds/index.html#des-concepts",
+    "href": "projects/playgrounds/index.html#des-concepts",
+    "title": "Playgrounds",
+    "section": "DES Concepts",
+    "text": "DES Concepts\nin depth DES stlite"
+  },
+  {
+    "objectID": "projects/playgrounds/index.html#geographic",
+    "href": "projects/playgrounds/index.html#geographic",
+    "title": "Playgrounds",
+    "section": "Geographic Modelling",
+    "text": "Geographic Modelling\ntaster location optimisation"
+  },
+  {
+    "objectID": "projects/playgrounds/index.html#machine-learning",
+    "href": "projects/playgrounds/index.html#machine-learning",
+    "title": "Playgrounds",
+    "section": "Machine Learning",
+    "text": "Machine Learning\ntaster prediction"
+  },
+  {
+    "objectID": "projects/python-packages/index.html#vidigi",
+    "href": "projects/python-packages/index.html#vidigi",
+    "title": "Python Packages",
+    "section": "vidigi",
+    "text": "vidigi\nsimpy ciw plotly MIT"
+  },
+  {
+    "objectID": "projects/python-packages/index.html#lokigi",
+    "href": "projects/python-packages/index.html#lokigi",
+    "title": "Python Packages",
+    "section": "lokigi",
+    "text": "lokigi\nalpha p-median MCLP MIT"
+  },
+  {
+    "objectID": "projects/python-packages/index.html#stlitepack",
+    "href": "projects/python-packages/index.html#stlitepack",
+    "title": "Python Packages",
+    "section": "stlitepack",
+    "text": "stlitepack\nstlite pyodide streamlit Apache-2.0"
   },
   {
     "objectID": "talks/2310_nhsr/2310_nhsr.html",
