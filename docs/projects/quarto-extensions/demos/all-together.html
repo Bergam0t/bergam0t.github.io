@@ -10,6 +10,7 @@
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-1f6b49074e5d0829091baadfd4d4b39d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/quarto-contrib/show-code-1.0.0/show-code.js"></script>
 <link href="../../../site_libs/quarto-contrib/show-code-1.0.0/show-code.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-contrib/stlite-popup-0.1.0/stlite-popup.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-contrib/code-typewriter-0.2.0/code-typewriter.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-contrib/focus-list-styles-1.1.0/focus-list.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-contrib/fragment-toggle-0.1.0/fragment-toggle.css" rel="stylesheet">
@@ -18,7 +19,7 @@
 <link href="../../../site_libs/quarto-contrib/splide-carousel-styles-1.0.0/splide-carousel.css" rel="stylesheet"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.0">
 
-  <title>Sammi Rosser – All six together</title>
+  <title>Sammi Rosser – All seven together</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -203,14 +204,15 @@
     }
   </style>
   <style>:root { --accent: #e8505b; }</style>
+  <script>window.StlitePopupConfig = {"appZoom":1,"fontSize":18,"key":"t","menu":true,"preload":false,"stliteVersion":"1.12.2"};</script>
   <script>window.FragmentToggleConfig = {"key":"a","remember":false,"menu":true};</script>
   <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/js/glightbox.min.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/css/glightbox.css">
-<meta property="og:title" content="All six together">
+<meta property="og:title" content="All seven together">
 <meta property="og:site_name" content="Sammi Rosser">
-<meta name="twitter:title" content="All six together">
+<meta name="twitter:title" content="All seven together">
 <meta name="twitter:card" content="summary">
 </head>
 <body class="quarto-light">
@@ -345,6 +347,18 @@ summary = df.groupby(&quot;group&quot;).mean()
 
 </div>
 </div>
+</section>
+<section id="stlite-try" class="slide level2">
+<h2><code>{.stlite-try}</code></h2>
+<button type="button" class="show-code-btn" data-code="## `{.stlite-try}`
+
+```{.python .stlite-try title=&quot;Try it: group sizes&quot;}
+import streamlit as st
+
+groups = st.slider(&quot;Number of groups&quot;, 1, 10, 3)
+st.bar_chart([10 + i * 3 for i in range(groups)])
+```" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="stlite-popup-try-wrap"><button type="button" class="stlite-popup-try" data-snippet="1">Try it</button><script type="application/json" id="stlite-popup-snippet-1">{"code":"import streamlit as st\n\ngroups = st.slider(\"Number of groups\", 1, 10, 3)\nst.bar_chart([10 + i * 3 for i in range(groups)])","title":"Try it: group sizes"}</script></div>
 </section>
 <section id="splide-carousel" class="slide level2">
 <h2><code>{.splide-carousel}</code></h2>
@@ -804,6 +818,8 @@ document.addEventListener('DOMContentLoaded', function () {
       </script>
     
 
+<script src="../../../site_libs/quarto-contrib/stlite-popup-0.1.0/codemirror.js"></script>
+<script src="../../../site_libs/quarto-contrib/stlite-popup-0.1.0/stlite-popup.js"></script>
 <script src="../../../site_libs/quarto-contrib/code-typewriter-0.2.0/code-typewriter.js"></script>
 <script src="../../../site_libs/quarto-contrib/fragment-toggle-0.1.0/fragment-toggle.js"></script>
 </body></html>

@@ -39,6 +39,7 @@ html[data-theme="geocities"] {
   --ds-rose: #ff6666;
   --ds-copper: #ff9900;
   --ds-lapis: #6699ff;
+  --ds-jade: #66cc66;
 
   --ds-gold-deep: #808000;
   --ds-verdigris-deep: #008080;
@@ -46,6 +47,7 @@ html[data-theme="geocities"] {
   --ds-rose-deep: #800000;
   --ds-copper-deep: #804000;
   --ds-lapis-deep: #000080;
+  --ds-jade-deep: #006600;
 
   --ds-font-prose: "Times New Roman", Times, serif;
   --ds-font-ui: "MS Sans Serif", Tahoma, Verdana, sans-serif;

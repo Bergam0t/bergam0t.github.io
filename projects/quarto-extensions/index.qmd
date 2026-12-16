@@ -27,7 +27,7 @@ filters:
 ✍ PLACEHOLDER: intro. One or two sentences on what these extensions are and who they are for.
 :::
 
-::::: {.value-box-row .hero-boxes columns="3" gap="1rem" min-column-width="10.5rem" width="auto" min-height="150px" padding="1.1rem" value-font-size="1.15rem"}
+::::: {.value-box-row .hero-boxes columns="4" gap="1rem" min-column-width="10.5rem" width="auto" min-height="150px" padding="1.1rem" value-font-size="1.15rem"}
 ::: {.value-box title="01" value="focus-list" icon="bi-list-check" icon-size="2.2em" color="var(--ds-verdigris-deep)" href="#focus-list"}
 [✍ PLACEHOLDER: a few words on what focus-list does.]{.placeholder}
 
@@ -52,13 +52,19 @@ filters:
 [revealjs]{.chip}
 :::
 
-::: {.value-box title="05" value="value-box" icon="bi-card-heading" icon-size="2.2em" color="var(--ds-gold-deep)" href="#value-box"}
+::: {.value-box title="05" value="stlite-popup" icon="bi-window-stack" icon-size="2.2em" color="var(--ds-jade-deep)" href="#stlite-popup"}
+[✍ PLACEHOLDER: a few words on what stlite-popup does.]{.placeholder}
+
+[revealjs]{.chip}
+:::
+
+::: {.value-box title="06" value="value-box" icon="bi-card-heading" icon-size="2.2em" color="var(--ds-gold-deep)" href="#value-box"}
 [✍ PLACEHOLDER: a few words on what value-box does.]{.placeholder}
 
 [revealjs]{.chip} [html]{.chip}
 :::
 
-::: {.value-box title="06" value="splide-carousel" icon="bi-images" icon-size="2.2em" color="var(--ds-copper-deep)" href="#splide-carousel"}
+::: {.value-box title="07" value="splide-carousel" icon="bi-images" icon-size="2.2em" color="var(--ds-copper-deep)" href="#splide-carousel"}
 [✍ PLACEHOLDER: a few words on what splide-carousel does.]{.placeholder}
 
 [revealjs]{.chip} [html]{.chip}
@@ -71,9 +77,9 @@ filters:
      ====================================================================== -->
 
 ::: {.group-band}
-[01 — 04]{.group-range}
+[01 — 05]{.group-range}
 
-[✍ PLACEHOLDER: heading and one line framing the four teaching extensions: focus-list, code-typewriter, fragment-toggle and show-code.]{.placeholder}
+[✍ PLACEHOLDER: heading and one line framing the five teaching extensions: focus-list, code-typewriter, fragment-toggle, show-code and stlite-popup.]{.placeholder}
 :::
 
 <!-- ---------------------------------------------------------------- 01 -->
@@ -362,21 +368,80 @@ This explanation isn't shown.
 :::::
 ::::::
 
+<!-- ---------------------------------------------------------------- 05 -->
+
+:::::: {.ext-section style="--accent: var(--ds-jade);"}
+::::: {.ext-header}
+[05]{.ext-num}
+
+:::: {.ext-heading}
+## stlite-popup {#stlite-popup}
+
+[revealjs]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa brands github >}} GitHub](https://github.com/Bergam0t/quarto-stlite-popup){.btn-ext}
+[{{< fa globe >}} Demo site](https://sammirosser.com/quarto-stlite-popup/){.btn-ext}
+[{{< fa up-right-from-square >}} Open deck](demos/stlite-popup.html){.btn-ext target="_blank"}
+::::
+:::::
+
+::::: {.ext-body}
+:::: {.ext-text}
+::: {.placeholder}
+✍ PLACEHOLDER: what stlite-popup does, and the teaching idea behind it (trying and changing a live Streamlit app without leaving the slides).
+:::
+
+```{.bash filename="Terminal"}
+quarto add bergam0t/quarto-stlite-popup
+```
+
+````{.markdown filename="slides.qmd"}
+---
+filters:
+  - stlite-popup
+---
+
+```{.python .stlite-try}
+import streamlit as st
+st.slider("Arrivals per hour", 1, 20, 5)
+```
+````
+::::
+
+:::: {.ext-demo}
+```{=html}
+<figure class="projector">
+  <div class="projector-screen">
+    <iframe src="demos/stlite-popup.html" title="stlite-popup demo deck" loading="lazy" allowfullscreen></iframe>
+  </div>
+  <figcaption class="keys">
+    <span><kbd>Try it</kbd>open the app</span>
+    <span><kbd>Edit code</kbd>change and rerun</span>
+    <span><kbd>T</kbd>scratchpad</span>
+  </figcaption>
+</figure>
+```
+::::
+:::::
+::::::
+
 <!-- ======================================================================
      Group 2: works anywhere
      ====================================================================== -->
 
 ::: {.group-band}
-[05 — 06]{.group-range}
+[06 — 07]{.group-range}
 
 [✍ PLACEHOLDER: heading and one line framing value-box and splide-carousel (slides, and any other HTML page).]{.placeholder}
 :::
 
-<!-- ---------------------------------------------------------------- 05 -->
+<!-- ---------------------------------------------------------------- 06 -->
 
-:::::: {.ext-section style="--accent: var(--ds-gold);"}
+:::::: {.ext-section .flip style="--accent: var(--ds-gold);"}
 ::::: {.ext-header}
-[05]{.ext-num}
+[06]{.ext-num}
 
 :::: {.ext-heading}
 ## value-box {#value-box}
@@ -462,11 +527,11 @@ Here's a more advanced type of box with an icon and some formatting, but no valu
 :::::
 ::::::
 
-<!-- ---------------------------------------------------------------- 06 -->
+<!-- ---------------------------------------------------------------- 07 -->
 
 :::::: {.ext-section style="--accent: var(--ds-copper);"}
 ::::: {.ext-header}
-[06]{.ext-num}
+[07]{.ext-num}
 
 :::: {.ext-heading}
 ## splide-carousel {#splide-carousel}
@@ -522,18 +587,18 @@ filters:
 ::::::
 
 <!-- ======================================================================
-     Finale: one deck using all six
+     Finale: one deck using all seven
      ====================================================================== -->
 
 :::: {.finale}
 ::: {.placeholder}
-✍ PLACEHOLDER: heading and short framing for a deck that uses all six together.
+✍ PLACEHOLDER: heading and short framing for a deck that uses all seven together.
 :::
 
 ```{=html}
 <figure class="projector">
   <div class="projector-screen">
-    <iframe src="demos/all-together.html" title="A deck using all six extensions" loading="lazy" allowfullscreen></iframe>
+    <iframe src="demos/all-together.html" title="A deck using all seven extensions" loading="lazy" allowfullscreen></iframe>
   </div>
   <figcaption class="keys">
     <span><kbd>→</kbd>next step</span>
@@ -551,6 +616,7 @@ filters:
 [{{< fa brands github >}} code-typewriter](https://github.com/Bergam0t/quarto-code-typewriter){.btn-ext style="--accent: var(--ds-heather);"}
 [{{< fa brands github >}} fragment-toggle](https://github.com/Bergam0t/quarto-fragment-toggle){.btn-ext style="--accent: var(--ds-rose);"}
 [{{< fa brands github >}} show-code](https://github.com/Bergam0t/quarto-show-code){.btn-ext style="--accent: var(--ds-lapis);"}
+[{{< fa brands github >}} stlite-popup](https://github.com/Bergam0t/quarto-stlite-popup){.btn-ext style="--accent: var(--ds-jade);"}
 [{{< fa brands github >}} value-box](https://github.com/Bergam0t/quarto-value-box){.btn-ext style="--accent: var(--ds-gold);"}
 [{{< fa brands github >}} splide-carousel](https://github.com/Bergam0t/quarto-splide-carousel){.btn-ext style="--accent: var(--ds-copper);"}
 ::::
