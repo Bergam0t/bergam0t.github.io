@@ -4,7 +4,7 @@ title-block-style: none
 page-layout: full
 toc: false
 code-overflow: wrap
-body-classes: showcase
+body-classes: showcase wide-decks
 css:
   - ../showcase-common.css
   - showcase.css

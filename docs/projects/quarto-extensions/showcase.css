@@ -4,6 +4,80 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
+   Wider page for the decks (experiment): this page only, via .wide-decks.
+   The decks get a wider column and two thirds of each section, and the gold
+   margin pattern is pushed back to match.
+   -------------------------------------------------------------------------- */
+
+/* Quarto's page column stops at about 1150px, so span the screen-inset
+   columns instead and let max-width set the width */
+body.showcase.wide-decks main.content {
+  grid-column: screen-start-inset / screen-end-inset;
+  max-width: min(1700px, 100vw - 6rem);
+}
+
+body.wide-decks {
+  /* half the column above, so the pattern stays clear of the content */
+  --ds-deco-clear: min(53rem, 50vw - 2rem);
+}
+
+@media (min-width: 992px) {
+  .wide-decks .ext-body {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+
+  .wide-decks .ext-section.flip .ext-body {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  }
+}
+
+/* Hero cards: once they are wide, the name, number and chips stay on the
+   left and the description takes the right. The card markup comes from the
+   value-box extension, so its wrappers are flattened with display: contents
+   and the pieces placed on a grid: the first paragraph of .details is the
+   description, the last the chips. */
+.wide-decks .hero-boxes {
+  container-type: inline-size;
+}
+
+@container (min-width: 75rem) {
+  .wide-decks .hero-boxes .value-box {
+    display: grid;
+    grid-template-columns: minmax(max-content, 11rem) minmax(0, 1fr);
+    grid-template-areas:
+      "icon  desc"
+      "title desc"
+      "value desc"
+      "chips desc";
+    align-content: center;
+    column-gap: 1.75rem;
+  }
+
+  .wide-decks .hero-boxes .value-box :is(.vb-content, .details) {
+    display: contents;
+  }
+
+  .wide-decks .hero-boxes .value-box .icon { grid-area: icon; }
+  .wide-decks .hero-boxes .value-box .title { grid-area: title; }
+  .wide-decks .hero-boxes .value-box .value { grid-area: value; }
+
+  /* .details no longer draws a box, so its 0.9 opacity moves to the parts */
+  .wide-decks .hero-boxes .value-box .details > p {
+    opacity: 0.9;
+  }
+
+  .wide-decks .hero-boxes .value-box .details > p:first-child {
+    grid-area: desc;
+    align-self: center;
+    margin: 0;
+  }
+
+  .wide-decks .hero-boxes .value-box .details > p:last-child {
+    grid-area: chips;
+  }
+}
+
+/* --------------------------------------------------------------------------
    fragment-toggle: the same deck twice, side by side
    -------------------------------------------------------------------------- */
 
@@ -54,6 +128,10 @@
   --accent: var(--ds-copper);
   margin: 5rem auto 3rem;
   max-width: 1000px;
+}
+
+.wide-decks .finale {
+  max-width: 1400px;
 }
 
 .finale .projector {
