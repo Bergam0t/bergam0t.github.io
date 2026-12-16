@@ -1,5 +1,5 @@
 ---
-pagetitle: "All seven together"
+pagetitle: "All eight together"
 format:
   revealjs:
     width: 1280
@@ -24,6 +24,8 @@ filters:
   - fragment-toggle
   - value-box
   - splide-carousel
+revealjs-plugins:
+  - deck-search
 fragment-toggle:
   # Keep this deck's choice separate from the other demo decks on the site
   remember: false
@@ -97,6 +99,10 @@ import streamlit as st
 groups = st.slider("Number of groups", 1, 10, 3)
 st.bar_chart([10 + i * 3 for i in range(groups)])
 ```
+
+## `deck-search` {.show-code}
+
+Press **Ctrl+Shift+F** and search for `groupby` to find the slides that use it.
 
 ## `{.splide-carousel}` {.show-code}
 
