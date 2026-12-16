@@ -65,7 +65,7 @@ html[data-theme="geocities"] {
   --ds-shadow: none;
 }
 
-/* 1997 had no page transitions */
+/* 2003 had no page transitions */
 @view-transition {
   navigation: none;
 }

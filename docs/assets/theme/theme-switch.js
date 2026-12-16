@@ -24,7 +24,7 @@
   var BUTTON = {
     professional: {
       icon: '<path d="M2 1h9.5L15 4.500V15H1V2a1 1 0 0 1 1-1Zm2 1v4h7V2H4Zm4.500 .5v3h1.500v-3H8.500ZM3.500 9v5h9V9h-9Z"/>',
-      label: "View the 1997 edition"
+      label: "View the 2003 edition"
     },
     geocities: {
       icon: '<path d="M5 2h6v2h4v10H1V4h4V2Zm1.500 1.500V4h3v-.5h-3Z"/>',

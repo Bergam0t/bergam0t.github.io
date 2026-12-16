@@ -45,7 +45,6 @@ const FURBISH = [
 const BADGES = [
   ["made-with-notepad", "Made with Notepad"],
   ["netscape-now", "Netscape Now!"],
-  ["y2k-compliant", "Y2K compliant"],
   ["furby-fan", "100% Furby fanatic"],
   ["best-800x600", "Best viewed at 800 by 600"],
 ];
