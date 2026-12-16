@@ -11,6 +11,7 @@
 <script src="../../../site_libs/quarto-contrib/show-code-1.0.0/show-code.js"></script>
 <link href="../../../site_libs/quarto-contrib/show-code-1.0.0/show-code.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-contrib/stlite-popup-0.1.0/stlite-popup.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-contrib/pyodide-popup-0.3.0/pyodide-popup.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-contrib/code-typewriter-0.2.0/code-typewriter.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-contrib/focus-list-styles-1.1.0/focus-list.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-contrib/fragment-toggle-0.1.0/fragment-toggle.css" rel="stylesheet">
@@ -19,7 +20,7 @@
 <link href="../../../site_libs/quarto-contrib/splide-carousel-styles-1.0.0/splide-carousel.css" rel="stylesheet"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.0">
 
-  <title>Sammi Rosser – All nine together</title>
+  <title>Sammi Rosser – All ten together</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -207,14 +208,15 @@
   </style>
   <style>:root { --accent: #e8505b; }</style>
   <script>window.StlitePopupConfig = {"appZoom":1,"fontSize":18,"key":"t","menu":true,"preload":false,"stliteVersion":"1.12.2"};</script>
+  <script>window.PyodidePopupConfig = {"button":true,"fontSize":20,"key":"y","menu":true,"preload":false,"pyodideVersion":"314.0.8","tryAll":false};</script>
   <script>window.FragmentToggleConfig = {"key":"a","remember":false,"menu":true};</script>
   <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/js/glightbox.min.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/css/glightbox.css">
-<meta property="og:title" content="All nine together">
+<meta property="og:title" content="All ten together">
 <meta property="og:site_name" content="Sammi Rosser">
-<meta name="twitter:title" content="All nine together">
+<meta name="twitter:title" content="All ten together">
 <meta name="twitter:card" content="summary">
 </head>
 <body class="quarto-light">
@@ -349,6 +351,18 @@ summary = df.groupby(&quot;group&quot;).mean()
 
 </div>
 </div>
+</section>
+<section id="pyodide-try" class="slide level2">
+<h2><code>{.pyodide-try}</code></h2>
+<button type="button" class="show-code-btn" data-code="## `{.pyodide-try}`
+
+```{.python .pyodide-try show-code=&quot;true&quot; title=&quot;Try it: group sizes&quot;}
+sizes = [10 + i * 3 for i in range(3)]
+print(sizes)
+```" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" title="Try it: group sizes"><pre class="sourceCode numberSource python no-pyodide-try number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a>sizes <span class="op">=</span> [<span class="dv">10</span> <span class="op">+</span> i <span class="op">*</span> <span class="dv">3</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>)]</span>
+<span id="cb5-2"><a aria-label="2"></a><span class="bu">print</span>(sizes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="pyodide-popup-try-wrap"><button type="button" class="pyodide-popup-try" data-snippet="1">Try it</button><script type="application/json" id="pyodide-popup-snippet-1">{"autorun":false,"code":"sizes = [10 + i * 3 for i in range(3)]\nprint(sizes)"}</script></div>
 </section>
 <section id="stlite-try" class="slide level2">
 <h2><code>{.stlite-try}</code></h2>
@@ -840,6 +854,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <script src="../../../site_libs/quarto-contrib/stlite-popup-0.1.0/codemirror.js"></script>
 <script src="../../../site_libs/quarto-contrib/stlite-popup-0.1.0/stlite-popup.js"></script>
+<script src="../../../site_libs/quarto-contrib/pyodide-popup-0.3.0/codemirror.js"></script>
+<script src="../../../site_libs/quarto-contrib/pyodide-popup-0.3.0/pyodide-popup.js"></script>
 <script src="../../../site_libs/quarto-contrib/code-typewriter-0.2.0/code-typewriter.js"></script>
 <script src="../../../site_libs/quarto-contrib/fragment-toggle-0.1.0/fragment-toggle.js"></script>
 </body></html>

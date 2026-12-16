@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://sammirosser.com/projects/quarto-extensions/index.html</loc>
-    <lastmod>2026-12-16T14:22:48.225Z</lastmod>
+    <lastmod>2026-12-16T15:13:58.347Z</lastmod>
   </url>
   <url>
     <loc>https://sammirosser.com/projects/quarto-extensions/demos/show-code.html</loc>
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://sammirosser.com/projects/quarto-extensions/demos/all-together.html</loc>
-    <lastmod>2026-12-16T14:26:38.752Z</lastmod>
+    <lastmod>2026-12-16T15:10:06.831Z</lastmod>
   </url>
   <url>
     <loc>https://sammirosser.com/projects/powerbi_r_visuals.html</loc>
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://sammirosser.com/index.html</loc>
-    <lastmod>2026-12-10T17:22:58.455Z</lastmod>
+    <lastmod>2026-12-16T14:52:26.654Z</lastmod>
   </url>
   <url>
     <loc>https://sammirosser.com/papers/index.html</loc>
@@ -131,5 +131,9 @@
   <url>
     <loc>https://sammirosser.com/projects/quarto-extensions/demos/gif-control.html</loc>
     <lastmod>2026-12-16T14:26:38.750Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sammirosser.com/projects/quarto-extensions/demos/pyodide-popup.html</loc>
+    <lastmod>2026-12-16T15:10:06.830Z</lastmod>
   </url>
 </urlset>

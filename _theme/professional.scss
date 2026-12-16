@@ -40,6 +40,7 @@ $ds-lapis:       #7FA7D9;
 $ds-jade:        #8FBF7F;
 $ds-orchid:      #D79BC9;
 $ds-teal:        #6CC4D9;
+$ds-coral:       #E8927C;
 
 // Type
 // Faculty Glyphic (page text) and Federo (headings and accents) each come
@@ -198,6 +199,7 @@ $table-border-color: $ds-border;
   --ds-jade: #{$ds-jade};
   --ds-orchid: #{$ds-orchid};
   --ds-teal: #{$ds-teal};
+  --ds-coral: #{$ds-coral};
 
   // Deep jewel fills: white text on these is >= 6.3:1
   --ds-gold-deep: #7A5B12;
@@ -209,6 +211,7 @@ $table-border-color: $ds-border;
   --ds-jade-deep: #3D6630;
   --ds-orchid-deep: #6E3563;
   --ds-teal-deep: #1C5A6E;
+  --ds-coral-deep: #8A3B24;
 
   // Type. Written out literally: Sass interpolation (#{}) strips the quotes
   // from family names, and an unquoted name containing a bare number (e.g.

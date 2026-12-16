@@ -425,5 +425,12 @@
     "title": "Quarto Extensions",
     "section": "gif-control",
     "text": "gif-control\nrevealjs"
+  },
+  {
+    "objectID": "projects/quarto-extensions/index.html#pyodide-popup",
+    "href": "projects/quarto-extensions/index.html#pyodide-popup",
+    "title": "Quarto Extensions",
+    "section": "pyodide-popup",
+    "text": "pyodide-popup\nrevealjs"
   }
 ]

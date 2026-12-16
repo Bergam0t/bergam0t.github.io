@@ -1,5 +1,5 @@
 ---
-pagetitle: "All nine together"
+pagetitle: "All ten together"
 format:
   revealjs:
     width: 1280
@@ -19,6 +19,7 @@ format:
 filters:
   - show-code
   - stlite-popup
+  - pyodide-popup
   - code-typewriter
   - focus-list
   - fragment-toggle
@@ -91,6 +92,13 @@ df = df.dropna()
 summary = df.groupby("group").mean()
 ```
 :::
+
+## `{.pyodide-try}` {.show-code}
+
+```{.python .pyodide-try show-code="true" title="Try it: group sizes"}
+sizes = [10 + i * 3 for i in range(3)]
+print(sizes)
+```
 
 ## `{.stlite-try}` {.show-code}
 

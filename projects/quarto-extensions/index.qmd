@@ -52,31 +52,37 @@ filters:
 [revealjs]{.chip}
 :::
 
-::: {.value-box title="05" value="stlite-popup" icon="bi-window-stack" icon-size="2.2em" color="var(--ds-jade-deep)" href="#stlite-popup"}
+::: {.value-box title="05" value="pyodide-popup" icon="bi-terminal" icon-size="2.2em" color="var(--ds-coral-deep)" href="#pyodide-popup"}
+[✍ PLACEHOLDER: a few words on what pyodide-popup does.]{.placeholder}
+
+[revealjs]{.chip}
+:::
+
+::: {.value-box title="06" value="stlite-popup" icon="bi-window-stack" icon-size="2.2em" color="var(--ds-jade-deep)" href="#stlite-popup"}
 [✍ PLACEHOLDER: a few words on what stlite-popup does.]{.placeholder}
 
 [revealjs]{.chip}
 :::
 
-::: {.value-box title="06" value="deck-search" icon="bi-search" icon-size="2.2em" color="var(--ds-orchid-deep)" href="#deck-search"}
+::: {.value-box title="07" value="deck-search" icon="bi-search" icon-size="2.2em" color="var(--ds-orchid-deep)" href="#deck-search"}
 [✍ PLACEHOLDER: a few words on what deck-search does.]{.placeholder}
 
 [revealjs]{.chip}
 :::
 
-::: {.value-box title="07" value="gif-control" icon="bi-filetype-gif" icon-size="2.2em" color="var(--ds-teal-deep)" href="#gif-control"}
+::: {.value-box title="08" value="gif-control" icon="bi-filetype-gif" icon-size="2.2em" color="var(--ds-teal-deep)" href="#gif-control"}
 [✍ PLACEHOLDER: a few words on what gif-control does.]{.placeholder}
 
 [revealjs]{.chip}
 :::
 
-::: {.value-box title="08" value="value-box" icon="bi-card-heading" icon-size="2.2em" color="var(--ds-gold-deep)" href="#value-box"}
+::: {.value-box title="09" value="value-box" icon="bi-card-heading" icon-size="2.2em" color="var(--ds-gold-deep)" href="#value-box"}
 [✍ PLACEHOLDER: a few words on what value-box does.]{.placeholder}
 
 [revealjs]{.chip} [html]{.chip}
 :::
 
-::: {.value-box title="09" value="splide-carousel" icon="bi-images" icon-size="2.2em" color="var(--ds-copper-deep)" href="#splide-carousel"}
+::: {.value-box title="10" value="splide-carousel" icon="bi-images" icon-size="2.2em" color="var(--ds-copper-deep)" href="#splide-carousel"}
 [✍ PLACEHOLDER: a few words on what splide-carousel does.]{.placeholder}
 
 [revealjs]{.chip} [html]{.chip}
@@ -89,9 +95,9 @@ filters:
      ====================================================================== -->
 
 ::: {.group-band}
-[01 — 07]{.group-range}
+[01 — 08]{.group-range}
 
-[✍ PLACEHOLDER: heading and one line framing the seven teaching extensions: focus-list, code-typewriter, fragment-toggle, show-code, stlite-popup, deck-search and gif-control.]{.placeholder}
+[✍ PLACEHOLDER: heading and one line framing the eight teaching extensions: focus-list, code-typewriter, fragment-toggle, show-code, pyodide-popup, stlite-popup, deck-search and gif-control.]{.placeholder}
 :::
 
 <!-- ---------------------------------------------------------------- 01 -->
@@ -382,9 +388,68 @@ This explanation isn't shown.
 
 <!-- ---------------------------------------------------------------- 05 -->
 
-:::::: {.ext-section style="--accent: var(--ds-jade);"}
+:::::: {.ext-section style="--accent: var(--ds-coral);"}
 ::::: {.ext-header}
 [05]{.ext-num}
+
+:::: {.ext-heading}
+## pyodide-popup {#pyodide-popup}
+
+[revealjs]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa brands github >}} GitHub](https://github.com/Bergam0t/quarto-pyodide-popup){.btn-ext}
+[{{< fa globe >}} Demo site](https://sammirosser.com/quarto-pyodide-popup/){.btn-ext}
+[{{< fa up-right-from-square >}} Open deck](demos/pyodide-popup.html){.btn-ext target="_blank"}
+::::
+:::::
+
+::::: {.ext-body}
+:::: {.ext-text}
+::: {.placeholder}
+✍ PLACEHOLDER: what pyodide-popup does, and the teaching idea behind it (demonstrating Python live without leaving the slides).
+:::
+
+```{.bash filename="Terminal"}
+quarto add bergam0t/quarto-pyodide-popup
+```
+
+````{.markdown filename="slides.qmd"}
+---
+filters:
+  - pyodide-popup
+---
+
+```{.python .pyodide-try show-code="true"}
+for i in range(3):
+    print(i)
+```
+````
+::::
+
+:::: {.ext-demo}
+```{=html}
+<figure class="projector">
+  <div class="projector-screen">
+    <iframe src="demos/pyodide-popup.html" title="pyodide-popup demo deck" loading="lazy" allowfullscreen></iframe>
+  </div>
+  <figcaption class="keys">
+    <span><kbd>Try it</kbd>open the code</span>
+    <span><kbd>Ctrl</kbd>+<kbd>Enter</kbd>run</span>
+    <span><kbd>Y</kbd>scratchpad</span>
+  </figcaption>
+</figure>
+```
+::::
+:::::
+::::::
+
+<!-- ---------------------------------------------------------------- 06 -->
+
+:::::: {.ext-section .flip style="--accent: var(--ds-jade);"}
+::::: {.ext-header}
+[06]{.ext-num}
 
 :::: {.ext-heading}
 ## stlite-popup {#stlite-popup}
@@ -439,11 +504,11 @@ st.slider("Arrivals per hour", 1, 20, 5)
 :::::
 ::::::
 
-<!-- ---------------------------------------------------------------- 06 -->
+<!-- ---------------------------------------------------------------- 07 -->
 
-:::::: {.ext-section .flip style="--accent: var(--ds-orchid);"}
+:::::: {.ext-section style="--accent: var(--ds-orchid);"}
 ::::: {.ext-header}
-[06]{.ext-num}
+[07]{.ext-num}
 
 :::: {.ext-heading}
 ## deck-search {#deck-search}
@@ -498,11 +563,11 @@ deck-search:
 :::::
 ::::::
 
-<!-- ---------------------------------------------------------------- 07 -->
+<!-- ---------------------------------------------------------------- 08 -->
 
-:::::: {.ext-section style="--accent: var(--ds-teal);"}
+:::::: {.ext-section .flip style="--accent: var(--ds-teal);"}
 ::::: {.ext-header}
-[07]{.ext-num}
+[08]{.ext-num}
 
 :::: {.ext-heading}
 ## gif-control {#gif-control}
@@ -560,16 +625,16 @@ revealjs-plugins:
      ====================================================================== -->
 
 ::: {.group-band}
-[08 — 09]{.group-range}
+[09 — 10]{.group-range}
 
 [✍ PLACEHOLDER: heading and one line framing value-box and splide-carousel (slides, and any other HTML page).]{.placeholder}
 :::
 
-<!-- ---------------------------------------------------------------- 08 -->
+<!-- ---------------------------------------------------------------- 09 -->
 
-:::::: {.ext-section .flip style="--accent: var(--ds-gold);"}
+:::::: {.ext-section style="--accent: var(--ds-gold);"}
 ::::: {.ext-header}
-[08]{.ext-num}
+[09]{.ext-num}
 
 :::: {.ext-heading}
 ## value-box {#value-box}
@@ -655,11 +720,11 @@ Here's a more advanced type of box with an icon and some formatting, but no valu
 :::::
 ::::::
 
-<!-- ---------------------------------------------------------------- 09 -->
+<!-- ---------------------------------------------------------------- 10 -->
 
-:::::: {.ext-section style="--accent: var(--ds-copper);"}
+:::::: {.ext-section .flip style="--accent: var(--ds-copper);"}
 ::::: {.ext-header}
-[09]{.ext-num}
+[10]{.ext-num}
 
 :::: {.ext-heading}
 ## splide-carousel {#splide-carousel}
@@ -715,18 +780,18 @@ filters:
 ::::::
 
 <!-- ======================================================================
-     Finale: one deck using all nine
+     Finale: one deck using all ten
      ====================================================================== -->
 
 :::: {.finale}
 ::: {.placeholder}
-✍ PLACEHOLDER: heading and short framing for a deck that uses all nine together.
+✍ PLACEHOLDER: heading and short framing for a deck that uses all ten together.
 :::
 
 ```{=html}
 <figure class="projector">
   <div class="projector-screen">
-    <iframe src="demos/all-together.html" title="A deck using all nine extensions" loading="lazy" allowfullscreen></iframe>
+    <iframe src="demos/all-together.html" title="A deck using all ten extensions" loading="lazy" allowfullscreen></iframe>
   </div>
   <figcaption class="keys">
     <span><kbd>→</kbd>next step</span>
@@ -744,6 +809,7 @@ filters:
 [{{< fa brands github >}} code-typewriter](https://github.com/Bergam0t/quarto-code-typewriter){.btn-ext style="--accent: var(--ds-heather);"}
 [{{< fa brands github >}} fragment-toggle](https://github.com/Bergam0t/quarto-fragment-toggle){.btn-ext style="--accent: var(--ds-rose);"}
 [{{< fa brands github >}} show-code](https://github.com/Bergam0t/quarto-show-code){.btn-ext style="--accent: var(--ds-lapis);"}
+[{{< fa brands github >}} pyodide-popup](https://github.com/Bergam0t/quarto-pyodide-popup){.btn-ext style="--accent: var(--ds-coral);"}
 [{{< fa brands github >}} stlite-popup](https://github.com/Bergam0t/quarto-stlite-popup){.btn-ext style="--accent: var(--ds-jade);"}
 [{{< fa brands github >}} deck-search](https://github.com/Bergam0t/quarto-deck-search){.btn-ext style="--accent: var(--ds-orchid);"}
 [{{< fa brands github >}} gif-control](https://github.com/Bergam0t/quarto-gif-control){.btn-ext style="--accent: var(--ds-teal);"}
