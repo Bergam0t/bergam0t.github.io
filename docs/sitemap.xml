@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://sammirosser.com/projects/quarto-extensions/index.html</loc>
-    <lastmod>2026-12-16T12:19:20.756Z</lastmod>
+    <lastmod>2026-12-16T14:22:48.225Z</lastmod>
   </url>
   <url>
     <loc>https://sammirosser.com/projects/quarto-extensions/demos/show-code.html</loc>
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://sammirosser.com/projects/quarto-extensions/demos/all-together.html</loc>
-    <lastmod>2026-12-16T12:19:20.753Z</lastmod>
+    <lastmod>2026-12-16T14:26:38.752Z</lastmod>
   </url>
   <url>
     <loc>https://sammirosser.com/projects/powerbi_r_visuals.html</loc>
@@ -127,5 +127,9 @@
   <url>
     <loc>https://sammirosser.com/projects/quarto-extensions/demos/deck-search.html</loc>
     <lastmod>2026-12-16T12:19:20.751Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sammirosser.com/projects/quarto-extensions/demos/gif-control.html</loc>
+    <lastmod>2026-12-16T14:26:38.750Z</lastmod>
   </url>
 </urlset>

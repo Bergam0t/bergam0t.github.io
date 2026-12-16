@@ -27,7 +27,7 @@ filters:
 ✍ PLACEHOLDER: intro. One or two sentences on what these extensions are and who they are for.
 :::
 
-::::: {.value-box-row .hero-boxes columns="4" gap="1rem" min-column-width="10.5rem" width="auto" min-height="150px" padding="1.1rem" value-font-size="1.15rem"}
+::::: {.value-box-row .hero-boxes columns="3" gap="1rem" min-column-width="10.5rem" width="auto" min-height="150px" padding="1.1rem" value-font-size="1.15rem"}
 ::: {.value-box title="01" value="focus-list" icon="bi-list-check" icon-size="2.2em" color="var(--ds-verdigris-deep)" href="#focus-list"}
 [✍ PLACEHOLDER: a few words on what focus-list does.]{.placeholder}
 
@@ -64,13 +64,19 @@ filters:
 [revealjs]{.chip}
 :::
 
-::: {.value-box title="07" value="value-box" icon="bi-card-heading" icon-size="2.2em" color="var(--ds-gold-deep)" href="#value-box"}
+::: {.value-box title="07" value="gif-control" icon="bi-filetype-gif" icon-size="2.2em" color="var(--ds-teal-deep)" href="#gif-control"}
+[✍ PLACEHOLDER: a few words on what gif-control does.]{.placeholder}
+
+[revealjs]{.chip}
+:::
+
+::: {.value-box title="08" value="value-box" icon="bi-card-heading" icon-size="2.2em" color="var(--ds-gold-deep)" href="#value-box"}
 [✍ PLACEHOLDER: a few words on what value-box does.]{.placeholder}
 
 [revealjs]{.chip} [html]{.chip}
 :::
 
-::: {.value-box title="08" value="splide-carousel" icon="bi-images" icon-size="2.2em" color="var(--ds-copper-deep)" href="#splide-carousel"}
+::: {.value-box title="09" value="splide-carousel" icon="bi-images" icon-size="2.2em" color="var(--ds-copper-deep)" href="#splide-carousel"}
 [✍ PLACEHOLDER: a few words on what splide-carousel does.]{.placeholder}
 
 [revealjs]{.chip} [html]{.chip}
@@ -83,9 +89,9 @@ filters:
      ====================================================================== -->
 
 ::: {.group-band}
-[01 — 06]{.group-range}
+[01 — 07]{.group-range}
 
-[✍ PLACEHOLDER: heading and one line framing the six teaching extensions: focus-list, code-typewriter, fragment-toggle, show-code, stlite-popup and deck-search.]{.placeholder}
+[✍ PLACEHOLDER: heading and one line framing the seven teaching extensions: focus-list, code-typewriter, fragment-toggle, show-code, stlite-popup, deck-search and gif-control.]{.placeholder}
 :::
 
 <!-- ---------------------------------------------------------------- 01 -->
@@ -492,21 +498,78 @@ deck-search:
 :::::
 ::::::
 
+<!-- ---------------------------------------------------------------- 07 -->
+
+:::::: {.ext-section style="--accent: var(--ds-teal);"}
+::::: {.ext-header}
+[07]{.ext-num}
+
+:::: {.ext-heading}
+## gif-control {#gif-control}
+
+[revealjs]{.chip}
+::::
+
+:::: {.ext-links}
+[{{< fa brands github >}} GitHub](https://github.com/Bergam0t/quarto-gif-control){.btn-ext}
+[{{< fa globe >}} Demo site](https://sammirosser.com/quarto-gif-control/){.btn-ext}
+[{{< fa up-right-from-square >}} Open deck](demos/gif-control.html){.btn-ext target="_blank"}
+::::
+:::::
+
+::::: {.ext-body}
+:::: {.ext-text}
+::: {.placeholder}
+✍ PLACEHOLDER: what gif-control does, and the teaching idea behind it (stopping a looping GIF from pulling attention away from what you say next).
+:::
+
+```{.bash filename="Terminal"}
+quarto add bergam0t/quarto-gif-control
+```
+
+```{.markdown filename="slides.qmd"}
+---
+revealjs-plugins:
+  - gif-control
+---
+
+![](reaction.gif){.play-once}
+![](demo.gif){gif-plays=3}
+```
+::::
+
+:::: {.ext-demo}
+```{=html}
+<figure class="projector">
+  <div class="projector-screen">
+    <iframe src="demos/gif-control.html" title="gif-control demo deck" loading="lazy" allowfullscreen></iframe>
+  </div>
+  <figcaption class="keys">
+    <span><kbd>Click</kbd>play again</span>
+    <span><kbd>→</kbd>next slide</span>
+    <span><code>gif-plays=3</code></span>
+  </figcaption>
+</figure>
+```
+::::
+:::::
+::::::
+
 <!-- ======================================================================
      Group 2: works anywhere
      ====================================================================== -->
 
 ::: {.group-band}
-[07 — 08]{.group-range}
+[08 — 09]{.group-range}
 
 [✍ PLACEHOLDER: heading and one line framing value-box and splide-carousel (slides, and any other HTML page).]{.placeholder}
 :::
 
-<!-- ---------------------------------------------------------------- 07 -->
+<!-- ---------------------------------------------------------------- 08 -->
 
-:::::: {.ext-section style="--accent: var(--ds-gold);"}
+:::::: {.ext-section .flip style="--accent: var(--ds-gold);"}
 ::::: {.ext-header}
-[07]{.ext-num}
+[08]{.ext-num}
 
 :::: {.ext-heading}
 ## value-box {#value-box}
@@ -592,11 +655,11 @@ Here's a more advanced type of box with an icon and some formatting, but no valu
 :::::
 ::::::
 
-<!-- ---------------------------------------------------------------- 08 -->
+<!-- ---------------------------------------------------------------- 09 -->
 
 :::::: {.ext-section style="--accent: var(--ds-copper);"}
 ::::: {.ext-header}
-[08]{.ext-num}
+[09]{.ext-num}
 
 :::: {.ext-heading}
 ## splide-carousel {#splide-carousel}
@@ -652,18 +715,18 @@ filters:
 ::::::
 
 <!-- ======================================================================
-     Finale: one deck using all eight
+     Finale: one deck using all nine
      ====================================================================== -->
 
 :::: {.finale}
 ::: {.placeholder}
-✍ PLACEHOLDER: heading and short framing for a deck that uses all eight together.
+✍ PLACEHOLDER: heading and short framing for a deck that uses all nine together.
 :::
 
 ```{=html}
 <figure class="projector">
   <div class="projector-screen">
-    <iframe src="demos/all-together.html" title="A deck using all eight extensions" loading="lazy" allowfullscreen></iframe>
+    <iframe src="demos/all-together.html" title="A deck using all nine extensions" loading="lazy" allowfullscreen></iframe>
   </div>
   <figcaption class="keys">
     <span><kbd>→</kbd>next step</span>
@@ -683,6 +746,7 @@ filters:
 [{{< fa brands github >}} show-code](https://github.com/Bergam0t/quarto-show-code){.btn-ext style="--accent: var(--ds-lapis);"}
 [{{< fa brands github >}} stlite-popup](https://github.com/Bergam0t/quarto-stlite-popup){.btn-ext style="--accent: var(--ds-jade);"}
 [{{< fa brands github >}} deck-search](https://github.com/Bergam0t/quarto-deck-search){.btn-ext style="--accent: var(--ds-orchid);"}
+[{{< fa brands github >}} gif-control](https://github.com/Bergam0t/quarto-gif-control){.btn-ext style="--accent: var(--ds-teal);"}
 [{{< fa brands github >}} value-box](https://github.com/Bergam0t/quarto-value-box){.btn-ext style="--accent: var(--ds-gold);"}
 [{{< fa brands github >}} splide-carousel](https://github.com/Bergam0t/quarto-splide-carousel){.btn-ext style="--accent: var(--ds-copper);"}
 ::::

@@ -1,5 +1,5 @@
 ---
-pagetitle: "All eight together"
+pagetitle: "All nine together"
 format:
   revealjs:
     width: 1280
@@ -26,6 +26,7 @@ filters:
   - splide-carousel
 revealjs-plugins:
   - deck-search
+  - gif-control
 fragment-toggle:
   # Keep this deck's choice separate from the other demo decks on the site
   remember: false
@@ -103,6 +104,10 @@ st.bar_chart([10 + i * 3 for i in range(groups)])
 ## `deck-search` {.show-code}
 
 Press **Ctrl+Shift+F** and search for `groupby` to find the slides that use it.
+
+## `{.play-once}` {.show-code}
+
+![](../assets/countdown.gif){.play-once .nostretch width="640" fig-alt="Countdown animation"}
 
 ## `{.splide-carousel}` {.show-code}
 

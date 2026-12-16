@@ -19,7 +19,7 @@
 <link href="../../../site_libs/quarto-contrib/splide-carousel-styles-1.0.0/splide-carousel.css" rel="stylesheet"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.0">
 
-  <title>Sammi Rosser – All eight together</title>
+  <title>Sammi Rosser – All nine together</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -116,6 +116,7 @@
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-deck-search/deck-search.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/reveal-gif-control/gif-control.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
   <style type="text/css">
     .reveal div.sourceCode {
@@ -211,9 +212,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/js/glightbox.min.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/css/glightbox.css">
-<meta property="og:title" content="All eight together">
+<meta property="og:title" content="All nine together">
 <meta property="og:site_name" content="Sammi Rosser">
-<meta name="twitter:title" content="All eight together">
+<meta name="twitter:title" content="All nine together">
 <meta name="twitter:card" content="summary">
 </head>
 <body class="quarto-light">
@@ -368,6 +369,13 @@ st.bar_chart([10 + i * 3 for i in range(groups)])
 Press **Ctrl+Shift+F** and search for `groupby` to find the slides that use it." title="View and copy the code for this slide">&lt;/&gt; View code</button>
 <p>Press <strong>Ctrl+Shift+F</strong> and search for <code>groupby</code> to find the slides that use it.</p>
 </section>
+<section id="play-once" class="slide level2">
+<h2><code>{.play-once}</code></h2>
+<button type="button" class="show-code-btn" data-code="## `{.play-once}`
+
+![](../assets/countdown.gif){.play-once .nostretch width=&quot;640&quot; fig-alt=&quot;Countdown animation&quot;}" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<p><img data-src="../assets/countdown.gif" class="play-once" alt="Countdown animation" width="640"></p>
+</section>
 <section id="splide-carousel" class="slide level2">
 <h2><code>{.splide-carousel}</code></h2>
 <button type="button" class="show-code-btn" data-code="## `{.splide-carousel}`
@@ -449,6 +457,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <script src="../../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
   <script src="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
   <script src="../../../site_libs/revealjs/plugin/reveal-deck-search/deck-search.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/reveal-gif-control/gif-control.js"></script>
   <script src="../../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
   
 
@@ -472,6 +481,7 @@ document.addEventListener('DOMContentLoaded', function () {
 'jumpToSlide': true,
 'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
 'deckSearch': {"notes":false},
+'gifControl': {"plays":"loop","replay-on-click":true},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -649,7 +659,7 @@ document.addEventListener('DOMContentLoaded', function () {
         },
 
         // reveal.js plugins
-        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealDeckSearch, QuartoSupport,
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealDeckSearch, RevealGifControl, QuartoSupport,
 
           RevealMath,
           RevealNotes,
