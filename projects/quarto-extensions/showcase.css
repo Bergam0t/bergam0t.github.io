@@ -31,11 +31,55 @@ body.wide-decks {
   }
 }
 
-/* Hero cards: once they are wide, the name, number and chips stay on the
-   left and the description takes the right. The card markup comes from the
-   value-box extension, so its wrappers are flattened with display: contents
-   and the pieces placed on a grid: the first paragraph of .details is the
-   description, the last the chips. */
+/* Hero: on a wide window the intro sits beside the title instead of under
+   it, with the cards across the full width below */
+@media (min-width: 1200px) {
+  .wide-decks .showcase-hero > section.hero-title {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 3rem;
+  }
+
+  .wide-decks .showcase-hero > section.hero-title > .placeholder {
+    align-self: center;
+    justify-self: end;
+    margin: 0;
+  }
+
+  .wide-decks .showcase-hero > section.hero-title > .hero-boxes {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Hero cards. The card markup comes from the value-box extension: the first
+   paragraph of .details is the description, the last the chips.
+
+   The chips sit in the top-right corner, level with the icon, so they don't
+   take a row of their own. On a narrow card they stack rather than reach the
+   icon. */
+.hero-boxes .value-box {
+  position: relative;
+}
+
+.hero-boxes .value-box .details > p:last-child {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  max-width: calc(100% - 5rem);
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.3rem;
+}
+
+.hero-boxes .value-box .details > p:last-child .chip {
+  margin-right: 0;
+}
+
+/* Once the cards are wide, the number and name stay on the left and the
+   description takes the right. The wrappers are flattened with
+   display: contents and the pieces placed on a grid. */
 .wide-decks .hero-boxes {
   container-type: inline-size;
 }
@@ -45,10 +89,9 @@ body.wide-decks {
     display: grid;
     grid-template-columns: minmax(max-content, 11rem) minmax(0, 1fr);
     grid-template-areas:
-      "icon  desc"
+      "icon  ."
       "title desc"
-      "value desc"
-      "chips desc";
+      "value desc";
     align-content: center;
     column-gap: 1.75rem;
   }
@@ -70,10 +113,6 @@ body.wide-decks {
     grid-area: desc;
     align-self: center;
     margin: 0;
-  }
-
-  .wide-decks .hero-boxes .value-box .details > p:last-child {
-    grid-area: chips;
   }
 }
 
