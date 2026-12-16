@@ -30,14 +30,20 @@ filters:
 
 ::::: {.value-box-row .hero-boxes columns="3" gap="1rem" min-column-width="14rem" width="auto" min-height="150px" padding="1.1rem" value-font-size="1.25rem"}
 ::: {.value-box title="01" value="kompreni" icon="bi-chat-square-text" icon-size="2.2em" color="var(--ds-heather-deep)" href="#kompreni"}
+[✍ PLACEHOLDER: a few words on what kompreni does.]{.placeholder}
+
 [plugin]{.chip} [mod]{.chip}
 :::
 
 ::: {.value-box title="02" value="codebase-tutorial" icon="bi-journal-code" icon-size="2.2em" color="var(--ds-verdigris-deep)" href="#codebase-tutorial"}
+[✍ PLACEHOLDER: a few words on what codebase-tutorial does.]{.placeholder}
+
 [plugin]{.chip} [quarto]{.chip}
 :::
 
 ::: {.value-box title="03" value="animation-template" icon="bi-camera-reels" icon-size="2.2em" color="var(--ds-copper-deep)" href="#animation-template"}
+[✍ PLACEHOLDER: a few words on what animation-template does.]{.placeholder}
+
 [template]{.chip} [skills]{.chip}
 :::
 :::::

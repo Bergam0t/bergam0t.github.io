@@ -32,14 +32,20 @@ filters:
 
 ::::: {.value-box-row .hero-boxes columns="3" gap="1rem" min-column-width="14rem" width="auto" min-height="150px" padding="1.1rem" value-font-size="1.25rem"}
 ::: {.value-box title="01" value="vidigi" icon="bi-play-circle" icon-size="2.2em" color="var(--ds-verdigris-deep)" href="#vidigi"}
+[✍ PLACEHOLDER: a few words on what vidigi does.]{.placeholder}
+
 [PyPI]{.chip} [conda-forge]{.chip}
 :::
 
 ::: {.value-box title="02" value="lokigi" icon="bi-geo-alt" icon-size="2.2em" color="var(--ds-gold-deep)" href="#lokigi"}
+[✍ PLACEHOLDER: a few words on what lokigi does.]{.placeholder}
+
 [PyPI]{.chip} [alpha]{.chip}
 :::
 
 ::: {.value-box title="03" value="stlitepack" icon="bi-box-seam" icon-size="2.2em" color="var(--ds-rose-deep)" href="#stlitepack"}
+[✍ PLACEHOLDER: a few words on what stlitepack does.]{.placeholder}
+
 [PyPI]{.chip}
 :::
 :::::
